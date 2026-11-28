@@ -10,6 +10,9 @@ import {
 } from "./ComparacaoLadoALado";
 import { MitoApego } from "./MitoApego";
 import { MitoRindo } from "./MitoRindo";
+import { LegendaCisao, LegendaData } from "./LegendaCisao";
+import dataParte1 from "./LegendaCisao/data-parte1.json";
+import dataParte2 from "./LegendaCisao/data-parte2.json";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -56,6 +59,24 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="LegendaCisaoParte1"
+        component={LegendaCisao}
+        durationInFrames={Math.ceil((dataParte1 as LegendaData).duration * 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ data: dataParte1 as LegendaData }}
+      />
+      <Composition
+        id="LegendaCisaoParte2"
+        component={LegendaCisao}
+        durationInFrames={Math.ceil((dataParte2 as LegendaData).duration * 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ data: dataParte2 as LegendaData }}
       />
     </>
   );
