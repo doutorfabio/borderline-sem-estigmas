@@ -30,6 +30,7 @@ export type LegendaData = {
   pages: Page[];
   blocks: Block[];
   duration: number;
+  title?: { end: number };
 };
 
 const RED = "#CC0000";
@@ -308,6 +309,61 @@ const EmphasisLayer: React.FC<{ data: LegendaData; t: number }> = ({
   );
 };
 
+// Título de abertura: já inteiro no quadro 0, no terço superior, sai no primeiro corte.
+const TITLE_TOP = 150;
+const TitleLayer: React.FC<{ end: number; t: number }> = ({ end, t }) => {
+  if (t >= end + T_OUT) return null;
+  const pout = easeOut(clamp01((t - end) / T_OUT));
+  const push = 1 + 0.025 * clamp01(t / end);
+  const bandSize = 92;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: SAFE_L,
+        width: SAFE_W,
+        top: TITLE_TOP,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        textAlign: "center",
+        transformOrigin: "50% 0%",
+        transform: `scale(${push})`,
+        opacity: 1 - pout,
+        filter: pout > 0 ? `blur(${8 * pout}px)` : undefined,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: BLACK,
+          fontSize: bandSize,
+          lineHeight: 1,
+          color: "white",
+          background: RED,
+          padding: "12px 22px 8px",
+          boxShadow: "0 6px 24px rgba(0,0,0,0.35)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        BORDERLINE
+      </div>
+      <div
+        style={{
+          fontFamily: BLACK,
+          fontSize: 112,
+          lineHeight: 1,
+          color: "white",
+          textShadow: SHADOW_BIG,
+          whiteSpace: "nowrap",
+          marginTop: 14,
+        }}
+      >
+        DESCARTA?
+      </div>
+    </div>
+  );
+};
+
 export const LegendaCisao: React.FC<{ data: LegendaData }> = ({ data }) => {
   const ready = useFonts();
   const frame = useCurrentFrame();
@@ -319,6 +375,7 @@ export const LegendaCisao: React.FC<{ data: LegendaData }> = ({ data }) => {
     <AbsoluteFill style={{ backgroundColor: "transparent" }}>
       {!blockOn && <BaseLayer data={data} t={t} />}
       <EmphasisLayer data={data} t={t} />
+      {data.title && <TitleLayer end={data.title.end} t={t} />}
     </AbsoluteFill>
   );
 };

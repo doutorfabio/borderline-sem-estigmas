@@ -13,6 +13,7 @@ import { MitoRindo } from "./MitoRindo";
 import { LegendaCisao, LegendaData } from "./LegendaCisao";
 import dataParte1 from "./LegendaCisao/data-parte1.json";
 import dataParte2 from "./LegendaCisao/data-parte2.json";
+import dataJunto from "./LegendaCisao/data-junto.json";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -77,6 +78,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ data: dataParte2 as LegendaData }}
+      />
+      <Composition
+        id="LegendaCisaoJunto"
+        component={LegendaCisao}
+        durationInFrames={Math.round((dataJunto as LegendaData).duration * 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ data: dataJunto as LegendaData }}
       />
     </>
   );
