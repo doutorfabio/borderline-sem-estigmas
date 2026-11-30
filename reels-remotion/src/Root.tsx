@@ -10,6 +10,7 @@ import {
 } from "./ComparacaoLadoALado";
 import { MitoApego } from "./MitoApego";
 import { MitoRindo } from "./MitoRindo";
+import { CartaoPalavra, cartaoSchema } from "./CartaoPalavra";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -56,6 +57,36 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="CardInjustica"
+        component={CartaoPalavra}
+        schema={cartaoSchema}
+        durationInFrames={36}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ palavra: "INJUSTIÇA", fundo: "#D65D1A", tinta: "#0D070D", fundoEscuro: "#803810" }}
+      />
+      <Composition
+        id="CardCulpa"
+        component={CartaoPalavra}
+        schema={cartaoSchema}
+        durationInFrames={24}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ palavra: "CULPA", fundo: "#031E2C", tinta: "#D5BFA4", fundoEscuro: "#02121A" }}
+      />
+      <Composition
+        id="CardLimite"
+        component={CartaoPalavra}
+        schema={cartaoSchema}
+        durationInFrames={27}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ palavra: "LIMITE", fundo: "#D5A641", tinta: "#0D070D", fundoEscuro: "#806427" }}
       />
     </>
   );
