@@ -11,6 +11,7 @@ import {
 import { MitoApego } from "./MitoApego";
 import { MitoRindo } from "./MitoRindo";
 import { CartaoPalavra, cartaoSchema } from "./CartaoPalavra";
+import { LegendaInjustica } from "./LegendaInjustica";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -87,6 +88,14 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ palavra: "LIMITE", fundo: "#D5A641", tinta: "#0D070D", fundoEscuro: "#806427" }}
+      />
+      <Composition
+        id="LegendaInjustica"
+        component={LegendaInjustica}
+        durationInFrames={924}
+        fps={30}
+        width={1080}
+        height={1920}
       />
     </>
   );

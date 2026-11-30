@@ -1,0 +1,657 @@
+[
+ {
+  "tipo": "n",
+  "ini": 0,
+  "fim": 22,
+  "palavras": [
+   {
+    "t": "POR",
+    "f": 0
+   },
+   {
+    "t": "QUE",
+    "f": 4
+   },
+   {
+    "t": "QUEM",
+    "f": 7
+   },
+   {
+    "t": "TEM",
+    "f": 13
+   }
+  ]
+ },
+ {
+  "tipo": "h",
+  "ini": 22,
+  "fim": 36,
+  "palavras": [
+   {
+    "t": "BORDERLINE",
+    "f": 22
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 36,
+  "fim": 54,
+  "palavras": [
+   {
+    "t": "NÃO",
+    "f": 36
+   },
+   {
+    "t": "CONSEGUE",
+    "f": 43
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 54,
+  "fim": 71,
+  "palavras": [
+   {
+    "t": "DEIXAR",
+    "f": 54
+   },
+   {
+    "t": "UMA",
+    "f": 64
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 107,
+  "fim": 127,
+  "palavras": [
+   {
+    "t": "QUALQUER",
+    "f": 107
+   },
+   {
+    "t": "FRASE",
+    "f": 117
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 127,
+  "fim": 151,
+  "palavras": [
+   {
+    "t": "ATRAVESSADA,",
+    "f": 127
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 151,
+  "fim": 185,
+  "palavras": [
+   {
+    "t": "COMBINADO",
+    "f": 151
+   },
+   {
+    "t": "ESQUECIDO,",
+    "f": 173
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 185,
+  "fim": 202,
+  "palavras": [
+   {
+    "t": "UM",
+    "f": 185
+   },
+   {
+    "t": "GESTO",
+    "f": 189
+   },
+   {
+    "t": "DE",
+    "f": 199
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 202,
+  "fim": 221,
+  "palavras": [
+   {
+    "t": "POUCO",
+    "f": 202
+   },
+   {
+    "t": "CASO",
+    "f": 209
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 221,
+  "fim": 240,
+  "palavras": [
+   {
+    "t": "NO",
+    "f": 221
+   },
+   {
+    "t": "JANTAR.",
+    "f": 227
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 240,
+  "fim": 259,
+  "palavras": [
+   {
+    "t": "E",
+    "f": 240
+   },
+   {
+    "t": "VOCÊ",
+    "f": 243
+   },
+   {
+    "t": "ACHOU",
+    "f": 248
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 259,
+  "fim": 266,
+  "palavras": [
+   {
+    "t": "QUE",
+    "f": 259
+   },
+   {
+    "t": "FOI",
+    "f": 262
+   }
+  ]
+ },
+ {
+  "tipo": "h",
+  "ini": 266,
+  "fim": 291,
+  "palavras": [
+   {
+    "t": "POUCA",
+    "f": 266
+   },
+   {
+    "t": "COISA.",
+    "f": 278
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 291,
+  "fim": 302,
+  "palavras": [
+   {
+    "t": "PARA",
+    "f": 291
+   },
+   {
+    "t": "MUITA",
+    "f": 294
+   },
+   {
+    "t": "GENTE",
+    "f": 298
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 302,
+  "fim": 322,
+  "palavras": [
+   {
+    "t": "COM",
+    "f": 302
+   },
+   {
+    "t": "BORDERLINE,",
+    "f": 307
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 322,
+  "fim": 346,
+  "palavras": [
+   {
+    "t": "CORRIGIR",
+    "f": 322
+   },
+   {
+    "t": "AQUELA",
+    "f": 340
+   }
+  ]
+ },
+ {
+  "tipo": "h",
+  "ini": 346,
+  "fim": 364,
+  "palavras": [
+   {
+    "t": "INJUSTIÇA",
+    "f": 346
+   }
+  ]
+ },
+ {
+  "tipo": "h",
+  "ini": 364,
+  "fim": 376,
+  "palavras": [
+   {
+    "t": "NA",
+    "f": 364
+   },
+   {
+    "t": "HORA",
+    "f": 369
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 376,
+  "fim": 410,
+  "palavras": [
+   {
+    "t": "PARECE",
+    "f": 376
+   },
+   {
+    "t": "A",
+    "f": 394
+   },
+   {
+    "t": "ÚNICA",
+    "f": 404
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 410,
+  "fim": 437,
+  "palavras": [
+   {
+    "t": "COISA",
+    "f": 410
+   },
+   {
+    "t": "JUSTA",
+    "f": 419
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 437,
+  "fim": 452,
+  "palavras": [
+   {
+    "t": "A",
+    "f": 437
+   },
+   {
+    "t": "FAZER.",
+    "f": 440
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 452,
+  "fim": 474,
+  "palavras": [
+   {
+    "t": "DEPOIS",
+    "f": 452
+   },
+   {
+    "t": "VEM",
+    "f": 461
+   },
+   {
+    "t": "O",
+    "f": 471
+   }
+  ]
+ },
+ {
+  "tipo": "h",
+  "ini": 474,
+  "fim": 499,
+  "palavras": [
+   {
+    "t": "ARREPENDIMENTO.",
+    "f": 474
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 499,
+  "fim": 527,
+  "palavras": [
+   {
+    "t": "E",
+    "f": 499
+   },
+   {
+    "t": "ÀS",
+    "f": 511
+   },
+   {
+    "t": "VEZES",
+    "f": 522
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 554,
+  "fim": 569,
+  "palavras": [
+   {
+    "t": "PESA",
+    "f": 554
+   },
+   {
+    "t": "ATÉ",
+    "f": 556
+   },
+   {
+    "t": "MAIS",
+    "f": 559
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 569,
+  "fim": 587,
+  "palavras": [
+   {
+    "t": "DO",
+    "f": 569
+   },
+   {
+    "t": "QUE",
+    "f": 573
+   },
+   {
+    "t": "A",
+    "f": 577
+   },
+   {
+    "t": "PRÓPRIA",
+    "f": 578
+   }
+  ]
+ },
+ {
+  "tipo": "h",
+  "ini": 587,
+  "fim": 604,
+  "palavras": [
+   {
+    "t": "BRIGA.",
+    "f": 587
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 604,
+  "fim": 620,
+  "palavras": [
+   {
+    "t": "ISSO",
+    "f": 604
+   },
+   {
+    "t": "EXPLICA",
+    "f": 607
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 620,
+  "fim": 635,
+  "palavras": [
+   {
+    "t": "A",
+    "f": 620
+   },
+   {
+    "t": "REAÇÃO,",
+    "f": 622
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 635,
+  "fim": 679,
+  "palavras": [
+   {
+    "t": "MAS",
+    "f": 635
+   },
+   {
+    "t": "NÃO",
+    "f": 647
+   },
+   {
+    "t": "APAGA",
+    "f": 658
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 679,
+  "fim": 688,
+  "palavras": [
+   {
+    "t": "O",
+    "f": 679
+   },
+   {
+    "t": "SEU",
+    "f": 683
+   }
+  ]
+ },
+ {
+  "tipo": "h",
+  "ini": 688,
+  "fim": 703,
+  "palavras": [
+   {
+    "t": "SUSTO",
+    "f": 688
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 703,
+  "fim": 727,
+  "palavras": [
+   {
+    "t": "E",
+    "f": 703
+   },
+   {
+    "t": "O",
+    "f": 713
+   },
+   {
+    "t": "SEU",
+    "f": 715
+   },
+   {
+    "t": "DIREITO",
+    "f": 719
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 727,
+  "fim": 742,
+  "palavras": [
+   {
+    "t": "DE",
+    "f": 727
+   },
+   {
+    "t": "COLOCAR",
+    "f": 733
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 742,
+  "fim": 754,
+  "palavras": [
+   {
+    "t": "O",
+    "f": 742
+   },
+   {
+    "t": "SEU",
+    "f": 750
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 781,
+  "fim": 799,
+  "palavras": [
+   {
+    "t": "QUEM",
+    "f": 781
+   },
+   {
+    "t": "JÁ",
+    "f": 786
+   },
+   {
+    "t": "VIVEU",
+    "f": 790
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 799,
+  "fim": 818,
+  "palavras": [
+   {
+    "t": "UMA",
+    "f": 799
+   },
+   {
+    "t": "DISCUSSÃO",
+    "f": 800
+   },
+   {
+    "t": "ASSIM",
+    "f": 813
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 818,
+  "fim": 849,
+  "palavras": [
+   {
+    "t": "E",
+    "f": 818
+   },
+   {
+    "t": "NUNCA",
+    "f": 827
+   },
+   {
+    "t": "ENTENDEU",
+    "f": 835
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 849,
+  "fim": 871,
+  "palavras": [
+   {
+    "t": "DE",
+    "f": 849
+   },
+   {
+    "t": "ONDE",
+    "f": 856
+   },
+   {
+    "t": "VEIO",
+    "f": 864
+   }
+  ]
+ },
+ {
+  "tipo": "n",
+  "ini": 871,
+  "fim": 888,
+  "palavras": [
+   {
+    "t": "TANTA",
+    "f": 871
+   }
+  ]
+ },
+ {
+  "tipo": "h",
+  "ini": 888,
+  "fim": 924,
+  "palavras": [
+   {
+    "t": "INFLEXIBILIDADE.",
+    "f": 888
+   }
+  ]
+ }
+]
