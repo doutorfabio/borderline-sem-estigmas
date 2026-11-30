@@ -97,6 +97,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Composition
+        id="CardFinal"
+        component={CartaoPalavra}
+        schema={cartaoSchema}
+        durationInFrames={66}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ palavra: "DR. FABIO SCHMIDT", fundo: "#0D0D0D", tinta: "#F3EBDD", fundoEscuro: "#5A5A5A", sub: "Conheça as aulas para a família", larguraMax: 0.62, semAchatar: true }}
+      />
     </>
   );
 };

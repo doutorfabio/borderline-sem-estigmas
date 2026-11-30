@@ -17,6 +17,9 @@ export const cartaoSchema = z.object({
   fundo: z.string(),
   tinta: z.string(),
   fundoEscuro: z.string(),
+  sub: z.string().optional(),
+  larguraMax: z.number().optional(),
+  semAchatar: z.boolean().optional(),
 });
 
 type Props = z.infer<typeof cartaoSchema>;
@@ -39,8 +42,13 @@ const carregarFonte = () => {
       FONTE,
       `url('${staticFile("fonts/BowlbyOne.ttf")}') format('truetype')`,
     );
-    fontePromise = f.load().then((ff) => {
+    const m = new FontFace(
+      "MontserratCartao",
+      `url('${staticFile("fonts/Montserrat-ExtraBold.ttf")}') format('truetype')`,
+    );
+    fontePromise = Promise.all([f.load(), m.load()]).then(([ff, mm]) => {
       document.fonts.add(ff);
+      document.fonts.add(mm);
     });
   }
   return fontePromise;
@@ -66,11 +74,11 @@ const hash = (n: number) => {
   return (x - Math.floor(x)) * 2 - 1;
 };
 
-const medirTamanho = (palavra: string) => {
+const medirTamanho = (palavra: string, largMax: number) => {
   const c = document.createElement("canvas").getContext("2d")!;
   c.font = `100px ${FONTE}`;
   const w = c.measureText(palavra).width + palavra.length * 100 * 0.02;
-  return Math.min(TAMANHO_MAX, (LARGURA_MAX / w) * 100);
+  return Math.min(TAMANHO_MAX, (largMax / w) * 100);
 };
 
 export const CartaoPalavra: React.FC<Props> = ({
@@ -78,6 +86,9 @@ export const CartaoPalavra: React.FC<Props> = ({
   fundo,
   tinta,
   fundoEscuro,
+  sub,
+  larguraMax,
+  semAchatar,
 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -86,10 +97,10 @@ export const CartaoPalavra: React.FC<Props> = ({
 
   useEffect(() => {
     carregarFonte().then(() => {
-      setTamanho(medirTamanho(palavra));
+      setTamanho(medirTamanho(palavra, larguraMax ? LARGURA * larguraMax : LARGURA_MAX));
       continueRender(handle);
     });
-  }, [handle, palavra]);
+  }, [handle, palavra, larguraMax]);
 
   const letras = Array.from(palavra);
   const n = letras.length;
@@ -100,7 +111,7 @@ export const CartaoPalavra: React.FC<Props> = ({
 
   // Achatamento nos 3 últimos quadros.
   const restam = durationInFrames - 1 - frame;
-  const achata = restam < 3 ? 1 - 0.08 * ((3 - restam) / 3) : 1;
+  const achata = !semAchatar && restam < 3 ? 1 - 0.08 * ((3 - restam) / 3) : 1;
 
   const linha = (cor: string, comFiltro: boolean) => (
     <div
@@ -120,7 +131,7 @@ export const CartaoPalavra: React.FC<Props> = ({
         const t = frame - i * INTERVALO;
         if (t < 0) {
           return (
-            <span key={i} style={{ visibility: "hidden" }}>
+            <span key={i} style={{ visibility: "hidden", whiteSpace: "pre" }}>
               {l}
             </span>
           );
@@ -138,6 +149,7 @@ export const CartaoPalavra: React.FC<Props> = ({
               display: "inline-block",
               transform: `translateY(${y}px) rotate(${rot}deg) scale(${s})`,
               transformOrigin: "50% 60%",
+              whiteSpace: "pre",
             }}
           >
             {l}
@@ -212,6 +224,26 @@ export const CartaoPalavra: React.FC<Props> = ({
           {linha(tinta, true)}
         </AbsoluteFill>
       </AbsoluteFill>
+
+      {sub && tamanho && frame >= impacto + 2 ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            width: LARGURA,
+            top: ALTURA / 2 + tamanho * 0.5 + 44,
+            textAlign: "center",
+            fontFamily: "MontserratCartao",
+            fontSize: 44,
+            lineHeight: 1,
+            color: tinta,
+            transform: `translateY(${18 * (1 - mola(frame - impacto - 2))}px)`,
+            opacity: Math.min(1, (frame - impacto - 1) / 4),
+          }}
+        >
+          {sub}
+        </div>
+      ) : null}
 
       {/* Textura de papel: grão e retícula, 8% */}
       <svg
