@@ -38,6 +38,11 @@ Escolhidos por medição entre duas versões de cada. Secos, sem grave. Usar no 
 - Ficha_deslizando_e_carimbo.m4a (11,5 s; deslize em 1,55 s, carimbo limpo em 3,24 s; o resto são batidas repetidas): ficha, papel, registro.
 - Rising Ticks não foi guardado: as duas versões vieram graves.
 
+## gerados/ em 30/11/2026 (Reel injustiça, por prompt do Claude)
+
+- Carimbo_tipografico_papel.mp3 (8,0 s; cinco batidas secas de 0,1 a 0,15 s em 0,25, 1,45, 2,65, 4,8 e 7,0 s; 28% abaixo de 120 Hz, usar com passa-alta em 150 Hz): palavra que assenta, card de tipografia, carimbo. Usado uma batida diferente por card, no quadro de impacto, pico em -17 dBFS.
+- Batida_na_mesa_e_copos.mp3 (8,0 s; pancada grave de 0,3 a 0,9 s, 58% abaixo de 120 Hz, não usar sem pedido; tilintar de copos e talheres de 5,5 a 6,9 s, quase tudo acima de 4 kHz): depois de batida na mesa, susto à mesa. Usado o tilintar de 5,46 a 6,42 s logo depois da batida, pico em -20 dBFS. Conferir o espectro por evento: o arquivo tem dois sons diferentes.
+
 ## No Drive dele (conferido em 19/11/2026)
 
 Fala dele: "Drive tem Swoosh, huds, clicks etc".
