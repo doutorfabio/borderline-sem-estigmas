@@ -287,6 +287,14 @@
       "acao": "Dizer o tempo na primeira mensagem e mandar uma primeira versão em poucos minutos; acabamento fino só depois de ele ver.",
       "ultima_violacao": "2026-11-24",
       "fonte": "memoria/correcoes.md (2026-11-23)"
+    },
+    {
+      "id": "a29",
+      "erro": "Reel falado entregue com legenda simples e fixa, sem música nem SFX, por seguir o pedido escrito ao pé da letra",
+      "consequencia": "E o vídeo final? Só apareceu um com legenda simples (23/11); Cadê as legendas kinect dinâmicas (30/11)",
+      "acao": "Reel falado sai na primeira entrega com legenda cinética palavra a palavra, destaques maiores nos impactos, frase fixa no topo do quadro 0 até o primeiro corte, SFX da biblioteca coordenados, zoom leve e trilha (ou prompt do Suno). Mesmo se o pedido escrito disser sem legenda.",
+      "ultima_violacao": "2026-11-30",
+      "fonte": "memoria/correcoes.md (2026-11-23, 2026-11-30)"
     }
   ],
   "atalhos": [

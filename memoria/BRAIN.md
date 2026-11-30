@@ -61,6 +61,7 @@ O detalhe fica nos arquivos de `memoria/`. Aqui só o que muda decisão. Linhas 
 - Texto pedido mandado no meio do turno ou em bloco de código → "Qual prompt ?", "Qual seu problema em mandar em prompt ?", "E a porra do prompt" (20/11; antes em 18/11) → prompt, legenda e todo texto pedido vão na mensagem final, em texto puro, fora de bloco de código. (correcoes.md, 20/11)
 - Resposta longa → "vai se foser" depois de explicar o cofre → responder só o que perguntou, curto. (correcoes.md:142, aprendizados.md:23)
 - Demora longa sem aviso em peça que ele vê como simples → "Vc ficou todo esse tempo só pra fazer esses dois textos basicos?" (23/11; antes em 05/11 e 18/11) → dizer o tempo na primeira mensagem e mandar uma primeira versão em poucos minutos; acabamento fino só depois de ele ver. (correcoes.md, 23/11)
+- Reel falado com legenda simples e fixa, sem música nem SFX, por seguir o pedido escrito ao pé da letra → "E o vídeo final? Só apareceu um com legenda simples" (23/11), "Cadê as legendas kinect dinâmicas" (30/11) → primeira entrega já com legenda cinética palavra a palavra, destaques maiores nos impactos, frase fixa no topo do quadro 0 até o primeiro corte, SFX coordenados, zoom leve e trilha ou prompt do Suno. (correcoes.md, 23/11 e 30/11)
 
 ## ATALHOS DE DECISÃO
 
