@@ -2,6 +2,21 @@
 
 Métricas dos posts do @drfabioschmidt, registradas a cada leitura. Ativada em 26/10/2026, a pedido dele ("Ativa memória de insights").
 
+## Anúncios Meta em vídeo do Protocolo 7 Dias, 90 dias até 01/12/2026 (Windsor, puxado em 01/12)
+
+Conta 1454243259689590. Compras pelo pixel, atribuição padrão do Meta. Pedido dele: listar os anúncios em vídeo do Protocolo e dizer os melhores. Custo por compra é conta do Claude (gasto dividido por compras).
+
+| Anúncio em vídeo | Post | Gasto | Impressões | Cliques no link | Visualizações da página | Checkouts iniciados | Compras | Gasto por compra | Situação |
+|---|---|---|---|---|---|---|---|---|---|
+| Minha filha (dois anúncios do mesmo post, criados em 29/09 e 12/10) | instagram.com/p/Dd3xp4JsTRE | R$1.559,84 | 28.214 | 621 | 544 | 19 | 8 | R$194,98 | um ativo |
+| Minha filha (primeiro anúncio, 27/09) | instagram.com/p/DdzEV1BsJWJ | R$89,03 | 2.419 | 190 | 88 | 3 | 0 | | pausado |
+| Você não está em paz, vídeo (12/10) | instagram.com/p/Deb5ImUshKW | R$112,42 | 1.820 | 30 | 22 | 5 | 1 | R$112,42 | pausado |
+| Protocolo 7 Dias animado (24/10) | instagram.com/p/De5iT5dsN6N | R$58,75 | 1.214 | 27 | 24 | 1 | 0 | | pausado |
+
+Para comparar, estáticos no mesmo período: L2 navy Tudo que você fala R$1.120,23 e 6 compras (R$186,71 por compra); IMG 8688 R$325,62 e 3 compras (R$108,54); L1 Minimalista papel Fica calma R$220,10 e 1 compra; IMG 7782 Duas horas justificando (criado em 28/11) R$15,84 e 1 compra.
+
+Observação: nenhum anúncio em vídeo foi criado na conta depois de 24/10. Os vídeos do Protocolo feitos nas sessões de novembro (motion 15 s com cozinha, showreel 24 s, anúncio A madrugada, anúncio B, sting 12 s, filme tipográfico, cupom Black Friday, A casa inteira versão Protocolo) não aparecem como anúncio nesta conta e seguem sem dado. Uma compra só não sustenta ranking (Você não está em paz, IMG 7782).
+
 ## Anúncios Meta, 17 a 22/11/2026, semana do cupom BLACK26 (Windsor, puxado em 22/11)
 
 Conta 1454243259689590, campanha P7D | Vendas | Estaticos | Out26. Só três anúncios gastaram; pelos nomes, nenhum é peça de Black Friday. Todos levam para a landing.
