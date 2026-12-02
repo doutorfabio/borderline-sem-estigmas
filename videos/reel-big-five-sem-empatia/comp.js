@@ -304,8 +304,6 @@
       // título fixo do quadro 0 até o primeiro corte, acima dos olhos
       const b0 = wt('L1.2', 'nunca') - 0.04, b1 = wt('L1.2', 'derrubar') - 0.06;
       const out = prog(t, b0 - 0.1, b0);
-      of += strip('BORDERLINE', { x: 502, y: 236, size: 84, fit: 620, bg: RED, color: '#fff', pad: '8px 26px 12px', rot: -2, box: BOX, op: 1 - out, scale: lerp(1.05, 1, eOut(prog(t, 0, 0.25))) });
-      of += strip(`É FRIO<span style="display:inline-block;transform:scale(${lerp(1.16, 1, eOut(prog(t, 0, 0.3)))}) rotate(6deg);color:${AMBER};transform-origin:30% 80%">?</span>`, { x: 502, y: 352, size: 92, color: '#fff', op: 1 - out, shadow: SH });
       if (t >= b0 && t < b1) {
         // b-roll por cima, a fala continua: o rosto que cora
         const q = (t - b0) / (b1 - b0); setImg(foot, 'a', 8.75 + (t - b0)); foot.style.transform = `scale(${lerp(1.04, 1.1, q)})`;
