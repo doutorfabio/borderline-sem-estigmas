@@ -22,7 +22,7 @@
 
   // ---------- narração e tempo
   const LINES = [
-    ['L1', ['Dizem que borderline não tem empatia.', 'Olha o que um café derramado mostra.']],
+    ['L1', ['Quem diz que borderline não tem empatia', 'nunca viu um borderline derrubar um café no colega.']],
     ['L2', ['Você esbarra na xícara.', 'O café vai na blusa da colega.']],
     ['L3', ['Seu rosto queima.', 'Vergonha e medo sobem juntos.']],
     ['L4', ['No Big Five, esse é o primeiro traço:', 'emoção negativa lá no alto.']],
@@ -31,7 +31,7 @@
     ['L7', ['Antes de pensar, você já está limpando.', 'E a mancha aumenta.']],
     ['L8', ['Terceiro traço:', 'pouco tempo entre sentir e agir.']],
     ['P1', 2.5],
-    ['L9', ['Agora troque a pessoa.', 'Mesma copa, mesma colega.']],
+    ['L9', ['Agora troca a pessoa,', 'mesma copa, mesma colega.']],
     ['L10', ['Aqui, vergonha e medo quase não sobem.', 'E o que a colega sente não pesa.']],
     ['L11', ['O café cai igual.', 'A colega diz que está tudo bem.', 'Assunto encerrado.']],
     ['P2', 2.4],
@@ -66,7 +66,7 @@
       A[id] = { s: A[id + '.1'].s, e: A[id + '.' + val.length].e };
     }
     if (M) {
-      A.P1 = { s: A.L8.e + 0.2, e: A.L9.s - 0.05 };
+      A.P1 = { s: A.L8.e + 0.2, e: M.VIR[0] };
       A.P2 = { s: A.L11.e + 0.2, e: A.L12.s - 0.05 };
     }
   })();
@@ -75,7 +75,8 @@
 
   // ---------- cenas
   const S = {};
-  S.hook = [0, A['L1.2'].s - 0.08];
+  const M = window.TIMING;
+  S.hook = [0, M.HOOK];
   S.f1 = [S.hook[1], A['L2.2'].s - 0.05];
   S.f2 = [S.f1[1], A.L3.s - 0.05];
   S.f3 = [S.f2[1], A.L4.s - 0.05];
@@ -86,9 +87,8 @@
   S.f6 = [S.c2[1], A.L8.s - 0.05];
   S.c3 = [S.f6[1], A.P1.s];
   S.f7 = [A.P1.s, A.P1.e];
-  S.t1 = [A.P1.e, A['L9.2'].s - 0.05];
-  S.f8 = [S.t1[1], A.L10.s - 0.05];
-  S.f9 = [S.f8[1], A['L10.1'].s + 0.5 * (A['L10.1'].e - A['L10.1'].s)];
+  S.fb = [M.VIR[0], M.VIR[0] + M.VIR[1]];
+  S.f9 = [S.fb[1], A['L10.1'].s + 0.5 * (A['L10.1'].e - A['L10.1'].s)];
   S.c4 = [S.f9[1], A.L11.s - 0.05];
   S.f10 = [S.c4[1], A['L11.2'].s - 0.05];
   S.f11 = [S.f10[1], A['L11.3'].s - 0.05];
@@ -103,6 +103,8 @@
 
   // filmagem: clipe, tempo de origem em função do progresso u e da duração d, e zoom
   const FOOT = {
+    hook: { clip: 'h', map: (u, d) => Math.max(0, u * d - 1 / 24), z: [1.0, 1.06] },
+    fb: { clip: 'h', map: (u, d) => Math.min(M.HOOK + u * d - 1 / 24, 8.0), z: [1.03, 1.08] },
     f1: { clip: 'a', map: (u, d) => { const end = 2.56, st = Math.max(0, end - d), hold = d - (end - st), tt = u * d; return tt < hold ? st : st + (tt - hold); }, z: [1.07, 1.0] },
     f2: { clip: 'a', map: (u, d) => Math.min(2.67 + u * d, 5.5), z: [1.0, 1.06] },
     f3: { clip: 'a', map: (u, d) => Math.min(5.6 + u * d, 9.9), z: [1.0, 1.06] },
@@ -130,7 +132,7 @@
       rows: [{ ...R1, set: true }, { ...R2, at: wt('L6.2', 'baixa') }] },
     c3: { theme: 'warm', clip: 'a', src: [15.3, 16.6], rot: -2, tag: 'TRAÇO 3', eyebrow: 'BIG FIVE NO BORDERLINE', foot: 'Médias de grupo. Fontes na legenda.',
       rows: [{ ...R1, set: true }, { ...R2, set: true }, { ...R3, at: wt('L8.2', 'pouco') }] },
-    c4: { theme: 'cold', clip: 'c', src: [5.4, 7.0], rot: 3, tag: 'SEM EMPATIA', eyebrow: 'BIG FIVE NESTE PERSONAGEM', foot: 'Personagem ilustrativo. A raiva pode aparecer.',
+    c4: { theme: 'cold', clip: 'c', src: [5.4, 7.0], rot: 3, tag: 'PESSOA FRIA', eyebrow: 'BIG FIVE NESTE PERSONAGEM', foot: 'Personagem ilustrativo. A raiva pode aparecer.',
       focus: [0.62, 0.42, 1.35],
       rows: [{ label: 'EMOÇÃO<br>NEGATIVA', to: 0, val: 'BAIXA', at: wt('L10.1', 'quase') },
         { label: 'SE IMPORTAR<br>COM O OUTRO', to: 0, val: 'BAIXO', at: wt('L10.2', 'sente') },
@@ -140,7 +142,7 @@
   // ---------- imagens
   let pending = [];
   function setImg(el, clip, src) {
-    const n = clamp(Math.round(src * 24) + 1, 1, 481);
+    const n = clamp(Math.round(src * 24) + 1, 1, clip === 'h' ? 193 : 481);
     const url = 'frames/' + clip + '/' + String(n).padStart(4, '0') + '.jpg';
     if (el.dataset.u !== url) { el.dataset.u = url; el.src = url; pending.push(el.decode().catch(() => {})); }
   }
@@ -218,9 +220,9 @@
   }
 
   // ---------- legenda palavra a palavra
-  const HL = { 'L1.1': ['empatia'], 'L1.2': ['café', 'derramado'], 'L2.2': ['blusa'], 'L3.1': ['queima'], 'L5.2': ['não', 'acredita'], 'L5.3': ['despreza'],
+  const HL = { 'L1.2': ['café'], 'L9.1': ['pessoa'], 'L2.2': ['blusa'], 'L3.1': ['queima'], 'L5.2': ['não', 'acredita'], 'L5.3': ['despreza'],
     'L7.2': ['aumenta'], 'L10.2': ['não', 'pesa'], 'L11.3': ['assunto', 'encerrado'], 'L13.1': ['manchada'] };
-  const NOCAP = new Set(['L9.1', 'L9.2', 'L14.1', 'L14.2', 'L15.1']);
+  const NOCAP = new Set(['L14.1', 'L14.2', 'L15.1']);
   const CHUNKS = [];
   (function buildCaps() {
     for (const [id, val] of LINES) {
@@ -261,7 +263,7 @@
     const onPaper = theme === 'paperWarm' || theme === 'paperCold';
     const col = onPaper ? INK : '#FFFFFF';
     const hlCol = onPaper ? (cold ? STEEL : RED) : (cold ? ICE : AMBER);
-    const stroke = onPaper ? '' : '-webkit-text-stroke:7px rgba(0,0,0,.5);paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6);';
+    const stroke = onPaper ? '' : (window.__capStrong ? '-webkit-text-stroke:10px rgba(10,8,6,.88);paint-order:stroke fill;text-shadow:0 4px 16px rgba(0,0,0,.7);' : '-webkit-text-stroke:7px rgba(0,0,0,.5);paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6);');
     const out = prog(t, c.e - 0.085, c.e); const exitSc = lerp(1, 0.86, out), exitOp = 1 - out;
     let html = ''; let size = 62, stack = false;
     if (c.hl) {
@@ -299,25 +301,28 @@
     }
 
     if (k === 'hook') {
-      paper.hidden = false;
-      const out = eIn(prog(t, e - 0.2, e));
-      const inA = spring(t + 0.12, 2.6, 0.6), z = lerp(1, 1.03, u);
-      pb += `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:${COLD};clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)"></div>`;
-      setImg($('imgA'), 'a', lerp(6.5, 7.9, u)); setImg($('imgB'), 'c', lerp(4.4, 5.8, u));
-      placePhoto(phA, $('imgA'), { x: 64 - out * 700 - (1 - inA) * 60, y: 262, w: 440, h: 640 }, 14, -4 + (1 - inA) * -3, z, [0.5, 0.36, 1.25]);
-      placePhoto(phB, $('imgB'), { x: 498 + out * 700 + (1 - inA) * 60, y: 338, w: 440, h: 640 }, 14, 3.5 + (1 - inA) * 3, z, [0.64, 0.38, 2.0]);
-      const qm = { op: 1, scale: lerp(1.16, 1, eOut(prog(t, 0, 0.3))) };
-      o += strip('BORDERLINE', { x: 502, y: 1030, size: 104, fit: 730, bg: RED, color: '#fff', pad: '10px 30px 14px', rot: -2, box: BOX, op: 1 - out, scale: lerp(1.06, 1, eOut(prog(t, 0, 0.25))) });
-      o += strip(`SEM EMPATIA<span style="display:inline-block;transform:scale(${qm.scale}) rotate(${lerp(18, 6, prog(t, 0.3, 0.6))}deg);opacity:${qm.op};color:${RED};transform-origin:30% 80%">?</span>`, { x: 502, y: 1182, size: fit('SEM EMPATIA?', 'Bowlby', 400, 800, 100), color: INK, op: 1 - out });
-      const sub = rise(t, 0.55);
-      o += strip('O MESMO CAFÉ. DUAS PESSOAS.', { x: 502, y: 1312 + sub.dy * 0.4, size: 34, font: 'Mont', color: INK, ls: 3, op: sub.op * (1 - out) });
-      // fitas
-      o += `<div class="abs" style="left:${200 - out * 700}px;top:244px;width:150px;height:40px;background:rgba(204,0,0,.86);transform:rotate(-7deg)"></div>`;
-      o += `<div class="abs" style="left:${660 + out * 700}px;top:318px;width:150px;height:40px;background:rgba(42,88,120,.88);transform:rotate(6deg)"></div>`;
-      capTheme = 'paperWarm';
-      flash = 0;
+      // título fixo do quadro 0 até o primeiro corte, acima dos olhos
+      const b0 = wt('L1.2', 'nunca') - 0.04, b1 = wt('L1.2', 'derrubar') - 0.06;
+      const out = prog(t, b0 - 0.1, b0);
+      of += strip('BORDERLINE', { x: 502, y: 236, size: 84, fit: 620, bg: RED, color: '#fff', pad: '8px 26px 12px', rot: -2, box: BOX, op: 1 - out, scale: lerp(1.05, 1, eOut(prog(t, 0, 0.25))) });
+      of += strip(`É FRIO<span style="display:inline-block;transform:scale(${lerp(1.16, 1, eOut(prog(t, 0, 0.3)))}) rotate(6deg);color:${AMBER};transform-origin:30% 80%">?</span>`, { x: 502, y: 352, size: 92, color: '#fff', op: 1 - out, shadow: SH });
+      if (t >= b0 && t < b1) {
+        // b-roll por cima, a fala continua: o rosto que cora
+        const q = (t - b0) / (b1 - b0); setImg(foot, 'a', 8.75 + (t - b0)); foot.style.transform = `scale(${lerp(1.04, 1.1, q)})`;
+        window.__capStrongOff = true;
+      } else {
+        foot.style.transform = `scale(${lerp(1.0, 1.05, u) + (t >= b1 ? 0.05 : 0)})`;
+      }
     }
-
+    if (k === 'fb') {
+      // a cor esfria enquanto ele fala
+      const cold = eInOut(prog(t, s + 0.1, s + 1.6));
+      of += `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#2f6088;mix-blend-mode:color;opacity:${0.34 * cold}"></div>`;
+      const a = pop(t, wt('L9.2', 'mesma', 0), 0.2), b2 = pop(t, wt('L9.2', 'mesma', 1), 0.2);
+      of += strip('MESMA COPA', { x: 502, y: 240, size: 54, font: 'Mont', bg: PAPERW, color: INK, pad: '12px 22px', rot: -2, op: a.op, scale: a.scale, box: BOX });
+      of += strip('MESMA COLEGA', { x: 502, y: 350, size: 54, font: 'Mont', bg: '#F1F6FA', color: '#1E3F5A', pad: '12px 22px', rot: 1.5, op: b2.op, scale: b2.scale, box: BOX });
+      capTheme = 'footCold';
+    }
     if (COL[k]) {
       const c = COL[k]; const warm = c.theme === 'warm';
       paper.hidden = false; paper.style.background = warm ? CREAM : COLD;
@@ -372,7 +377,7 @@
     }
     if (k === 'f9') {
       const q = prog(t, s + 0.14, s + 0.3); const sc = q <= 0 ? 1.2 : lerp(1.2, 1, eOut(q));
-      of += strip('SEM EMPATIA', { x: 502, y: 330, size: 80, fit: 620, bg: '#F1F6FA', color: '#1E3F5A', pad: '12px 30px 16px', rot: -5, op: q <= 0 ? 0 : 1, scale: sc, box: BOX });
+      of += strip('PESSOA FRIA', { x: 502, y: 330, size: 80, fit: 620, bg: '#F1F6FA', color: '#1E3F5A', pad: '12px 30px 16px', rot: -5, op: q <= 0 ? 0 : 1, scale: sc, box: BOX });
       const r2 = rise(t, s + 0.45);
       of += strip('personagem ilustrativo', { x: 500, y: 470 + r2.dy * 0.4, size: 28, font: 'Mont', weight: 800, color: '#fff', op: r2.op, shadow: SH });
     }
@@ -401,7 +406,7 @@
         return `<div class="abs" style="left:${x}px;top:296px;width:430px;height:478px;transform:perspective(1400px) translateY(${lerp(-90, 0, inU) + Math.sin((t - s) * 1.2 + x) * 3}px) rotateX(${lerp(-28, 0, inU)}deg) rotateY(${warm ? 5 : -5}deg) scale(${lerp(1, 1.03, u)});transform-origin:50% 0;opacity:${prog(t, s + delay, s + delay + 0.15)};background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.3)">` +
           `<div class="abs nowrap" style="left:0;top:0;width:430px;height:86px;background:${col};color:#fff;font:400 ${warm ? 44 : 40}px/86px 'Bowlby';text-align:center">${title}</div>${rows}</div>`;
       };
-      of += mk(62, true, 'BORDERLINE', [1, 0.5, 0], 0.1) + mk(512, false, 'SEM EMPATIA', [0, 0, 0], 0.26);
+      of += mk(62, true, 'BORDERLINE', [1, 0.5, 0], 0.1) + mk(512, false, 'PESSOA FRIA', [0, 0, 0], 0.26);
       capTheme = 'foot';
     }
     if (k === 'f15') capTheme = 'foot';
@@ -428,6 +433,7 @@
     }
 
     overFoot.innerHTML = of; over.innerHTML = o; $('paperBg').innerHTML = pb;
+    window.__capStrong = (k === 'hook' || k === 'fb') && !window.__capStrongOff; window.__capStrongOff = false;
     $('cap').innerHTML = captions(t, capTheme);
     $('flash').style.opacity = flash; $('fade').style.opacity = fade;
   }
@@ -435,7 +441,8 @@
   // ---------- plano de efeitos sonoros (lido pelo render)
   const SFX = [];
   const sfx = (t, file, peak, extra) => SFX.push(Object.assign({ t: Math.max(0, t), file, peak }, extra || {}));
-  sfx(0.0, 'editorpro/Shutter_Camera.mp3', -24);
+  sfx(wt('L1.2', 'nunca') - 0.14, 'editorpro/Whoosh_Swipe9.mp3', -27);
+  sfx(wt('L1.2', 'derrubar') - 0.16, 'editorpro/Whoosh_Fino6.mp3', -28);
   sfx(S.hook[1] - 0.12, 'editorpro/Whoosh_Swipe9.mp3', -25);
   ['c1', 'c2', 'c3'].forEach((k, i) => {
     sfx(S[k][0], i % 2 ? 'editorpro/Shutter_Camera2.mp3' : 'editorpro/Shutter_Camera.mp3', -24);
@@ -444,7 +451,7 @@
     sfx(S[k][1] - 0.1, i % 2 ? 'editorpro/Whoosh_Fino6.mp3' : 'editorpro/Whoosh_Swipe9.mp3', -27);
   });
   sfx(S.f5[0] + 0.2, 'editorpro/Futurista_Click4.mp3', -27);
-  sfx(S.t1[0] - 0.05, 'editorpro/Whoosh_Gelo.mp3', -23, { dur: 1.7 });
+  sfx(S.fb[0] - 0.05, 'editorpro/Whoosh_Gelo.mp3', -25, { dur: 1.7 });
   sfx(S.f9[0] + 0.24, 'gerados/Carimbo_tipografico_papel.mp3', -19, { ss: 0.2, dur: 0.5, hp: 150 });
   sfx(S.c4[0], 'editorpro/Shutter_Camera2.mp3', -24);
   sfx(S.c4[0] + 0.32, 'editorpro/HUD_Pop-Up2.mp3', -27);
