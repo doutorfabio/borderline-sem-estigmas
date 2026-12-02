@@ -1,0 +1,5 @@
+{"dur":21.3,"off":0.25,"voice":"/tmp/claude-0/-workspace-borderline-sem-estigmas/07a47727-8b19-5425-9c1f-6a3f8d3d04f6/scratchpad/audio/narB.wav","voice_end":20.10,"voice_fade":0.06,
+ "base":"/tmp/claude-0/-workspace-borderline-sem-estigmas/07a47727-8b19-5425-9c1f-6a3f8d3d04f6/scratchpad/build/baseB.mp4","ov":"/tmp/claude-0/-workspace-borderline-sem-estigmas/07a47727-8b19-5425-9c1f-6a3f8d3d04f6/scratchpad/build/ovB","out":"/tmp/claude-0/-workspace-borderline-sem-estigmas/07a47727-8b19-5425-9c1f-6a3f8d3d04f6/scratchpad/build/out/protocolo-bote-v1-21s.mp4",
+ "sfx":[["editorpro/Whoosh_Swipe9.mp3",0,0.6,6.18,-27],["editorpro/Whoosh_Fino6.mp3",0,1.4,8.15,-28],["editorpro/Futurista_Click7.mp3",0,0.8,9.03,-28],
+        ["editorpro/HUD_Pop-Up2.mp3",0,0.7,10.47,-25],["editorpro/Whoosh_Fino6.mp3",0,1.4,13.25,-28],["editorpro/Futurista_Click4.mp3",0,0.8,15.65,-28],
+        ["gerados/Carimbo_tipografico_papel.mp3",1.40,0.45,19.78,-19]]}
