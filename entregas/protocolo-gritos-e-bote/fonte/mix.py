@@ -50,6 +50,6 @@ print('mix: %.1f LUFS, pico %.1f dBFS' % (i1, p1))
 # 4 vídeo: base + camada de texto por número de quadro + fade final de 0,1 s
 out = cfg['out']
 run(['ffmpeg', '-v', 'error', '-y', '-i', cfg['base'], '-framerate', '30', '-i', cfg['ov'] + '/%05d.png', '-i', 'mix.wav', '-filter_complex',
-     f"[0:v]setpts=N/30/TB[b];[1:v]setpts=N/30/TB,format=rgba[o];[b][o]overlay=0:0:format=auto,fade=t=out:st={T-0.1}:d=0.1,format=yuv420p[v]",
+     f"[0:v]setpts=N/30/TB,tpad=stop_mode=clone:stop_duration=0.3[b];[1:v]setpts=N/30/TB,format=rgba[o];[b][o]overlay=0:0:format=auto,fade=t=out:st={T-0.1}:d=0.1,format=yuv420p[v]",
      '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', str(T), '-movflags', '+faststart', out], check=True)
 print('ok', out, os.path.getsize(out) // 1024, 'KB')
