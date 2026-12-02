@@ -39,7 +39,7 @@ run(['ffmpeg', '-v', 'error', '-y'] + args + ['-filter_complex', ';'.join(fc), '
 # 3 mix com limitador sem ganho automático (level=0)
 def mix(extra):
     run(['ffmpeg', '-v', 'error', '-y', '-i', 'voz.wav', '-i', 'sfx.wav', '-filter_complex',
-         f"[0:a][1:a]amix=inputs=2:normalize=0,volume={extra:.2f}dB,alimiter=limit=0.84:level=0:attack=3:release=60,afade=t=out:st={T-0.12}:d=0.12[m]",
+         f"[0:a][1:a]amix=inputs=2:normalize=0,volume={extra:.2f}dB,alimiter=limit=0.79:level=0:attack=3:release=60,afade=t=out:st={T-0.12}:d=0.12[m]",
          '-map', '[m]', '-ar', '48000', 'mix.wav'], check=True)
     return lufs('mix.wav')
 i1, p1 = mix(0.0)

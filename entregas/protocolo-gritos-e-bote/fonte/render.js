@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 (async () => {
   const V = process.argv[2] || 'A', mode = process.argv[3] || 'frames';
-  const dur = V === 'A' ? 24.5 : 21.3, FPS = 30;
+  const dur = V === 'A' ? 23.7 : 23.0, FPS = 30;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.join(__dirname, 'overlay.html') + '?v=' + V);
