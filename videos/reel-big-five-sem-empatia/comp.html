@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Mont';src:url('node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'Mont';src:url('node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2');font-weight:800}
+@font-face{font-family:'Mont';src:url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2');font-weight:900}
+@font-face{font-family:'Bowlby';src:url('node_modules/@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Bodoni';src:url('node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-900-italic.woff2') format('woff2');font-style:italic;font-weight:900}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Mont',sans-serif}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#foot{object-fit:cover;transform-origin:50% 45%}
+.paper{background:#EFE6D6}
+.paper .grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.55;background-size:256px 256px}
+.photo{position:absolute;left:0;top:0;background:#FBF8F1;box-shadow:0 30px 60px rgba(40,25,10,.28),0 6px 14px rgba(40,25,10,.18);overflow:hidden;transform-origin:50% 50%}
+.photo img{position:absolute;object-fit:cover}
+.photo .dots{position:absolute;mix-blend-mode:multiply;opacity:.22;background-image:radial-gradient(circle at 50% 50%,rgba(20,14,10,.9) 0 1.5px,transparent 1.7px);background-size:7px 7px}
+.abs{position:absolute}
+.nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="foot" class="layer" alt="">
+  <div id="overFoot" class="layer"></div>
+  <div id="paper" class="layer paper" hidden><div id="paperBg" class="layer"></div><div class="grain" id="grain"></div></div>
+  <div id="phA" class="photo" hidden><img id="imgA" alt=""><div class="dots"></div></div>
+  <div id="phB" class="photo" hidden><img id="imgB" alt=""><div class="dots"></div></div>
+  <div id="over" class="layer"></div>
+  <div id="cap" class="layer"></div>
+  <div id="flash" class="layer" style="background:#fff;opacity:0"></div>
+  <div id="fade" class="layer" style="background:#000;opacity:0"></div>
+</div>
+<script src="timing.js"></script>
+<script src="comp.js"></script>
+</body>
+</html>

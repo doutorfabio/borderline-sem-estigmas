@@ -1,0 +1,10 @@
+{
+  "name": "reel-big-five-sem-empatia",
+  "private": true,
+  "dependencies": {
+    "@fontsource/bodoni-moda": "*",
+    "@fontsource/bowlby-one": "*",
+    "@fontsource/inter": "*",
+    "@fontsource/montserrat": "*"
+  }
+}
