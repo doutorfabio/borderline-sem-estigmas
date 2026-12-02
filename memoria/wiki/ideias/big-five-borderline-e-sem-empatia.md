@@ -3,7 +3,7 @@ titulo: Big Five, borderline e o personagem sem empatia (mesma cena, dois painé
 tipo: ideia
 criado: 2026-12-02
 fonte: informado pelo Dr. Fabio em 2026-12-02 (tema, personagem sem empatia, cores e clima acompanhando); PubMed em 2026-12-02
-status: roteiro
+status: gravado
 formato: a definir por ele (texto dos momentos visuais entregue no chat)
 publico: pessoa com TPB
 funcao: alcance
@@ -78,4 +78,4 @@ A tabela 3 de Samuel e Widiger 2008 (o texto aberto veio sem ela; por isso a pe�
 
 ## Destino
 
-Tese aprovada em 02/12/2026 ("Vamos criar então"). Formato: Reel de 60 s em 3 clipes de 20 s do Seedance. Cenas e prompts em `entregas/reel-big-five-sem-empatia/cenas-e-prompts-seedance.md` (branch claude/eloquent-mendel-6qq60w). Aguardando os clipes e a resposta sobre narração.
+Tese aprovada em 02/12/2026 ("Vamos criar então"). Reel montado em 02/12 (v1, 57 s, voz clonada em take único): `entregas/reel-big-five-sem-empatia/reel_big_five_v1_57s.mp4`, com capa, legenda e narração na mesma pasta; projeto em `videos/reel-big-five-sem-empatia/` (branch claude/eloquent-mendel-6qq60w). Veredito registrado no [[placar-vereditos]]: teste. Aguardando a reação dele e a trilha do Suno.
