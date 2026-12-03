@@ -57,3 +57,9 @@ Fala dele: "Drive tem Swoosh, huds, clicks etc".
 - Ambiente_Abafado.mp3 (10,1 s; muito baixo, -49 dB RMS; centroide 333 Hz): som de debaixo d'água, trecho dissociado, isolamento.
 - WARP_SFX_02.wav (1,0 s; 67% abaixo de 120 Hz): distorção de imagem, troca de estado. Usar só com passa-alta em 180 Hz (regra sem grave).
 - Glitch_01.wav (0,8 s; 69% abaixo de 120 Hz): falha, apagão, texto se desfazendo. Usar só com passa-alta em 250 Hz.
+
+## gerados/ em 03/12/2026 (Reel Foge de elogio, por prompt do Claude, gerados por ele no Venice)
+
+- Relogio_tique_seco.mp3 (8,0 s; tiques em 0,12, 1,10, 2,09, 3,06, 4,05 s e depois a cada ~1 s; 47% abaixo de 120 Hz por zumbido de fundo, usar só com passa-alta em 300 Hz): espera, tempo passando, quanto tempo falta. Usados quatro tiques, o primeiro no corte de 13,03 s.
+- Ding_suave_1500Hz.mp3 (8,0 s; tom de 1500 Hz, pico em 0,27 s, cai até ~3 s; 0% abaixo de 120 Hz): frase final, palavra que fecha. Usado só 1,6 s, com fade, no respiro antes de Só obrigado.
+- O terceiro arquivo (pedido como tape stop) veio como chiado agudo de 1,9 s, sem queda de tom. Não guardado.
