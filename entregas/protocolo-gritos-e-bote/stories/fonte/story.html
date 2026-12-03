@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../build/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(../build/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(../build/node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:#0D0D0D;overflow:hidden;color:#fff}
+.card{position:absolute;left:108px;top:250px;width:864px;border-radius:44px;overflow:hidden;background-repeat:no-repeat;background-size:864px 1536px;box-shadow:0 0 0 2px rgba(255,255,255,.07)}
+.txt{position:absolute;left:108px;width:864px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.band{display:inline-block;background:#CC0000;font-family:Anton;font-size:44px;letter-spacing:3px;padding:2px 20px 6px;line-height:1.1}
+.prog{display:flex;gap:10px}.prog i{display:block;width:58px;height:8px;border-radius:4px;background:rgba(255,255,255,.22)}.prog i.on{background:#FFCB1F}
+h1{font-family:Anton;font-weight:400;font-size:104px;line-height:1.05;margin:16px 0 22px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+h1 em{font-style:normal;color:#FFCB1F}
+.it{display:flex;gap:22px;margin-bottom:22px;align-items:flex-start}
+.ic{flex:0 0 46px;height:46px;border-radius:12px;background:#FFCB1F;margin-top:3px;display:flex;align-items:center;justify-content:center}
+.it b{display:block;font-family:Mont;font-weight:800;font-size:42px;line-height:1.15;letter-spacing:-.5px;white-space:nowrap}
+.it span{display:block;font-family:Mont;font-weight:700;font-size:34px;line-height:1.25;color:rgba(255,255,255,.74);white-space:nowrap}
+.cta{margin-top:6px}
+.cta p{font-family:Mont;font-weight:700;font-size:36px;line-height:1.2;margin:0 0 14px;white-space:nowrap}
+.stamp{display:inline-block;background:#CC0000;font-family:Anton;font-size:124px;letter-spacing:4px;line-height:1;padding:4px 34px 14px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+</style></head><body><div class="card" id="card"></div><div class="txt" id="txt"></div>
+<script>
+const n=+new URLSearchParams(location.search).get('n')||1, off=+new URLSearchParams(location.search).get('off')||0;
+const D={1:{h:740,t:'NA HORA DA <em>CRISE</em>',items:[['Frase de presença','pra mostrar que você está ali'],['Parar de discutir detalhe','quando a crise está no auge'],['Pausa com hora de voltar','parar a conversa e retomar depois']]},
+2:{h:740,t:'FORA DA <em>CRISE</em>',items:[['Pós-crise','a conversa curta quando a casa acalma'],['Limite sem briga','dizer não sem abrir outra discussão'],['Previsibilidade','uma rotina que a casa consegue prever']]},
+3:{h:500,t:'E VOCÊ, QUE <em>CUIDA</em>',items:[['Autocuidado de quem cuida','um dos sete dias é sobre você'],['Um procedimento por dia',''],['A pessoa não precisa assistir','nem concordar']],cta:1}}[n];
+const c=document.getElementById('card'); c.style.height=D.h+'px'; c.style.backgroundImage=`url(f${n}.png)`; c.style.backgroundPosition=`0 ${-off}px`;
+const ck='<svg width="28" height="28" viewBox="0 0 28 28"><path d="M5 14.5l6 6L23 8" fill="none" stroke="#0D0D0D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let h=`<div class="row"><span class="band">PROTOCOLO 7 DIAS</span><span class="prog">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span></div><h1>${D.t}</h1>`;
+for(const [a,b] of D.items) h+=`<div class="it"><div class="ic">${ck}</div><div><b>${a}</b>${b?`<span>${b}</span>`:''}</div></div>`;
+if(D.cta) h+=`<div class="cta"><p>Pra receber, responda este story<br>com a palavra:</p><span class="stamp">COMEÇAR</span></div>`;
+const t=document.getElementById('txt'); t.innerHTML=h; t.style.top=(250+D.h+30)+'px';
+window.ready=document.fonts.ready.then(async()=>{await Promise.all([document.fonts.load('100px Anton'),document.fonts.load('800 42px Mont'),document.fonts.load('700 34px Mont')]);
+  const r=t.getBoundingClientRect(); let x1=0; t.querySelectorAll('b,span,h1,p,.stamp').forEach(e=>{x1=Math.max(x1,e.getBoundingClientRect().right)});
+  return {bottom:Math.round(r.bottom),right:Math.round(x1)};});
+</script></body></html>
