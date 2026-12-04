@@ -11,6 +11,7 @@ import {
 import { MitoApego } from "./MitoApego";
 import { MitoRindo } from "./MitoRindo";
 import { ParouDeExplodir, inicioCenas } from "./ParouDeExplodir";
+import { ParouDeExplodirNarrado, TOTAL as TOTAL_NARRADO } from "./ParouDeExplodirNarrado";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -62,6 +63,14 @@ export const RemotionRoot: React.FC = () => {
         id="ParouDeExplodir"
         component={ParouDeExplodir}
         durationInFrames={inicioCenas.total}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ParouDeExplodirNarrado"
+        component={ParouDeExplodirNarrado}
+        durationInFrames={TOTAL_NARRADO}
         fps={30}
         width={1080}
         height={1920}
