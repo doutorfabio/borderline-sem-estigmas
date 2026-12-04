@@ -1022,3 +1022,40 @@ export const ParouDeExplodirCurto: React.FC<{ semTexto?: boolean; comVoz?: boole
     </SemTexto.Provider>
   );
 };
+
+// ============ Thumb (capa do Reel, texto dentro do recorte 3:4 do grid) ============
+export const ParouDeExplodirThumb: React.FC = () => {
+  useFontes();
+  const top = 830;
+  const fh = H - top;
+  const foto = (arq: string) => <Foto arq={arq} top={top} height={fh} escala={1.02} pos="50% 22%" />;
+  return (
+    <Papel>
+      {foto("festa-triste.png")}
+      <div style={{ position: "absolute", left: 0, top, width: W, height: fh, overflow: "hidden" }}>
+        <Confete n={40} seed="c1b" t={70} area={{ top: -40, height: fh }} escala={0.7} blur={2.2} />
+      </div>
+      {foto("moca-triste.png")}
+      <div style={{ position: "absolute", left: 0, top, width: W, height: fh, overflow: "hidden" }}>
+        <Confete n={26} seed="c1f" t={70} area={{ top: -40, height: fh }} escala={1.35} blur={1} />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: ESQ,
+          top: 300,
+          width: LARG,
+          fontFamily: DISPLAY,
+          fontSize: 126,
+          lineHeight: 0.98,
+          color: TINTA,
+          letterSpacing: -1,
+        }}
+      >
+        <div style={{ whiteSpace: "nowrap" }}>BORDERLINE PAROU</div>
+        <div style={{ whiteSpace: "nowrap" }}>DE EXPLODIR.</div>
+      </div>
+      <Faixa linhas={["TAMBÉM PAROU DE RIR."]} inicio={-200} top={590} size={100} />
+    </Papel>
+  );
+};
