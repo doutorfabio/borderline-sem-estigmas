@@ -538,8 +538,8 @@ const Cena3: React.FC = () => {
             width: LARG,
             fontFamily: CORPO,
             fontWeight: 600,
-            fontSize: 74,
-            lineHeight: 1.08,
+            fontSize: 84,
+            lineHeight: 1.06,
             color: TINTA,
           }}
         />
@@ -558,8 +558,8 @@ const Cena3: React.FC = () => {
             width: LARG,
             fontFamily: CORPO,
             fontWeight: 600,
-            fontSize: 74,
-            lineHeight: 1.08,
+            fontSize: 84,
+            lineHeight: 1.06,
             color: TINTA,
             display: f >= B2 ? "block" : "none",
           }}
@@ -664,7 +664,7 @@ const Cena4: React.FC = () => {
       {tile("TROCA", VERMELHO, colD, 6, 700)}
       {LINHAS4.map((l, i) => {
         const s = ROW4[i];
-        const top = 370 + i * 330;
+        const top = 370 + i * 370;
         const linha = io(f, s - 8, s + 10, 0, 1, Easing.inOut(Easing.cubic));
         return (
           <React.Fragment key={i}>
@@ -873,18 +873,24 @@ const Cena7: React.FC = () => {
         passo={1.5}
         style={{ ...corpo, top: 270 }}
       />
-      <Etiqueta txt="SE VOCÊ MORA COM ELA" cor={TINTA} top={740} inicio={C7.tag2} />
+      <Etiqueta txt="SE VOCÊ MORA COM ELA" cor={TINTA} top={810} inicio={C7.tag2} />
       <Palavras
         pecas={parse("Não comemore só o silêncio. Pergunte do que ela sentiu falta esta semana.")}
         inicio={C7.tag2 + 10}
         passo={1.5}
-        style={{ ...corpo, top: 860 }}
+        style={{ ...corpo, top: 930 }}
       />
       <Palavras
-        pecas={parse("Se o vazio vier junto com vontade de sumir, ligue 188, o CVV.")}
+        pecas={parse("Se o vazio vier junto com vontade de sumir,")}
         inicio={C7.cvv}
         passo={1.5}
-        style={{ ...corpo, top: 1200 }}
+        style={{ ...corpo, top: 1250 }}
+      />
+      <Palavras
+        pecas={parse("ligue 188, o CVV.")}
+        inicio={C7.cvv + 13}
+        passo={1.5}
+        style={{ ...corpo, top: 1250 + 160 }}
       />
     </Papel>
   );
