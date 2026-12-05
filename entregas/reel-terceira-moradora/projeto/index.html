@@ -70,7 +70,7 @@ window.setT=async function(t,frame){
   const sc=p<1?1.22-0.22*p*p:1+0.04*Math.pow(1-cl((t-STAMP)/0.15),2);st.style.opacity=Math.min(p*p,po);
   st.style.transform='translate(-50%,-50%) rotate(-4deg) scale('+sc.toFixed(4)+')'}
  // protocolo
- const pb=document.getElementById('pb');const P0=28.2;
+ const pb=document.getElementById('pb');const P0=99;
  if(t<P0)pb.style.opacity=0;else{const e=ob(cl((t-P0)/0.26));pb.style.opacity=cl((t-P0)/0.08);pb.style.transform='translate(-50%,-50%) translateY('+((1-e)*26).toFixed(2)+'px) scale('+(0.85+0.15*e).toFixed(4)+')'}
  document.getElementById('fade').style.opacity=cl((t-(DUR-0.1))/0.1);
  let b=null;for(const [s] of els){if(+s.style.opacity>0)b=box(b,s)}

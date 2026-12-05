@@ -7,8 +7,7 @@ C=[(7,"*EXEMPLAR.",1368,"hero"),(8,"NUNCA FALTOU.",1368,""),
 (12,"REFERÊNCIAS.",1368,""),(13,"A *TOALHA,/O PRATO/E A TORNEIRA.",1368,""),
 (22,"O NOSSO/*DOMINGO?",1368,""),(25,"*INTEIRO?",1432,"hero"),
 (27,"JANTA, SOFÁ/E O CONTROLE REMOTO.",1452,""),
-(33,"E VOCÊS/*CONTRATAM.",1368,""),
-(38,"*7 *DIAS/PARA APRENDER A/*NEGOCIAR/O CONTRATO.",1312,"")]
+(33,"E VOCÊS/*CONTRATAM.",1368,"")]
 F=[(6,"PONTUALIDADE?",6.45),(10,"EXPERIÊNCIA ANTERIOR?",12.45),(20,"PRETENSÃO SALARIAL?",16.8667),(26,"BENEFÍCIOS.",20.73)]
 alias={'7':'sete'}
 chunks=[]
@@ -27,7 +26,7 @@ for i,txt,y,kind in C:
         lines.append(M)
     chunks.append({'lines':lines,'y':y,'hero':kind=='hero','t0':lines[0][0]['s'],'e':W[i-1]['e']})
 for a,b in zip(chunks,chunks[1:]): a['t1']=min(b['t0']-0.02,a['e']+0.9)
-chunks[-1]['t1']=28.2
+chunks[-1]['t1']=99
 for c in chunks:
     if c['t0']>16.9 and c['t0']<17.1: c['t1']=17.8667
     if c['t0']>18.5 and c['t0']<18.6: c['t1']=20.7333
