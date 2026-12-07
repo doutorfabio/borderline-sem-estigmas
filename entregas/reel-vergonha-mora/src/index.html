@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reel Vergonha mora: legenda cinética e telas de motion</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Anton;font-weight:400;src:url(fonts/anton-latin-400-normal.woff2) format('woff2')}
+:root{--red:#CC0000;--ink:#0D0D0D;--cream:#F2EADB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;text-transform:uppercase;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 38%;will-change:transform}
+/* título fixo */
+#title{position:absolute;left:54px;width:896px;top:215px;text-align:center}
+.tband{display:inline-block;font:900 96px/1.1 Montserrat;color:#fff;background:var(--red);border-radius:14px;padding:4px 30px 8px;letter-spacing:-1px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.tl{font:800 58px/1.16 Montserrat;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.55);letter-spacing:-.5px}
+.tl:first-of-type{margin-top:14px}
+/* legenda */
+.blk{position:absolute;left:122px;width:760px;top:1392px;text-align:center;display:none;will-change:transform,opacity}
+.ln{display:flex;justify-content:center;align-items:center;gap:0 18px;white-space:nowrap;margin:6px 0}
+.w{display:inline-block;will-change:transform,opacity}
+.w.n{font:800 68px/1.12 Montserrat;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.55);letter-spacing:-.5px}
+.w.h{position:relative;font:900 86px/1.1 Montserrat;color:#fff;padding:2px 22px 6px;letter-spacing:-.5px}
+.w.h .bg{position:absolute;inset:0;background:var(--red);border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.4);transform-origin:0 50%}
+.w.h .tx{position:relative;display:inline-block}
+.w.b{position:relative;font:400 165px/1.04 Anton;letter-spacing:.012em}
+.w.b .bk,.w.b .fr{display:block;white-space:nowrap}
+.w.b .bk{position:absolute;left:0;top:0;color:var(--ink);-webkit-text-stroke:11px var(--ink);text-shadow:0 8px 22px rgba(0,0,0,.55)}
+.w.b .fr{position:relative;color:#fff}
+.lt{display:inline-block;transform-origin:50% 86%;will-change:transform}
+.sp{display:inline-block;width:.26em}
+/* telas de motion */
+.motion{position:absolute;inset:0;display:none;overflow:hidden}
+#m1{background:var(--cream)}
+#m2{background:var(--red)}
+.bw{position:absolute;white-space:nowrap;font-family:Anton;font-weight:400;line-height:1;letter-spacing:.012em}
+.lab{position:absolute;white-space:nowrap;font-family:Montserrat;font-weight:800;line-height:1;letter-spacing:1.5px}
+.lab .lw{display:inline-block;margin:0 .14em;will-change:transform,opacity}
+#vband{position:absolute;background:var(--red);border-radius:16px;will-change:transform,opacity}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="bg" alt="">
+  <div id="title">
+    <div class="tband au">Borderline</div>
+    <div class="tl au">Por que parece</div>
+    <div class="tl au">contraditório</div>
+  </div>
+  <div id="cap"></div>
+  <div id="m1" class="motion"></div>
+  <div id="m2" class="motion"></div>
+</div>
+<script src="data.js"></script>
+<script>
+'use strict';
+const FPS = 30, W = window.W;
+const qs = new URLSearchParams(location.search);
+const BASE = qs.get('frames') || 'frames/';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOutCubic = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOutBack = (x, s = 1.6) => { x = clamp(x); return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+// mola: 0 em tau<=0, passa um pouco de 1 e assenta
+const spring = (tau, k = 11, w = 16) => tau <= 0 ? 0 : 1 - Math.exp(-k * tau) * Math.cos(w * tau);
+// decaimento oscilante: 1 em tau=0, assenta em 0
+const ring = (tau, k = 9, w = 16) => tau <= 0 ? 0 : Math.exp(-k * tau) * Math.cos(w * tau);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+// ---------------------------------------------------------------- cortes e zoom
+const M1 = { t0: 814 / FPS, t1: 945 / FPS };    // Esse espaço entre saber e conseguir agir diferente é onde a vergonha dela mora
+const M2 = { t0: 1338 / FPS, t1: 1468 / FPS };  // A rejeição nem sempre é tão catastrófica. Mesmo que naquele momento, pra você seja
+const TITLE_END = 116 / FPS;                    // primeiro corte dele
+const ZOOM = [
+  { a: 213, b: 251, z0: 1.05, z1: 1.05 },   // Ou pelo menos parece
+  { a: 608, b: 654, z0: 1.06, z1: 1.06 },   // Mas se irrita quando você ajuda
+  { a: 742, b: 785, z0: 1.00, z1: 1.05 },   // Pior, sabe de tudo isso
+  { a: 786, b: 813, z0: 1.05, z1: 1.09 },   // Não consegue parar
+  { a: 1257, b: 1337, z0: 1.00, z1: 1.07 }, // décadas e ninguém teve a paciência de explicar
+  { a: 1734, b: 1772, z0: 1.00, z1: 1.04 }, // Você se reconheceu nisso aqui?
+];
+
+// ---------------------------------------------------------------- blocos da legenda
+// cada bloco: linhas de [índice da palavra, texto, estilo (n normal, h tarja, b grande), tamanho opcional]
+const B = [
+  { l: [[[0, 'Ser'], [1, 'mãe']]] },
+  { l: [[[2, 'ou'], [3, 'pai'], [4, 'de']]] },
+  { l: [[[5, 'alguém'], [6, 'com']]] },
+  { l: [[[7, 'borderline', 'h']]] },
+  { l: [[[8, 'é'], [9, 'uma'], [10, 'das']]] },
+  { l: [[[11, 'experiências']], [[12, 'mais'], [13, 'difíceis']]] },
+  { l: [[[14, 'de'], [15, 'entender']]] },
+  { l: [[[16, 'não'], [17, 'porque'], [18, 'são']]] },
+  { l: [[[19, 'difíceis'], [20, 'de'], [21, 'amar']]] },
+  { l: [[[22, 'mas'], [23, 'porque'], [24, 'são']]] },
+  { l: [[[25, 'contraditórios', 'b']]] },
+  { l: [[[26, 'ou'], [27, 'pelo'], [28, 'menos']]] },
+  { l: [[[29, 'parece', 'h']]] },
+  { l: [[[30, 'mandou'], [31, 'você'], [32, 'sair']]] },
+  { l: [[[33, 'do'], [34, 'quarto']]] },
+  { l: [[[35, 'mas'], [36, 'ficou']]] },
+  { l: [[[37, 'muito']], [[38, 'magoada', 'h']]] },
+  { l: [[[39, 'quando'], [40, 'você'], [41, 'saiu']]] },
+  { l: [[[42, 'já'], [43, 'disse'], [44, 'que']]] },
+  { l: [[[45, 'você'], [46, 'é'], [47, 'a']]] },
+  { l: [[[48, 'única', 'h'], [49, 'pessoa']]] },
+  { l: [[[50, 'que'], [51, 'entende']]] },
+  { l: [[[52, 'uma'], [53, 'hora'], [54, 'depois']]] },
+  { l: [[[55, 'você'], [56, 'não'], [57, 'entende']]] },
+  { l: [[[58, 'absolutamente']], [[59, 'nada', 'b', 168]]] },
+  { l: [[[60, 'e'], [61, 'com'], [62, 'a']]] },
+  { l: [[[63, 'mesma']], [[64, 'convicção', 'h']]] },
+  { l: [[[65, 'quer'], [66, 'a'], [67, 'sua']]] },
+  { l: [[[68, 'ajuda', 'h']]] },
+  { l: [[[69, 'mais'], [70, 'do'], [71, 'que']]] },
+  { l: [[[72, 'qualquer'], [73, 'coisa']]] },
+  { l: [[[74, 'mas'], [75, 'se'], [76, 'irrita']]] },
+  { l: [[[77, 'quando'], [78, 'você']], [[79, 'ajuda', 'h']]] },
+  { l: [[[80, 'te ama', 'b', 168]]], last: 81 },
+  { l: [[[82, 'mas'], [83, 'tem'], [84, 'medo', 'h']]] },
+  { l: [[[85, 'que'], [86, 'um'], [87, 'dia']]] },
+  { l: [[[88, 'você'], [89, 'desista']]] },
+  { l: [[[90, 'pior', 'h']]] },
+  { l: [[[91, 'sabe', 'b', 168]]] },
+  { l: [[[92, 'de'], [93, 'tudo'], [94, 'isso']]] },
+  { l: [[[95, 'não'], [96, 'consegue']], [[97, 'parar', 'b', 168]]] },
+  // tela de motion 1 cobre as palavras 98 a 111
+  { l: [[[112, 'por'], [113, 'isso'], [114, 'que']]] },
+  { l: [[[115, 'fora'], [116, 'de'], [117, 'casa']]] },
+  { l: [[[118, 'parece'], [119, 'que']]] },
+  { l: [[[120, 'tá'], [121, 'tudo'], [122, 'bem']]] },
+  { l: [[[123, 'chega'], [124, 'em'], [125, 'casa']]] },
+  { l: [[[126, 'as'], [127, 'coisas']], [[128, 'complicam', 'h']]] },
+  { l: [[[130, 'ninguém'], [131, 'fala']]] },
+  { l: [[[132, 'com'], [133, 'você']]] },
+  { l: [[[134, 'o'], [135, 'quanto'], [136, 'que']]] },
+  { l: [[[137, 'seu'], [138, 'filho']]] },
+  { l: [[[139, 'e'], [140, 'sua'], [141, 'filha']]] },
+  { l: [[[142, 'sofrem', 'b', 160]]] },
+  { l: [[[143, 'com'], [144, 'isso']]] },
+  { l: [[[145, 'se'], [146, 'eu'], [147, 'parar']]] },
+  { l: [[[148, 'pra'], [149, 'pensar']]] },
+  { l: [[[150, 'quantas']], [[151, 'famílias', 'h']]] },
+  { l: [[[152, 'que'], [153, 'carregam'], [154, 'isso']]] },
+  { l: [[[155, 'por'], [156, 'anos']]] },
+  { l: [[[157, 'décadas', 'b', 160]]] },
+  { l: [[[158, 'e'], [159, 'ninguém'], [160, 'teve']]] },
+  { l: [[[161, 'a'], [162, 'paciência']]] },
+  { l: [[[163, 'de'], [164, 'explicar', 'h']]] },
+  // tela de motion 2 cobre as palavras 165 a 178
+  { l: [[[179, 'falar'], [180, 'de']]] },
+  { l: [[[181, 'tudo'], [182, 'isso']]] },
+  { l: [[[183, 'é'], [184, 'muito'], [185, 'importante']]] },
+  { l: [[[186, 'numa'], [187, 'família']]] },
+  { l: [[[188, 'hora'], [189, 'ou'], [190, 'outra']]] },
+  { l: [[[191, 'certa'], [192, 'nuance']]] },
+  { l: [[[193, 'pode'], [194, 'ficar']]] },
+  { l: [[[195, 'evidente', 'h']]] },
+  { l: [[[196, 'se'], [197, 'comunicar']]] },
+  { l: [[[198, 'de'], [199, 'forma']], [[200, 'clara', 'b', 168]]] },
+  { l: [[[201, 'evita'], [202, 'que']]] },
+  { l: [[[203, 'essas'], [204, 'coisas']]] },
+  { l: [[[205, 'aconteçam']]] },
+  { l: [[[206, 'no'], [207, 'meio']]] },
+  { l: [[[208, 'do'], [209, 'caminho']]] },
+  { l: [[[210, 'você'], [211, 'se']], [[212, 'reconheceu', 'h']]] },
+  { l: [[[213, 'nisso'], [214, 'aqui?']]] },
+];
+
+function letters(parent, txt) {
+  const out = [];
+  for (const ch of txt) {
+    if (ch === ' ') { parent.append(el('span', 'sp')); continue; }
+    const s = el('span', 'lt', ch); parent.append(s); out.push(s);
+  }
+  return out;
+}
+
+const LEAD = 0.04;
+function buildCaptions() {
+  const cap = $('cap');
+  B.forEach((b, bi) => {
+    const blk = el('div', 'blk');
+    b.toks = [];
+    b.l.forEach(line => {
+      const ln = el('div', 'ln');
+      line.forEach(([idx, txt, st = 'n', size]) => {
+        const w = el('span', 'w ' + st + ' au');
+        const tok = { idx, st, w, t: W[idx][0] - LEAD };
+        if (st === 'h') { tok.bg = el('span', 'bg'); tok.tx = el('span', 'tx', txt); w.append(tok.bg, tok.tx); }
+        else if (st === 'b') {
+          if (size) w.style.fontSize = size + 'px';
+          const bk = el('span', 'bk'), fr = el('span', 'fr');
+          tok.lb = letters(bk, txt); tok.lf = letters(fr, txt); w.append(bk, fr);
+        } else w.textContent = txt;
+        ln.append(w); b.toks.push(tok);
+      });
+      blk.append(ln);
+    });
+    cap.append(blk); b.el = blk;
+    const first = b.toks[0].idx, last = b.last != null ? b.last : b.toks[b.toks.length - 1].idx;
+    b.tIn = W[first][0] - LEAD; b.end = W[last][1];
+    b.mode = bi % 2 ? 'rise' : 'pop';
+  });
+  // primeiro bloco já inteiro no quadro 0
+  B[0].tIn = -1; B[0].toks[0].t = -1;
+  B.forEach((b, i) => {
+    const nxt = B[i + 1];
+    b.tOut = Math.min(nxt ? nxt.tIn : 1e9, b.end + 0.45);
+    for (const M of [M1, M2]) {
+      if (b.tIn < M.t0 && b.tOut > M.t0) b.tOut = M.t0;            // some no corte para a tela de motion
+      if (b.tIn >= M.t0 - 0.3 && b.tIn < M.t1) {                   // começa no corte de volta ao rosto
+        b.tIn = M.t1; b.toks.forEach(k => { if (k.t < M.t1) k.t = M.t1 - 0.2; });
+      }
+    }
+  });
+  // ajuste de largura: nenhuma linha passa de 760 px
+  B.forEach(b => {
+    b.el.style.display = 'block';
+    b.el.querySelectorAll('.ln').forEach(ln => {
+      const kids = [...ln.children];
+      const wd = kids.reduce((s, k) => s + k.getBoundingClientRect().width, 0) + 18 * (kids.length - 1);
+      if (wd > 752) kids.forEach(k => { k.style.fontSize = (parseFloat(getComputedStyle(k).fontSize) * 752 / wd) + 'px'; });
+    });
+    b.el.style.display = 'none';
+  });
+}
+
+function drawCaptions(t) {
+  const inMotion = (t >= M1.t0 && t < M1.t1) || (t >= M2.t0 && t < M2.t1);
+  for (const b of B) {
+    const on = !inMotion && t >= b.tIn && t < b.tOut;
+    b.el.style.display = on ? 'block' : 'none';
+    if (!on) continue;
+    const po = clamp((t - (b.tOut - 2 / FPS)) / (2 / FPS));     // saída em 2 quadros
+    const hard = b.tOut === M1.t0 || b.tOut === M2.t0;
+    b.el.style.opacity = hard ? 1 : 1 - po * 0.85;
+    b.el.style.transform = `translateY(-50%) scale(${hard ? 1 : 1 - 0.06 * po})`;
+    for (const k of b.toks) {
+      const dt = t - k.t;
+      if (dt < 0) { k.w.style.opacity = 0; continue; }
+      k.w.style.opacity = 1;
+      if (k.st === 'n') {
+        const p = dt / (4 / FPS);
+        if (b.mode === 'pop') { k.w.style.opacity = clamp(p * 2); k.w.style.transform = `scale(${0.8 + 0.2 * easeOutBack(p)})`; }
+        else { k.w.style.opacity = clamp(p * 1.6); k.w.style.transform = `translateY(${(1 - easeOutCubic(p)) * 24}px)`; }
+      } else if (k.st === 'h') {
+        const p = dt / (5 / FPS);
+        k.bg.style.transform = `scaleX(${easeOutCubic(dt / (3 / FPS))})`;
+        k.tx.style.opacity = clamp(p * 2);
+        k.tx.style.transform = `translateY(${(1 - easeOutCubic(p)) * 14}px)`;
+        k.w.style.transform = `scale(${1 + 0.14 * ring(dt, 12, 14)})`;
+      } else { // grande: cada letra estica e assenta
+        k.lf.forEach((L, i) => {
+          const tau = dt - i * 0.016;
+          const sy = tau <= 0 ? 0.001 : Math.max(0.001, spring(tau, 13, 17));
+          const tr = `scaleY(${sy})`;
+          L.style.transform = tr; k.lb[i].style.transform = tr;
+        });
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- telas de motion: tipo que estica em fundo chapado
+const cv = document.createElement('canvas').getContext('2d');
+function antonMetrics(size) {
+  cv.font = `400 ${size}px Anton`;
+  const h = cv.measureText('H'), o = cv.measureText('Ó');
+  const asc = h.fontBoundingBoxAscent, desc = h.fontBoundingBoxDescent;
+  return { cap: h.actualBoundingBoxAscent, acc: o.actualBoundingBoxAscent, base: size / 2 + (asc - desc) / 2 };
+}
+// palavra grande em Anton ajustada à largura; devolve medidas para posicionar pela altura da maiúscula
+function bigWord(parent, txt, width, color) {
+  const e = el('div', 'bw'); e.style.color = color; e.style.fontSize = '100px'; parent.append(e);
+  const lt = letters(e, txt);
+  const size = 100 * width / e.getBoundingClientRect().width;
+  e.style.fontSize = size + 'px';
+  const m = antonMetrics(size);
+  lt.forEach(L => L.classList.add('au'));
+  return { e, lt, size, w: e.getBoundingClientRect().width, cap: m.cap, acc: m.acc, base: m.base,
+    place(x, capTop) { e.style.left = x + 'px'; e.style.top = (capTop + m.cap - m.base) + 'px'; this.capTop = capTop; this.x = x; },
+    origin(o) { const y = o === 'base' ? m.base : o === 'top' ? m.base - m.cap : m.base - m.acc; lt.forEach(L => L.style.transformOrigin = `50% ${y}px`); } };
+}
+function label(parent, words, size, color, weight = 800) {
+  const e = el('div', 'lab'); e.style.fontSize = size + 'px'; e.style.color = color; e.style.fontWeight = weight; parent.append(e);
+  const ws = words.map(w => { const s = el('span', 'lw au', w); e.append(s); return s; });
+  const w0 = e.getBoundingClientRect().width;
+  if (w0 > 850) { size = size * 850 / w0; e.style.fontSize = size + 'px'; }
+  return { e, ws, w: e.getBoundingClientRect().width, h: size,
+    place(cx, top) { e.style.left = (cx - e.getBoundingClientRect().width / 2) + 'px'; e.style.top = top + 'px'; } };
+}
+const riseIn = (s, dt, d = 18) => { const p = dt / (4 / FPS); s.style.opacity = dt < 0 ? 0 : clamp(p * 1.6); s.style.transform = `translateY(${dt < 0 ? d : (1 - easeOutCubic(p)) * d}px)`; };
+
+const CX = 502, MW = 880, INK = '#0D0D0D', CREAM = '#F2EADB';
+let S1, S2;
+function buildMotion1() {
+  const m = $('m1'); m.style.display = 'block';
+  const labA = label(m, ['esse', 'espaço', 'entre'], 54, INK);
+  const saber = bigWord(m, 'SABER', MW, INK);
+  const e = label(m, ['e'], 104, INK, 900);
+  const cons = bigWord(m, 'CONSEGUIR', MW - e.w - 4, INK);
+  const agir = bigWord(m, 'AGIR DIFERENTE', MW, INK);
+  const band = el('div'); band.id = 'vband'; band.className = 'au'; m.append(band);
+  const verg = bigWord(band, 'VERGONHA', MW - 76, CREAM);
+  const labB = label(m, ['é', 'onde', 'a'], 52, INK);
+  const labC = label(m, ['dela', 'mora'], 56, INK, 900);
+  // marca do espaço: linha vertical com duas pontas
+  const dim = el('div'); dim.style.cssText = 'position:absolute;width:6px;background:' + INK + ';border-radius:3px;transform-origin:50% 50%';
+  const capA = el('div'), capB = el('div');
+  [capA, capB].forEach(c => { c.style.cssText = 'position:absolute;height:6px;width:64px;background:' + INK + ';border-radius:3px'; m.append(c); });
+  m.append(dim);
+  const bandH = verg.cap + 56;
+  const gap = 44 + labB.h + 26 + bandH + 26 + labC.h + 44;
+  const total = labA.h + 34 + saber.cap + gap + cons.cap + 24 + agir.cap;
+  let y = Math.round(880 - total / 2);
+  const x0 = CX - MW / 2;
+  labA.place(CX, y); y += labA.h + 34;
+  saber.place(x0, y); saber.origin('top'); y += saber.cap;
+  const gapTop = y;
+  labB.place(CX, gapTop + 44);
+  const bandTop = gapTop + 44 + labB.h + 26;
+  band.style.left = x0 + 'px'; band.style.top = bandTop + 'px'; band.style.width = MW + 'px'; band.style.height = bandH + 'px';
+  verg.place(38, 28); verg.origin('base');
+  labC.place(CX, bandTop + bandH + 26);
+  dim.style.left = (CX - 3) + 'px'; dim.style.top = (gapTop + 62) + 'px'; dim.style.height = (gap - 124) + 'px';
+  capA.style.left = capB.style.left = (CX - 32) + 'px'; capA.style.top = (gapTop + 56) + 'px'; capB.style.top = (gapTop + gap - 62) + 'px';
+  y = gapTop + gap;
+  e.e.style.left = (x0 - e.ws[0].offsetLeft) + 'px'; e.e.style.top = (y + cons.cap / 2 - 54) + 'px';
+  cons.place(x0 + MW - cons.w, y); cons.origin('base'); y += cons.cap + 24;
+  agir.place(x0, y); agir.origin('base');
+  S1 = { m, saber, e, cons, agir, band, verg, labA, labB, labC, dim, capA, capB };
+  m.style.display = 'none';
+}
+function drawMotion1(t) {
+  const s = S1, on = t >= M1.t0 && t < M1.t1;
+  s.m.style.display = on ? 'block' : 'none';
+  if (!on) return;
+  const tv = W[109][0] - 0.03;                 // vergonha
+  const tau = t - tv;
+  const tA = [M1.t0 - 1, Math.max(W[99][0], M1.t0) - 0.02, W[100][0] - 0.03];
+  s.labA.ws.forEach((w, i) => riseIn(w, t - tA[i]));
+  // as duas palavras tentam se alcançar e não chegam
+  const reachEnv = clamp((t - 29.0) / 0.35) * (1 - clamp(tau / 0.06));
+  const reach = i => reachEnv * 0.10 * (0.5 - 0.5 * Math.cos(2 * Math.PI * 1.5 * (t - 29.0) - i * 0.45));
+  const squash = tau > 0 ? -0.07 * ring(tau, 10, 26) : 0;
+  const push = tau > 0 ? 12 * ring(tau, 9, 20) : 0;
+  const land = (t0, i, st = 0.022) => Math.max(0.001, spring(t - t0 - i * st, 12, 17));
+  s.saber.lt.forEach((L, i) => L.style.transform = `scaleY(${land(W[101][0] - 0.03, i) * (1 + reach(i) + squash)})`);
+  s.saber.e.style.transform = s.labA.e.style.transform = `translateY(${-push}px)`;
+  riseIn(s.e.ws[0], t - (W[102][0] - 0.03));
+  s.cons.lt.forEach((L, i) => L.style.transform = `scaleY(${land(W[103][0] - 0.03, i, 0.016) * (1 + reach(i + 2) + squash)})`);
+  s.agir.lt.forEach((L, i) => L.style.transform = `scaleY(${land((i < 4 ? W[104][0] : W[105][0]) - 0.03, i < 4 ? i : i - 4, 0.016) * (1 + squash)})`);
+  s.cons.e.style.transform = s.agir.e.style.transform = s.e.e.style.transform = `translateY(${push}px)`;
+  // marca do espaço: abre quando conseguir assenta, sai antes de é onde a
+  const dIn = easeOutCubic((t - (W[103][0] + 0.12)) / 0.3), dOut = 1 - clamp((t - (W[106][0] - 0.16)) / 0.14);
+  s.dim.style.transform = `scaleY(${Math.max(0.001, dIn)})`;
+  s.dim.style.opacity = s.capA.style.opacity = s.capB.style.opacity = dIn > 0 ? dOut : 0;
+  s.capA.style.transform = s.capB.style.transform = `scaleX(${clamp((t - (W[103][0] + 0.3)) / 0.12)})`;
+  // é onde a
+  [W[106][0], W[107][0], W[108][0]].forEach((tw, i) => riseIn(s.labB.ws[i], t - (tw - 0.03)));
+  // vergonha entra no espaço: a tarja abre na vertical, sem passar das laterais
+  s.band.style.opacity = clamp(tau / 0.05);
+  s.band.style.transform = `scale(${0.92 + 0.08 * easeOutCubic(tau / 0.12)},${Math.max(0.05, spring(tau, 10, 15))})`;
+  s.verg.lt.forEach((L, i) => { const u = tau - i * 0.014; L.style.transform = `scaleY(${u <= 0 ? 1 : 1 + 0.2 * ring(u, 8, 15)})`; });
+  [W[110][0], W[111][0]].forEach((tw, i) => riseIn(s.labC.ws[i], t - (tw - 0.03)));
+}
+
+function buildMotion2() {
+  const m = $('m2'); m.style.display = 'block';
+  const rej = bigWord(m, 'A REJEIÇÃO', MW, INK);
+  const slotA = label(m, ['nem', 'sempre', 'é', 'tão'], 54, CREAM);
+  const cat = bigWord(m, 'CATASTRÓFICA', MW, INK);
+  const slotB = label(m, ['mesmo', 'que', 'naquele', 'momento'], 48, CREAM);
+  const labP = label(m, ['pra', 'você', 'seja'], 70, CREAM, 900);
+  const grow = 450;                                 // quanto a palavra estica para baixo
+  const natural = cat.acc;                          // do topo do acento até a linha de base
+  const total = rej.cap + 66 + slotA.h + 40 + natural + grow + 40 + slotB.h + 24 + labP.h;
+  let y = Math.round(880 - total / 2);
+  const x0 = CX - MW / 2;
+  rej.place(x0, y); rej.origin('base'); y += rej.cap + 66;
+  slotA.place(CX, y); y += slotA.h + 40;
+  const accTop = y;
+  cat.place(x0, accTop + (cat.acc - cat.cap)); cat.origin('acc');
+  const smax = (natural + grow) / natural;
+  slotB.place(CX, 0); labP.place(CX, 0);
+  const delay = [0.30, 0.05, 0.42, 0.12, 0.52, 0.22, 0.00, 0.36, 0.16, 0.48, 0.08, 0.28];
+  S2 = { m, rej, slotA, slotB, cat, labP, smax, delay, accTop, natural };
+  m.style.display = 'none';
+}
+function drawMotion2(t) {
+  const s = S2, on = t >= M2.t0 && t < M2.t1;
+  s.m.style.display = on ? 'block' : 'none';
+  if (!on) return;
+  const t0 = W[165][0] - 0.07;
+  s.rej.lt.forEach((L, i) => L.style.transform = `scaleY(${Math.max(0.001, spring(t - t0 - i * 0.018, 12, 17))})`);
+  [W[167][0], W[168][0], W[169][0], W[170][0]].forEach((tw, i) => riseIn(s.slotA.ws[i], t - (tw - 0.03)));
+  // catastrófica assenta pequena e depois cresce letra por letra, empurrando o resto da frase
+  const tc = W[171][0] - 0.03, tg = W[172][0] + 0.04;
+  let gmax = 1;
+  s.cat.lt.forEach((L, i) => {
+    const inn = Math.max(0.001, spring(t - tc - i * 0.014, 12, 17));
+    const p = (t - tg - s.delay[i]) / 1.05;
+    const g = 1 + (s.smax - 1) * easeInOutCubic(p);
+    const breathe = p >= 1 ? 1 + 0.012 * Math.sin(2 * Math.PI * 1.1 * t + i * 0.9) : 1;
+    gmax = Math.max(gmax, g);
+    L.style.transform = `scaleY(${inn * g * breathe})`;
+  });
+  const yB = s.accTop + s.natural * gmax + 40;
+  s.slotB.e.style.top = yB + 'px'; s.labP.e.style.top = (yB + s.slotB.h + 24) + 'px';
+  [W[172][0], W[173][0], W[174][0], W[175][0]].forEach((tw, i) => riseIn(s.slotB.ws[i], t - (tw - 0.03)));
+  [W[176][0], W[177][0], W[178][0]].forEach((tw, i) => riseIn(s.labP.ws[i], t - (tw - 0.03)));
+}
+
+// ---------------------------------------------------------------- quadro
+function audit() {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, n = 0;
+  document.querySelectorAll('.au').forEach(e => {
+    if (!e.offsetParent && getComputedStyle(e).position !== 'fixed') return;
+    let o = 1, p = e; while (p && p.id !== 'stage') { const c = getComputedStyle(p); if (c.display === 'none') return; o *= +c.opacity; p = p.parentElement; }
+    if (o < 0.02) return;
+    const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
+    x0 = Math.min(x0, r.left); x1 = Math.max(x1, r.right); y0 = Math.min(y0, r.top); y1 = Math.max(y1, r.bottom); n++;
+  });
+  return n ? [Math.round(x0), Math.round(x1), Math.round(y0), Math.round(y1)] : null;
+}
+const bg = $('bg');
+window.setFrame = async function (n) {
+  const t = n / FPS;
+  const src = BASE + 'f' + String(n).padStart(5, '0') + '.jpg';
+  if (bg.dataset.src !== src) { bg.dataset.src = src; bg.src = src; await bg.decode(); }
+  let z = 1;
+  for (const k of ZOOM) if (n >= k.a && n <= k.b) z = k.z0 + (k.z1 - k.z0) * (k.b === k.a ? 0 : (n - k.a) / (k.b - k.a));
+  bg.style.transform = z === 1 ? 'none' : `scale(${z})`;
+  $('title').style.display = t < TITLE_END ? 'block' : 'none';
+  drawCaptions(t); drawMotion1(t); drawMotion2(t);
+  return audit();
+};
+window.ready = (async () => {
+  await Promise.all([document.fonts.load('800 68px Montserrat'), document.fonts.load('900 86px Montserrat'), document.fonts.load('400 100px Anton')]);
+  await document.fonts.ready;
+  buildCaptions(); buildMotion1(); buildMotion2();
+  return true;
+})();
+</script>
+</body>
+</html>

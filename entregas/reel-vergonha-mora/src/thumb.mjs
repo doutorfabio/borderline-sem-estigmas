@@ -1,0 +1,11 @@
+import { createRequire } from 'module';
+import { pathToFileURL } from 'url';
+const require = createRequire('/opt/node-tools/node_modules/');
+const { chromium } = require('playwright');
+const [html, img, out] = process.argv.slice(2);
+const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--force-color-profile=srgb'] });
+const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+await p.goto(pathToFileURL(html).href + '?img=' + encodeURIComponent(pathToFileURL(img).href));
+console.log(JSON.stringify(await p.evaluate(() => window.ready)));
+await p.screenshot({ path: out, clip: { x: 0, y: 0, width: 1080, height: 1920 } });
+await b.close();

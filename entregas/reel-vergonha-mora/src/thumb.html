@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Thumb do Reel Vergonha mora</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#s{position:relative;width:1080px;height:1920px;text-transform:uppercase;overflow:hidden}
+#s img{position:absolute;inset:0;width:1080px;height:1920px}
+/* escurece só a faixa do texto, para a letra branca não brigar com a camiseta */
+#sh{position:absolute;left:0;right:0;top:1040px;height:880px;background:linear-gradient(180deg,rgba(13,13,13,0) 0%,rgba(13,13,13,.62) 26%,rgba(13,13,13,.72) 100%)}
+#t{position:absolute;left:108px;width:864px;top:1196px;text-align:center}
+.b{display:inline-block;font:900 104px/1.1 Montserrat;color:#fff;background:#CC0000;border-radius:14px;padding:4px 30px 8px;letter-spacing:-1px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.l{font:900 80px/1.14 Montserrat;color:#fff;letter-spacing:-.5px;-webkit-text-stroke:8px #0D0D0D;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.6)}
+.l:first-of-type{margin-top:18px}
+</style>
+</head>
+<body>
+<div id="s">
+  <img id="i" alt="">
+  <div id="sh"></div>
+  <div id="t">
+    <div class="b">Borderline</div>
+    <div class="l">manda você sair</div>
+    <div class="l">e se magoa</div>
+    <div class="l">quando você sai</div>
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+window.ready = (async () => {
+  const i = document.getElementById('i'); i.src = q.get('img'); await i.decode();
+  await Promise.all([document.fonts.load('900 104px Montserrat'), document.fonts.load('800 80px Montserrat')]); await document.fonts.ready;
+  const r = [...document.querySelectorAll('.b,.l')].map(e => { const k = document.createRange(); k.selectNodeContents(e); const b = k.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right), Math.round(b.top), Math.round(b.bottom)]; });
+  return r;
+})();
+</script>
+</body>
+</html>
