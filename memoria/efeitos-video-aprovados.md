@@ -53,3 +53,4 @@ Nenhum outro preset ou efeito deve ser usado sem pedido explícito.
 2. Conferir que nenhum trecho entre cortes tem menos de ~1 s.
 3. Medir o volume (−14 LUFS).
 4. Ler cada texto na tela: ortografia, posição e se não cobre o rosto.
+5. Em cada trecho de imagem (b-roll), olhar um quadro e ver onde está a pessoa e onde está o espaço vazio. A legenda vai para o vazio, nunca em cima de pessoa. Não basta conferir os trechos de rosto dele. (07/12: "pq na hora da imagem o texto não vai pro lugar reservado pra ele e sim em cima da pessoa")
