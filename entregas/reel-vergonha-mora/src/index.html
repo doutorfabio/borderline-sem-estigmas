@@ -15,11 +15,11 @@ html,body{background:#000;width:1080px;height:1920px;overflow:hidden}
 /* título fixo */
 #title{position:absolute;left:54px;width:896px;top:215px;text-align:center}
 .tband{display:inline-block;font:900 96px/1.1 Montserrat;color:#fff;background:var(--red);border-radius:14px;padding:4px 30px 8px;letter-spacing:-1px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
-.tl{font:800 58px/1.16 Montserrat;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.55);letter-spacing:-.5px}
+.tl{font:800 58px/1.16 Montserrat;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.55);letter-spacing:-.5px}
 .tl:first-of-type{margin-top:14px}
 .tcon{position:relative;display:inline-block;font:400 150px/1.02 Anton;letter-spacing:.01em;margin-top:16px}
 .tcon .bk,.tcon .fr{display:block;white-space:nowrap}
-.tcon .bk{position:absolute;left:0;top:0;color:var(--ink);-webkit-text-stroke:12px var(--ink);text-shadow:0 8px 22px rgba(0,0,0,.55)}
+.tcon .bk{position:absolute;left:0;top:0;color:var(--ink);-webkit-text-stroke:3px var(--ink);text-shadow:0 4px 16px rgba(0,0,0,.6)}
 .tcon .fr{position:relative;color:#fff}
 #title .tband,#title .tl .tw{display:inline-block;will-change:transform}
 /* legenda */
@@ -467,15 +467,15 @@ function drawTitle(t) {
   const env = easeOutCubic(clamp(t / 0.5));
   const out = clamp((t - (TITLE_END - 5 / FPS)) / (4 / FPS));
   T.lf.forEach((L, i) => {
-    const up = i % 2 === 0;
-    const k = 0.16 * env * (0.5 - 0.5 * Math.cos(2 * Math.PI * 0.75 * t + i * 0.22));
+    const up = true;
+    const k = 0.045 * env * (0.5 - 0.5 * Math.cos(2 * Math.PI * 0.5 * t - i * 0.35));
     const ex = out > 0 ? Math.max(0.001, 1 - easeInCubic(clamp(out * 1.4 - i * 0.03))) : 1;
     const tr = `scaleY(${(1 + k) * ex})`;
     L.style.transformOrigin = up ? '50% 86%' : '50% 8%';
     T.lb[i].style.transformOrigin = L.style.transformOrigin;
     L.style.transform = tr; T.lb[i].style.transform = tr;
   });
-  T.band.style.transform = `scale(${(1 + 0.025 * Math.sin(2 * Math.PI * 0.75 * t)) * (1 - 0.9 * easeInCubic(out))})`;
+  T.band.style.transform = `scale(${(1 + 0.008 * Math.sin(2 * Math.PI * 0.5 * t)) * (1 - 0.9 * easeInCubic(out))})`;
   T.tw.forEach((w, i) => {
     const dir = i % 2 ? 1 : -1;
     w.style.transform = `scaleY(${1 - 0.9 * easeInCubic(clamp(out * 1.2 - i * 0.05))})`;

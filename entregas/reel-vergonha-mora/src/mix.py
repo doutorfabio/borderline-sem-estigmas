@@ -72,7 +72,7 @@ print('efeitos sozinhos: pico', round(20 * np.log10(np.abs(fx).max()), 1), 'dBFS
 
 mu = dec(LOC + 'musica-suno.mp3', 'highpass=f=45,equalizer=f=2500:t=q:w=1:g=-3')
 Im, _ = lufs(mu)
-mu *= 10 ** ((-26.7 - Im) / 20)
+mu *= 10 ** ((-23.7 - Im) / 20)
 mus = np.zeros_like(v); k = min(len(mu), len(v)); mus[:k] = mu[:k]
 fi = int(0.25 * SR); mus[:fi] *= np.linspace(0, 1, fi)[:, None]
 print('música', round(lufs(mus)[0], 1), 'LUFS; voz', round(lufs(v)[0], 1), 'LUFS')
