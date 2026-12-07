@@ -180,6 +180,9 @@ function letters(parent, txt) {
 }
 
 const LEAD = 0.04;
+// trechos de imagem (b-roll dele): a pessoa fica embaixo e o espaço vazio é o alto do quadro
+const IMG = [[252, 361], [945, 1087], [1198, 1257]];
+const CAP_Y = 1392, CAP_Y_IMG = 440;
 function buildCaptions() {
   const cap = $('cap');
   B.forEach((b, bi) => {
@@ -207,6 +210,16 @@ function buildCaptions() {
   });
   // primeiro bloco já inteiro no quadro 0
   B[0].tIn = -1; B[0].toks[0].t = -1;
+  // bloco que começaria poucos quadros antes de um corte de imagem entra no corte, já no lugar certo
+  B.forEach(b => {
+    for (const c of IMG.flat()) {
+      const tc = c / FPS;
+      if (b.tIn < tc && b.tIn > tc - 0.3 && b.end > tc) {
+        b.tIn = tc;
+        b.toks.forEach((k, j) => { const m = tc + j * 2 / FPS; if (k.t < m) k.t = m; });
+      }
+    }
+  });
   B.forEach((b, i) => {
     const nxt = B[i + 1];
     b.tOut = Math.min(nxt ? nxt.tIn : 1e9, b.end + 0.45);
@@ -231,10 +244,13 @@ function buildCaptions() {
 
 function drawCaptions(t) {
   const inMotion = (t >= M1.t0 && t < M1.t1) || (t >= M2.t0 && t < M2.t1);
+  const fr = Math.round(t * FPS);
+  const capY = IMG.some(([x, y]) => fr >= x && fr < y) ? CAP_Y_IMG : CAP_Y;
   for (const b of B) {
     const on = !inMotion && t >= b.tIn && t < b.tOut;
     b.el.style.display = on ? 'block' : 'none';
     if (!on) continue;
+    b.el.style.top = capY + 'px';
     const po = clamp((t - (b.tOut - 2 / FPS)) / (2 / FPS));     // saída em 2 quadros
     const hard = b.tOut === M1.t0 || b.tOut === M2.t0;
     b.el.style.opacity = hard ? 1 : 1 - po * 0.85;
