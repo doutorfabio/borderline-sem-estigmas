@@ -43,6 +43,25 @@ Escolhidos por medição entre duas versões de cada. Secos, sem grave. Usar no 
 - Carimbo_tipografico_papel.mp3 (8,0 s; cinco batidas secas de 0,1 a 0,15 s em 0,25, 1,45, 2,65, 4,8 e 7,0 s; 28% abaixo de 120 Hz, usar com passa-alta em 150 Hz): palavra que assenta, card de tipografia, carimbo. Usado uma batida diferente por card, no quadro de impacto, pico em -17 dBFS.
 - Batida_na_mesa_e_copos.mp3 (8,0 s; pancada grave de 0,3 a 0,9 s, 58% abaixo de 120 Hz, não usar sem pedido; tilintar de copos e talheres de 5,5 a 6,9 s, quase tudo acima de 4 kHz): depois de batida na mesa, susto à mesa. Usado o tilintar de 5,46 a 6,42 s logo depois da batida, pico em -20 dBFS. Conferir o espectro por evento: o arquivo tem dois sons diferentes.
 
+## gerados/ em 07/12/2026 (Reel Vergonha mora, um prompt só com seis sons em fila)
+
+Pedido dele: "um prompt com todos os Sfx seguidos no msm áudio que vc quer com um segundo de diferença entre eles pra vc poder cortar e usar". O gerador não respeitou a fila de seis sons com 1 s entre eles: cada arquivo veio com cinco eventos em tempos soltos. Identificados por medição (o Claude não ouve o áudio), cortados por evento.
+
+- Foley_casa_A.mp3 (24,0 s; zumbido baixo o arquivo inteiro, tirar com passa-alta):
+  - 2,37 a 3,08 s: porta fechando com trinco (estalos em 2,50 e 2,57, o forte em 2,81 s; pico -21 dBFS; 24% abaixo de 120 Hz, usar passa-alta em 150 Hz). Usado quando a porta do quarto fecha na imagem.
+  - 7,54 a 10,23 s: 27 estalos finos seguidos, tudo acima de 2,7 kHz, muito baixos (pico -45 dBFS; usar com passa-alta em 2 kHz e cerca de +28 dB): elástico esticando, letra que estica. Usado de 8,18 a 9,75 s enquanto a palavra cresce.
+  - 10,72 s: um estalo seco isolado (pico -46 dBFS): palavra que assenta.
+  - 14,26 a 14,98 s: sete cliques com corpo entre 3 e 4 kHz. Não usado.
+  - 16,43 a 18,17 s: estalos finos. Não usado.
+  - 22,7 a 23,1 s: pancada grave (73% abaixo de 120 Hz). Não usar sem pedido.
+- Foley_casa_B.mp3 (24,0 s; ronco abaixo de 175 Hz o arquivo inteiro, usar passa-alta em 200 Hz):
+  - 0,06 a 0,66 s: pancada grave (85% abaixo de 120 Hz). Não usar sem pedido.
+  - 7,77 a 8,37 s: porta fechando (estalos em 7,79 e 8,10, o forte em 8,165 s; pico -15 dBFS). Usado quando a porta de casa fecha na imagem.
+  - 18,70 a 19,35 s: três batidas metálicas claras (18,875, 19,005 e a forte em 19,17 s; pico -9,5 dBFS; 2% abaixo de 120 Hz): chave, fechadura. Usado na entrada da imagem da chegada em casa.
+  - 21,89 a 23,16 s: estalos finos em torno de 8 kHz, o mais forte em 22,60 s (pico -40 dBFS): risco de caneta, linha sendo traçada. Usado de 22,45 a 22,95 s.
+  - 12,8 a 16,3 s: quase inaudível. Não usado.
+- Lição: pedir os sons em fila num prompt só não garante a fila. Medir os eventos de cada arquivo antes de cortar, e sincronizar som de porta com o quadro em que a porta fecha na imagem.
+
 ## No Drive dele (conferido em 19/11/2026)
 
 Fala dele: "Drive tem Swoosh, huds, clicks etc".
