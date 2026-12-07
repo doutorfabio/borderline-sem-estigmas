@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:800;src:url(m800.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(m900.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden}
+#base{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:47% 30%}
+#cap{position:absolute;left:0;width:1080px;top:1240px;height:240px;display:flex;align-items:center;justify-content:center}
+#blk{display:flex;flex-direction:column;align-items:center;gap:6px;transform-origin:50% 50%}
+.ln{display:flex;gap:18px;align-items:center;justify-content:center;white-space:nowrap}
+.w{font-family:M;font-weight:800;font-size:66px;line-height:1.05;color:#fff;text-transform:uppercase;
+ -webkit-text-stroke:5px rgba(0,0,0,.9);paint-order:stroke fill;text-shadow:0 3px 8px rgba(0,0,0,.85),0 0 26px rgba(0,0,0,.5);display:inline-block}
+.h{font-family:M;font-weight:900;font-size:86px;line-height:1;color:#fff;text-transform:uppercase;background:#CC0000;
+ padding:8px 18px 10px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:inline-block}
+#hook{position:absolute;left:0;top:0;width:1080px;height:930px;background:#0d0d0d;display:none}
+#hook .in{position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.band{font-family:M;font-weight:900;color:#fff;background:#CC0000;border-radius:12px;font-size:96px;padding:10px 30px 14px;letter-spacing:1px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.hk{font-family:M;font-weight:900;color:#fff;font-size:84px;line-height:1.04;text-align:center;text-shadow:0 4px 16px rgba(0,0,0,.5)}
+.typo{position:absolute;inset:0;background:#0d0d0d;display:none}
+.t{position:absolute;left:0;width:1080px;text-align:center;font-family:M;font-weight:900;color:#fff;text-transform:uppercase}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body>
+<div id="stage">
+ <img id="base">
+ <div id="hook"><div class="in"><div class="band" id="hb">BORDERLINE</div><div class="hk" id="hq">MELHORA COM<br>A IDADE?</div></div></div>
+ <div id="t1" class="typo">
+  <div class="t" id="t1a" style="top:300px;font-size:60px;font-weight:800;color:#d9d9d9">UMA CURVA</div>
+  <div class="t" id="t1b" style="top:380px;font-size:92px">DESCENDENTE</div>
+  <svg id="t1svg" width="1080" height="1920" style="position:absolute;left:0;top:0">
+   <path id="t1path" d="M190 780 C 330 800, 420 1000, 520 1090 S 760 1300, 880 1330" fill="none" stroke="#CC0000" stroke-width="14" stroke-linecap="round"/>
+   <line x1="150" y1="1420" x2="920" y2="1420" stroke="#555" stroke-width="4"/>
+   <circle id="d14" cx="190" cy="780" r="20" fill="#fff"/>
+   <circle id="d20" cx="520" cy="1090" r="20" fill="#fff"/>
+   <circle id="d28" cx="880" cy="1330" r="20" fill="#fff"/>
+  </svg>
+  <div class="t" id="l14" style="left:120px;width:auto;top:660px;font-size:72px;text-align:left">14</div>
+  <div class="t" id="l20" style="left:480px;width:auto;top:960px;font-size:72px;text-align:left">20</div>
+  <div class="t" id="l28" style="left:740px;width:auto;top:1185px;font-size:72px;text-align:left">28</div>
+  <div class="t" id="lan" style="top:1425px;font-size:54px;font-weight:800;color:#d9d9d9">ANOS</div>
+ </div>
+ <div id="t2" class="typo">
+  <div class="t" id="t2a" style="top:360px;font-size:72px;font-weight:800;color:#d9d9d9">MAS MUITOS</div>
+  <div class="t" id="t2b" style="top:450px;font-size:110px">PACIENTES</div>
+  <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+   <line id="t2line" x1="150" y1="800" x2="910" y2="800" stroke="#CC0000" stroke-width="14" stroke-linecap="round"/>
+  </svg>
+  <div class="t" id="t2c" style="top:880px;font-size:76px;font-weight:800">COM SINTOMAS</div>
+  <div class="t" id="t2d" style="top:1000px"><span class="band" style="font-size:100px;display:inline-block;line-height:1.05">DO MESMO<br>JEITO</span></div>
+ </div>
+ <div id="cap"><div id="blk"></div></div>
+ <div id="fade"></div>
+</div>
+<script>
+const FPS=30, N=1506, END=N/FPS;
+const W=[{"w": "Como","s": 0.0,"e": 0.18},{"w": "o","s": 0.18,"e": 0.28},{"w": "transtorno","s": 0.28,"e": 0.78},{"w": "de","s": 0.78,"e": 0.92},{"w": "personalidade","s": 0.92,"e": 1.54},{"w": "borderline","s": 1.54,"e": 2.18},{"w": "se","s": 2.18,"e": 2.44},{"w": "manifesta","s": 2.44,"e": 3.12},{"w": "nas","s": 3.12,"e": 3.42},{"w": "pessoas","s": 3.42,"e": 3.94},{"w": "e","s": 3.94,"e": 4.34},{"w": "em","s": 4.34,"e": 4.5},{"w": "qual","s": 4.5,"e": 4.82},{"w": "idade?","s": 4.82,"e": 5.72},{"w": "Geralmente","s": 5.84,"e": 6.34},{"w": "com","s": 6.34,"e": 6.56},{"w": "dificuldades","s": 6.56,"e": 7.26},{"w": "interpessoais,","s": 7.26,"e": 8.08},{"w": "por","s": 8.08,"e": 8.32},{"w": "conta","s": 8.32,"e": 8.58},{"w": "dos","s": 8.58,"e": 8.86},{"w": "sintomas","s": 8.86,"e": 9.86},{"w": "mesmo.","s": 9.86,"e": 10.12},{"w": "A","s": 10.78,"e": 11.38},{"w": "gente","s": 11.38,"e": 11.7},{"w": "vê","s": 11.7,"e": 11.9},{"w": "que","s": 11.9,"e": 12.08},{"w": "tem","s": 12.08,"e": 12.42},{"w": "um","s": 12.42,"e": 12.54},{"w": "pico","s": 12.54,"e": 13.02},{"w": "aos","s": 13.02,"e": 13.2},{"w": "14","s": 13.2,"e": 13.46},{"w": "anos,","s": 13.46,"e": 13.88},{"w": "por","s": 14.02,"e": 14.7},{"w": "mais","s": 14.7,"e": 14.98},{"w": "que","s": 14.98,"e": 15.16},{"w": "tenha","s": 15.16,"e": 15.4},{"w": "aquilo","s": 15.4,"e": 15.76},{"w": "de...","s": 15.76,"e": 16.06},{"w": "Na","s": 16.06,"e": 16.6},{"w": "entrada","s": 16.6,"e": 17.0},{"w": "ali","s": 17.0,"e": 17.32},{"w": "da","s": 17.32,"e": 17.48},{"w": "adolescência.","s": 17.48,"e": 18.1},{"w": "Da","s": 18.1,"e": 18.22},{"w": "adolescência.","s": 18.22,"e": 18.84},{"w": "Aí","s": 19.34,"e": 19.94},{"w": "depois","s": 19.94,"e": 20.26},{"w": "há","s": 20.26,"e": 20.46},{"w": "um","s": 20.46,"e": 20.62},{"w": "certo","s": 20.62,"e": 20.9},{"w": "contínuo,","s": 20.9,"e": 21.86},{"w": "uma","s": 21.9,"e": 22.56},{"w": "curva","s": 22.56,"e": 23.0},{"w": "descendente","s": 23.0,"e": 23.5},{"w": "contínua","s": 23.5,"e": 23.88},{"w": "até","s": 23.88,"e": 24.06},{"w": "mais","s": 24.06,"e": 24.22},{"w": "ou","s": 24.22,"e": 24.34},{"w": "menos","s": 24.34,"e": 24.52},{"w": "uns","s": 24.52,"e": 24.68},{"w": "20,","s": 24.68,"e": 25.06},{"w": "até","s": 25.08,"e": 25.66},{"w": "uns","s": 25.66,"e": 25.94},{"w": "28","s": 25.94,"e": 26.28},{"w": "anos.","s": 26.28,"e": 26.64},{"w": "E","s": 27.0,"e": 27.6},{"w": "depois","s": 27.6,"e": 28.38},{"w": "tende","s": 28.38,"e": 28.72},{"w": "a","s": 28.72,"e": 28.74},{"w": "se","s": 28.74,"e": 28.82},{"w": "estabilizar","s": 28.82,"e": 29.42},{"w": "um","s": 29.42,"e": 29.56},{"w": "pouco.","s": 29.56,"e": 29.72},{"w": "Não","s": 30.0,"e": 30.12},{"w": "voltar","s": 30.12,"e": 30.36},{"w": "os","s": 30.36,"e": 30.54},{"w": "sintomas","s": 30.54,"e": 30.86},{"w": "ao","s": 30.86,"e": 30.98},{"w": "zero,","s": 30.98,"e": 31.2},{"w": "mas","s": 31.38,"e": 31.58},{"w": "se","s": 31.58,"e": 31.78},{"w": "estabilizar.","s": 31.78,"e": 32.2},{"w": "Sim,","s": 32.24,"e": 32.72},{"w": "melhora","s": 32.72,"e": 33.34},{"w": "a","s": 33.34,"e": 33.54},{"w": "intensidade.","s": 33.54,"e": 35.06},{"w": "Mas","s": 35.38,"e": 35.54},{"w": "muitos","s": 35.54,"e": 35.72},{"w": "pacientes","s": 35.72,"e": 36.0},{"w": "não","s": 36.0,"e": 36.16},{"w": "tem,","s": 36.16,"e": 36.36},{"w": "às","s": 36.44,"e": 36.64},{"w": "vezes","s": 36.64,"e": 36.8},{"w": "permanece","s": 36.8,"e": 37.52},{"w": "com","s": 37.52,"e": 37.92},{"w": "sintomas","s": 37.92,"e": 38.3},{"w": "do","s": 38.3,"e": 38.4},{"w": "mesmo","s": 38.4,"e": 38.54},{"w": "jeito.","s": 38.54,"e": 38.76},{"w": "E","s": 39.22,"e": 39.7},{"w": "geralmente","s": 39.7,"e": 41.6},{"w": "é","s": 41.6,"e": 41.72},{"w": "por","s": 41.72,"e": 41.82},{"w": "dificuldades","s": 41.82,"e": 42.28},{"w": "interpessoais,","s": 42.28,"e": 42.86},{"w": "por","s": 42.86,"e": 43.02},{"w": "dificuldade","s": 43.02,"e": 44.08},{"w": "de","s": 44.08,"e": 44.22},{"w": "interpretar","s": 44.22,"e": 44.86},{"w": "a","s": 44.86,"e": 44.88},{"w": "intenção","s": 44.88,"e": 45.26},{"w": "dos","s": 45.26,"e": 45.4},{"w": "outros,","s": 45.4,"e": 45.68},{"w": "acabar","s": 45.84,"e": 46.42},{"w": "tomando","s": 46.42,"e": 46.88},{"w": "atitudes","s": 46.88,"e": 47.3},{"w": "impulsivas","s": 47.3,"e": 48.0},{"w": "e","s": 48.0,"e": 48.54},{"w": "isso","s": 48.54,"e": 48.66},{"w": "trazer","s": 48.66,"e": 48.9},{"w": "muito","s": 48.9,"e": 49.1},{"w": "arrependimento","s": 49.1,"e": 49.62},{"w": "depois.","s": 49.62,"e": 49.88}];
+const T=i=>W[i].s;
+// blocks: [[wordIdx, text, hl, brAfter]...]
+const B=[
+ [[0,'COMO'],[1,'O'],[2,'TRANSTORNO']],
+ [[3,'DE'],[4,'PERSONALIDADE']],
+ [[5,'BORDERLINE',1]],
+ [[6,'SE'],[7,'MANIFESTA']],
+ [[8,'NAS'],[9,'PESSOAS']],
+ [[10,'E'],[11,'EM'],[12,'QUAL',0,1],[13,'IDADE?']],
+ [[14,'GERALMENTE'],[15,'COM']],
+ [[16,'DIFICULDADES',0,1],[17,'INTERPESSOAIS',1]],
+ [[18,'POR'],[19,'CONTA']],
+ [[20,'DOS'],[21,'SINTOMAS',0,1],[22,'MESMO']],
+ [[23,'A'],[24,'GENTE'],[25,'VÊ']],
+ [[26,'QUE'],[27,'TEM'],[28,'UM']],
+ [[29,'PICO'],[30,'AOS',0,1],[31,'14 ANOS',1]],
+ [[33,'POR'],[34,'MAIS'],[35,'QUE']],
+ [[36,'TENHA'],[37,'AQUILO'],[38,'DE...']],
+ [[39,'NA'],[40,'ENTRADA'],[41,'ALI']],
+ [[42,'DA',0,1],[43,'ADOLESCÊNCIA',1]],
+ [[46,'AÍ'],[47,'DEPOIS']],
+ [[48,'HÁ'],[49,'UM'],[50,'CERTO']],
+ [[51,'CONTÍNUO']],
+ // typo 1 cobre 52-65
+ [[66,'E'],[67,'DEPOIS'],[68,'TENDE']],
+ [[69,'A'],[70,'SE',0,1],[71,'ESTABILIZAR',1]],
+ [[72,'UM'],[73,'POUCO']],
+ [[74,'NÃO'],[75,'VOLTAR']],
+ [[76,'OS'],[77,'SINTOMAS',0,1],[78,'AO'],[79,'ZERO,']],
+ [[80,'MAS'],[81,'SE',0,1],[82,'ESTABILIZAR']],
+ [[83,'SIM,'],[84,'MELHORA']],
+ [[85,'A',0,1],[86,'INTENSIDADE',1]],
+ // typo 2 cobre 87-99
+ [[100,'E'],[101,'GERALMENTE']],
+ [[102,'É'],[103,'POR'],[104,'DIFICULDADES',0,1],[105,'INTERPESSOAIS']],
+ [[106,'POR'],[107,'DIFICULDADE']],
+ [[108,'DE'],[109,'INTERPRETAR']],
+ [[110,'A'],[111,'INTENÇÃO',1,1],[112,'DOS'],[113,'OUTROS']],
+ [[114,'ACABAR'],[115,'TOMANDO']],
+ [[116,'ATITUDES',0,1],[117,'IMPULSIVAS',1]],
+ [[118,'E'],[119,'ISSO'],[120,'TRAZER'],[121,'MUITO']],
+ [[122,'ARREPENDIMENTO',1,1],[123,'DEPOIS']],
+];
+const TY1=[21.85,26.75], TY2=[35.30,38.85];
+B.forEach((b,k)=>{b.start=Math.max(0,T(b[0][0])-0.04);});
+B.forEach((b,k)=>{const last=b[b.length-1][0];const e=W[last].e;const nx=k+1<B.length?B[k+1].start:END;
+  b.end=Math.min(nx, e+0.6);
+  [TY1,TY2].forEach(([a,z])=>{if(b.start<a&&b.end>a)b.end=a;});});
+// garante BORDERLINE etc. Ultimo bloco ate o fim
+B[B.length-1].end=END;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function zoom(t){
+ const seg=[[10.78,16.06,1.00,1.06,'r'],[16.06,19.34,1.12,1.12,'p'],[26.75,32.24,1.00,1.06,'r'],[32.24,35.30,1.10,1.10,'p'],[38.85,45.84,1.00,1.06,'r'],[45.84,END,1.10,1.14,'r']];
+ for(const [a,b,z0,z1] of seg){if(t>=a&&t<b){const p=ease(clamp((t-a)/(b-a),0,1));return z0+(z1-z0)*p;}}
+ return 1;
+}
+let curBlk=-1;
+function buildBlock(k){
+ const el=document.getElementById('blk');el.innerHTML='';el.style.transform='';
+ const b=B[k];let ln=document.createElement('div');ln.className='ln';el.appendChild(ln);
+ b.forEach(([i,txt,hl,br],j)=>{const s=document.createElement('span');s.className=hl?'h':'w';s.textContent=txt;s.dataset.t=T(i);s.dataset.hl=hl?1:0;ln.appendChild(s);
+  if(br&&j<b.length-1){ln=document.createElement('div');ln.className='ln';el.appendChild(ln);}});
+ const r=el.getBoundingClientRect();const maxW=780;const sc=r.width>maxW?maxW/r.width:1;el.dataset.sc=sc;
+}
+function caption(t){
+ const el=document.getElementById('blk');
+ let k=B.findIndex(b=>t>=b.start&&t<b.end);
+ if(k<0){el.innerHTML='';curBlk=-1;return;}
+ if(k!==curBlk){buildBlock(k);curBlk=k;}
+ const sc=+el.dataset.sc;const b=B[k];
+ // saida: ultimos 2 quadros encolhe
+ let out=1;const rem=b.end-t; if(rem<2/FPS && k+1<B.length && Math.abs(B[k+1].start-b.end)<0.05) out=0.85+0.15*(rem/(2/FPS));
+ el.style.transform=`scale(${sc*out})`;
+ const alt=k%2;
+ el.querySelectorAll('span').forEach(s=>{
+  const st=+s.dataset.t-0.04, p=(t-st)*FPS;
+  if(p<0){s.style.opacity=0;s.style.transform='';return;}
+  if(+s.dataset.hl){const q=clamp(p/6,0,1);const sm=Math.min(1.55,820/(s.offsetWidth*sc));s.style.opacity=clamp(p/2,0,1);s.style.transform=`scale(${sm-(sm-1)*back(q)}) rotate(${(1-eo(q))*-4}deg)`;}
+  else if(alt){const q=clamp(p/5,0,1);s.style.opacity=clamp(p/3,0,1);s.style.transform=`scale(${0.7+0.3*eo(q)})`;}
+  else{const q=clamp(p/5,0,1);s.style.opacity=clamp(p/3,0,1);s.style.transform=`translateY(${(1-eo(q))*34}px)`;}
+ });
+}
+function show(id,t,at,dur=6,dy=30){const e=document.getElementById(id);const p=(t-at)*FPS;
+ if(p<0){e.style.opacity=0;return;} const q=clamp(p/dur,0,1);e.style.opacity=clamp(p/3,0,1);e.style.transform=`translateY(${(1-eo(q))*dy}px)`;}
+function stamp(id,t,at){const e=document.getElementById(id);const p=(t-at)*FPS;if(p<0){e.style.opacity=0;return;}
+ const q=clamp(p/6,0,1);e.style.opacity=clamp(p/2,0,1);e.style.transform=`scale(${1.5-0.5*back(q)})`;}
+function stamp2(id,t,at){const e=document.getElementById(id);const p=(t-at)*FPS;if(p<0){e.style.opacity=0;return;}const q=clamp(p/6,0,1);e.style.opacity=clamp(p/2,0,1);e.style.transform=`scale(${1.12-0.12*back(q)})`;}
+function typo(t){
+ const t1=document.getElementById('t1'),t2=document.getElementById('t2');
+ const inT1=t>=TY1[0]&&t<TY1[1], inT2=t>=TY2[0]&&t<TY2[1];
+ t1.style.display=inT1?'block':'none'; t2.style.display=inT2?'block':'none';
+ if(inT1){const a=clamp((t-TY1[0])*FPS/4,0,1), z=clamp((TY1[1]-t)*FPS/4,0,1);t1.style.opacity=Math.min(a,z);
+  show('t1a',t,T(52));show('t1b',t,T(53),6,40);
+  // curva desenhada de 'curva' ate '28'
+  const P=document.getElementById('t1path');const L=P.getTotalLength();P.style.strokeDasharray=L;
+  const t0=T(53), t20=T(61), t28=T(64);
+  let f; if(t<t0)f=0; else if(t<t20)f=0.5*ease((t-t0)/(t20-t0)); else if(t<t28)f=0.5+0.5*ease((t-t20)/(t28-t20)); else f=1;
+  P.style.strokeDashoffset=L*(1-f);
+  stamp('d14',t,TY1[0]+0.1);show('l14',t,TY1[0]+0.1);
+  stamp('d20',t,t20);show('l20',t,t20);stamp('d28',t,t28);show('l28',t,t28);show('lan',t,T(65));
+  ['d14','d20','d28'].forEach(id=>{const e=document.getElementById(id);e.style.transformBox='fill-box';e.style.transformOrigin='center';});
+ }
+ if(inT2){const a=clamp((t-TY2[0])*FPS/4,0,1), z=clamp((TY2[1]-t)*FPS/4,0,1);t2.style.opacity=Math.min(a,z);
+  show('t2a',t,T(87));show('t2b',t,T(89),6,40);
+  const Ln=document.getElementById('t2line');const L=760;Ln.style.strokeDasharray=L;
+  const f=t<T(94)?0:clamp((t-T(94))/(T(96)-T(94)),0,1);Ln.style.strokeDashoffset=L*(1-ease(f));
+  show('t2c',t,T(95));stamp2('t2d',t,T(97));
+ }
+ return inT1||inT2;
+}
+function hook(t){const h=document.getElementById('hook');const cut=178/FPS;
+ if(t>=cut){h.style.display='none';return;} h.style.display='block';
+ const p=t*FPS; const hb=document.getElementById('hb'),hq=document.getElementById('hq');
+ hb.style.transform=p<1?'scale(1)':'scale(1)'; hq.style.opacity=1;
+ // inteiro no quadro 0; leve pulso no BORDERLINE quando ela fala a palavra
+ const pb=(t-T(5))*FPS; hb.style.transform=pb>0&&pb<8?`scale(${1+0.06*Math.sin(Math.PI*pb/8)})`:'scale(1)';
+}
+window.setT=async function(t,src){
+ const img=document.getElementById('base');
+ if(img.dataset.src!==src){img.src=src;img.dataset.src=src;await img.decode();}
+ img.style.transform=`scale(${zoom(t)})`;
+ hook(t);
+ const ty=typo(t);
+ document.getElementById('cap').style.display=ty?'none':'flex';
+ if(!ty)caption(t);
+ document.getElementById('fade').style.opacity=t>END-0.1?clamp((t-(END-0.1))/0.1,0,1):0;
+ // area segura
+ const bad=[];document.querySelectorAll('#cap span, #hook .band, #hook .hk, .typo .t:not(#t2d), .typo .band').forEach(e=>{
+  if(e.offsetParent===null&&!e.closest('.typo'))return; const st=getComputedStyle(e); if(e.closest('.typo')&&e.closest('.typo').style.display==='none')return;
+  if(e.closest('#hook')&&document.getElementById('hook').style.display==='none')return;
+  if(+st.opacity===0)return; const rg=document.createRange(); rg.selectNodeContents(e); const r=e.classList.contains('band')||e.classList.contains('h')?e.getBoundingClientRect():rg.getBoundingClientRect(); if(r.width===0)return;
+  if(r.left<54||r.right>950||r.bottom>1536)bad.push(e.textContent+':'+Math.round(r.left)+','+Math.round(r.right)+','+Math.round(r.bottom));});
+ return bad;
+};
+</script></body></html>
