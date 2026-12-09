@@ -82,3 +82,12 @@ Fala dele: "Drive tem Swoosh, huds, clicks etc".
 - Relogio_tique_seco.mp3 (8,0 s; tiques em 0,12, 1,10, 2,09, 3,06, 4,05 s e depois a cada ~1 s; 47% abaixo de 120 Hz por zumbido de fundo, usar só com passa-alta em 300 Hz): espera, tempo passando, quanto tempo falta. Usados quatro tiques, o primeiro no corte de 13,03 s.
 - Ding_suave_1500Hz.mp3 (8,0 s; tom de 1500 Hz, pico em 0,27 s, cai até ~3 s; 0% abaixo de 120 Hz): frase final, palavra que fecha. Usado só 1,6 s, com fade, no respiro antes de Só obrigado.
 - O terceiro arquivo (pedido como tape stop) veio como chiado agudo de 1,9 s, sem queda de tom. Não guardado.
+
+## gerados/ em 09/12/2026 (Reel 5 coisas que o borderline aprendeu em casa, por prompt do Claude)
+
+Identificados por medição (o Claude não ouve o áudio). Níveis finais citados são picos no vídeo a -14 LUFS.
+- Clique_numero_rimshot.mp3 (2,0 s; um evento de 0 a 0,12 s; 87% abaixo de 120 Hz): usar só 0 a 0,35 s com passa-alta duplo em 150 Hz, fica um toque seco. Usado na entrada de cada número 1 a 5, com o tom variando levemente (velocidade 0,94 a 1,05), pico -19 dBFS.
+- Chaves_e_fechadura.mp3 (4,0 s; molho de chaves de 0,64 a 1,39 s e em 2,1 s, tudo acima de 10 kHz; fechadura de 2,63 a 2,96 s; giro forte de 3,09 a 3,67 s): passa-alta em 180 Hz. Usado na porta, chaves quando ele fala barulho da chave, giro antes do corte, pico -23 dBFS.
+- Cobertor_no_sofa.mp3 (3,0 s; contínuo; 73% abaixo de 120 Hz): só com passa-alta duplo em 200 Hz. Usado na entrada da cena da mãe no sofá, pico -27 dBFS.
+- TV_CRT_desligando.mp3 (2,0 s; estalo em 0,05 s, chiado de 15,6 kHz e zumbido de 600 Hz caindo até 2 s): passa-baixa em 13 kHz. Usado na troca de TUDO para NADA, pico -21 dBFS.
+- Papel_na_mesa_grave.mp3 (1,0 s; 99% abaixo de 120 Hz, quase só baque grave): fraco sozinho; usado com passa-alta em 130 Hz e somado a uma batida do Carimbo_tipografico_papel no encaixe do cartão NÃO É CULPA SUA, pico somado -19 dBFS.
