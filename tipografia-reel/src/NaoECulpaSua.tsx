@@ -19,13 +19,19 @@ const SEED = 'nao-e-culpa-sua';
 const LINES = ['NÃO É', 'CULPA', 'SUA'];
 const PAPER = '#EDE4D3';
 const GRAIN_OPACITY = 0.12;
-const BASE = compensateForGrain(PAPER, GRAIN_OPACITY);
+// O tom do papel escurece a média em cerca de 5 níveis; a base sobe o mesmo tanto
+// para a média final do fundo ficar em #EDE4D3 (medido nos renders).
+const PAPER_BEFORE_TONE = '#F2E9D8';
+const BASE = compensateForGrain(PAPER_BEFORE_TONE, GRAIN_OPACITY);
 const RED = '#A62B24';
 const DARK = '#1A1A1A';
 const LINE_HEIGHT = 0.95;
 const TARGET_WIDTH = WIDTH * 0.84;
-const ROUGH_PX = 2; // irregularidade máxima da borda da tinta
+const ROUGH_PX = 1.5; // irregularidade máxima da borda da tinta
 const REF_SIZE = 200;
+const INK_BASE = 0.97; // densidade média da tinta (acima de 1 = sólido)
+const INK_VARIATION = 1.1; // quanto a densidade oscila pela chapa
+const DOT_GAIN = 6; // nitidez da borda dos pontos
 const EDGE_SEED = 3; // mesma borda irregular nas duas camadas: no registro elas coincidem
 
 type LayerId = 'red' | 'dark';
@@ -71,25 +77,30 @@ export const layerOffset = (layer: LayerId, frame: number, fps: number) => {
   };
 };
 
+const DOT_PITCH = 4.5; // px, trama do meio-tom
 const InkDefs: React.FC<{id: string; angle: number; seed: number}> = ({id, angle, seed}) => (
   <defs>
-    {/* Meio-tom fino: furos de papel numa trama girada, como uma chapa de riso. */}
+    {/* Retícula: cada célula vai de 0 no centro a 1 nos cantos. */}
+    <radialGradient id={`${id}-cell`} cx="50%" cy="50%" r="71%">
+      <stop offset="0%" stopColor="black" />
+      <stop offset="100%" stopColor="white" />
+    </radialGradient>
     <pattern
-      id={`${id}-dots`}
-      width={5}
-      height={5}
+      id={`${id}-screen`}
+      width={DOT_PITCH}
+      height={DOT_PITCH}
       patternUnits="userSpaceOnUse"
       patternTransform={`rotate(${angle})`}
     >
-      <rect width={5} height={5} fill="white" />
-      <circle cx={2.5} cy={2.5} r={0.95} fill="black" />
+      <rect width={DOT_PITCH} height={DOT_PITCH} fill={`url(#${id}-cell)`} />
     </pattern>
-    <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x={0} y={0} width={WIDTH} height={HEIGHT}>
-      <rect width={WIDTH} height={HEIGHT} fill={`url(#${id}-dots)`} />
-    </mask>
-    {/* Borda irregular e pequenas falhas de tinta. Sem desfoque. */}
+    <rect id={`${id}-screen-rect`} width={WIDTH} height={HEIGHT} fill={`url(#${id}-screen)`} />
+    {/*
+      Tinta de riso: a densidade varia devagar pela chapa. Onde ela é cheia, a letra é sólida;
+      onde cai, aparecem os pontos do meio-tom. Borda levemente irregular. Sem desfoque.
+    */}
     <filter
-      id={`${id}-rough`}
+      id={`${id}-ink`}
       filterUnits="userSpaceOnUse"
       x={0}
       y={0}
@@ -97,7 +108,7 @@ const InkDefs: React.FC<{id: string; angle: number; seed: number}> = ({id, angle
       height={HEIGHT}
       colorInterpolationFilters="sRGB"
     >
-      <feTurbulence type="fractalNoise" baseFrequency={0.045} numOctaves={2} seed={EDGE_SEED} result="warp" />
+      <feTurbulence type="fractalNoise" baseFrequency={0.04} numOctaves={2} seed={EDGE_SEED} result="warp" />
       <feDisplacementMap
         in="SourceGraphic"
         in2="warp"
@@ -106,14 +117,18 @@ const InkDefs: React.FC<{id: string; angle: number; seed: number}> = ({id, angle
         yChannelSelector="G"
         result="edged"
       />
-      <feTurbulence type="fractalNoise" baseFrequency={0.6} numOctaves={2} seed={seed + 7} result="speck" />
+      <feTurbulence type="fractalNoise" baseFrequency={0.006} numOctaves={3} seed={seed} result="densRaw" />
       <feColorMatrix
-        in="speck"
+        in="densRaw"
         type="matrix"
-        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -4.6"
-        result="voids"
+        values={`${INK_VARIATION} 0 0 0 ${INK_BASE - INK_VARIATION / 2}  ${INK_VARIATION} 0 0 0 ${INK_BASE - INK_VARIATION / 2}  ${INK_VARIATION} 0 0 0 ${INK_BASE - INK_VARIATION / 2}  0 0 0 0 1`}
+        result="density"
       />
-      <feComposite in="edged" in2="voids" operator="in" />
+      <feImage href={`#${id}-screen-rect`} x={0} y={0} width={WIDTH} height={HEIGHT} result="screen" />
+      {/* tinta onde densidade > retícula; ganho alto = ponto com borda limpa */}
+      <feComposite in="density" in2="screen" operator="arithmetic" k1={0} k2={DOT_GAIN} k3={-DOT_GAIN} k4={0.5} result="dots" />
+      <feColorMatrix in="dots" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="dotsAlpha" />
+      <feComposite in="edged" in2="dotsAlpha" operator="in" />
     </filter>
   </defs>
 );
@@ -160,8 +175,8 @@ export const NaoECulpaSua: React.FC = () => {
         <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
           <InkDefs id={id} angle={angle} seed={seed} />
           <g transform={`translate(${o.x} ${o.y}) rotate(${o.r} ${WIDTH / 2} ${SAFE_CENTER_Y})`}>
-            <g mask={`url(#${id}-mask)`}>
-              <g filter={`url(#${id}-rough)`}>
+            <g>
+              <g filter={`url(#${id}-ink)`}>
                 {LINES.map((line, i) => (
                   <text
                     key={line}

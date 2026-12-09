@@ -76,47 +76,42 @@ export const useInkMetrics = (
   return metrics;
 };
 
-// O grão é cinza médio em mistura normal. Para a cor média do fundo continuar
-// sendo a cor pedida, a base é compensada pela opacidade do grão.
+// Média de luminância do grão (0 a 1), medida nos renders. A base do fundo é
+// compensada por ela, para a cor média continuar sendo a cor pedida.
+export const GRAIN_MEAN = 0.65;
 export const compensateForGrain = (hex: string, opacity: number) => {
   const n = parseInt(hex.slice(1), 16);
   const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) =>
-    Math.round(Math.min(255, Math.max(0, (c - opacity * 127.5) / (1 - opacity)))),
+    Math.round(Math.min(255, Math.max(0, (c - opacity * GRAIN_MEAN * 255) / (1 - opacity)))),
   );
   return `rgb(${ch.join(',')})`;
 };
 
-// Grão de papel em feTurbulence. A semente muda a cada GRAIN_STEP frames.
-export const PaperGrain: React.FC<{
-  opacity: number;
-  step?: number;
-  baseFrequency?: number;
-}> = ({opacity, step = 2, baseFrequency = 0.85}) => {
+// Papel: grão fino que muda a cada `step` frames, sobre fibras fixas do papel.
+export const PaperGrain: React.FC<{opacity: number; step?: number}> = ({opacity, step = 2}) => {
   const frame = useCurrentFrame();
   const seed = Math.floor(frame / step) + 1;
   const id = `grain-${seed}`;
   return (
     <AbsoluteFill style={{opacity}}>
       <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
-        <filter id={id} x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency={baseFrequency}
-            numOctaves={3}
-            seed={seed}
-            stitchTiles="stitch"
-            result="noise"
-          />
-          <feColorMatrix
-            in="noise"
-            type="saturate"
-            values="0"
-            result="gray"
-          />
+        <filter
+          id={id}
+          x="0"
+          y="0"
+          width={WIDTH}
+          height={HEIGHT}
+          filterUnits="userSpaceOnUse"
+          colorInterpolationFilters="sRGB"
+        >
+          <feTurbulence type="fractalNoise" baseFrequency={0.72} numOctaves={2} seed={seed} result="grain" />
+          <feTurbulence type="turbulence" baseFrequency="0.04 0.08" numOctaves={3} seed={71} result="fiber" />
+          <feComposite in="grain" in2="fiber" operator="arithmetic" k1={0} k2={0.75} k3={0.22} k4={-0.02} result="mix" />
+          <feColorMatrix in="mix" type="saturate" values="0" result="gray" />
           <feComponentTransfer in="gray">
-            <feFuncR type="linear" slope="2.2" intercept="-0.6" />
-            <feFuncG type="linear" slope="2.2" intercept="-0.6" />
-            <feFuncB type="linear" slope="2.2" intercept="-0.6" />
+            <feFuncR type="linear" slope="2.4" intercept="-0.40" />
+            <feFuncG type="linear" slope="2.4" intercept="-0.40" />
+            <feFuncB type="linear" slope="2.4" intercept="-0.40" />
             <feFuncA type="linear" slope="0" intercept="1" />
           </feComponentTransfer>
         </filter>
