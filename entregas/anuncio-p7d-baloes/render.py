@@ -5,7 +5,7 @@ W,H,FPS = 1080,1920,24
 N = int(13.0*FPS)
 INK = (140,24,20)
 bub = [(445,600),(662,600),(876,597),(465,779),(668,778),(878,779),(670,960)]
-T0, STEP, DUR = 7.06, 0.2786, 0.22
+T0, STEP, DUR = 8.84, 0.2786, 0.22
 random.seed(7)
 rots = [random.uniform(-4,4) for _ in bub]
 font = ImageFont.truetype(FONT, 50)
@@ -45,7 +45,7 @@ for f in range(N):
         fr.paste(col,(int(cx-st.width/2),int(cy-st.height/2)),mask)
     # pulso do botão
     ov = Image.new('L',(W,H),0); d = ImageDraw.Draw(ov); draw=False
-    for tp in (10.47,):
+    for tp in (11.69,):
         if tp <= t < tp+0.7:
             p=(t-tp)/0.7; e=14*ease_out(p); a=int(200*(1-p))
             x0,y0,x1,y1=pill

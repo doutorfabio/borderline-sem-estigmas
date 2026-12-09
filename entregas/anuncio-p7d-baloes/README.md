@@ -14,3 +14,8 @@
 - Trilha começa no segundo 1,93 dela, para a frase dos pizzicatos cair em 7,10 s e o acorde final em 11,58 s, junto com o cartão.
 - Carimbos em 7,10 s + n x 0,2786 s (colcheias da faixa). Pulso do botão em 10,47 s, botão do cartão em 12,14 s, batida do botão em 13,25 s, todos no tempo.
 - Mix -14,0 LUFS, pico -1,5 dBFS; carimbos no nível do pico da música.
+
+## v4 (09/12): com a narração dele
+- O segundo arquivo (audio-011) é a narração gravada por ele, não música. A transcrição bate com o texto: A crise estourou dentro de casa. ... Comece hoje! (13,4 s).
+- Carimbos movidos para 8,88 s, em cima de Uma tarefa por dia; trilha (audio-010) começa no segundo 0,15 dela para a frase dos pizzicatos cair em 8,88 s e o acorde final em 13,36 s, junto com o botão Toque em Saiba mais e com o fim de Comece hoje.
+- Cartão final em 12,81 s; total 15,8 s. Música 12 dB abaixo durante a fala e sobe no acorde final. Carimbos 4 dB mais baixos que na v3. Mix -14 LUFS.

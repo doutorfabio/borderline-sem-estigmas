@@ -38,7 +38,7 @@ for f in range(N):
     q=eo((t-0.50)/0.25)
     if q>0:
         txt="Toque em Saiba mais"; bb=fB.getbbox(txt); w=bb[2]-bb[0]; h=bb[3]-bb[1]
-        s=0.9+0.1*q + (0.03*math.sin(math.pi*min(1,max(0,(t-1.62)/0.3))) )
+        s=0.9+0.1*q + (0.03*math.sin(math.pi*min(1,max(0,(t-1.08)/0.3))) )
         pw,ph=(w+110)*s,(h+56)*s; cx,cy=W/2,1255
         m=Image.new('L',(W,H),0); ImageDraw.Draw(m).rounded_rectangle((cx-pw/2,cy-ph/2,cx+pw/2,cy+ph/2),ph/2,fill=int(255*q))
         fr.paste(INK,(0,0),m)
