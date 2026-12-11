@@ -1,0 +1,27 @@
+# slot definitions, ref coords full-res (1440x2560); times in s
+SLOTS = [
+ dict(id="s4", ref=9.90, win=(8.55,10.04), feat=(420,540,1040,1200), box=(500,690,950,1060), appear=8.60,
+      lines=[("MAPA DE","small"),("5 TRAÇOS","big")]),
+ dict(id="s8", ref=17.90, win=(16.60,18.08), feat=(150,560,1300,2020), box=(250,980,1180,1700), appear=16.85,
+      lines=[("CADA PESSOA EM","small"),("DOSES","big"),("DIFERENTES","big")]),
+ dict(id="s10", ref=21.90, win=(21.10,22.08), feat=(360,560,1080,1420), box=(450,820,970,1290), appear=21.15,
+      lines=[("NEUROTICISMO","mid"),("ALTO","bigred")]),
+ dict(id="s15", ref=31.90, win=(30.95,32.08), feat=(300,300,1200,1000), box=(400,480,1080,830), appear=31.02,
+      lines=[("AMABILIDADE","mid"),("BAIXA","bigred")]),
+ dict(id="s20a", ref=41.90, win=(40.84,42.08), feat=(80,380,600,840), box=(170,560,510,760), appear=40.86,
+      lines=[("EXTROVERSÃO","mid")]),
+ dict(id="s20b", ref=41.90, win=(41.40,42.08), feat=(620,1760,1280,2220), box=(720,1900,1180,2030), appear=41.54, rot=0,
+      lines=[("ABERTURA","mid")]),
+ dict(id="s26", ref=52.30, win=(53.02,54.00), feat=(100,600,1300,2150), box=(220,900,1160,1700), appear=53.06,
+      lines=[("NEUROTICISMO","mid"),("DIMINUI","bigred")]),
+ dict(id="s27a", ref=55.30, win=(54.60,55.92), feat=(60,450,1320,2150), box=(200,700,1180,1040), appear=54.60,
+      lines=[("COM A IDADE","midred")]),
+ dict(id="s27b", ref=55.30, win=(55.12,55.92), feat=(60,450,1320,2150), box=(200,1440,1180,1800), appear=55.14,
+      lines=[("E O TRATAMENTO","midred")]),
+ dict(id="s28", ref=57.80, win=(57.30,57.92), feat=(100,1350,650,2000), box=(190,1520,550,1880), appear=57.32,
+      lines=[("MUITA GENTE","small"),("MELHORA","big")]),
+]
+NOTES9 = dict(id="s9", ref=19.95, win=(18.10,20.04), feat=(300,100,1150,2300),
+   notes=[(716,420),(716,820),(716,1244),(716,1624),(716,2052)],
+   labels=["NEUROTICISMO","AMABILIDADE","CONSCIENCIOSIDADE","EXTROVERSÃO","ABERTURA"],
+   appear=[18.20,18.45,18.70,18.95,19.20])
