@@ -1,0 +1,303 @@
+[
+ {
+  "txt": "A crise vem",
+  "kind": "cap",
+  "fa": 0,
+  "fb": 15,
+  "ins": null
+ },
+ {
+  "txt": "e às vezes|acaba com tudo",
+  "kind": "cap",
+  "fa": 15,
+  "fb": 47,
+  "ins": null
+ },
+ {
+  "txt": "e você pensa que",
+  "kind": "cap",
+  "fa": 47,
+  "fb": 75,
+  "ins": null
+ },
+ {
+  "txt": "tudo que você fez",
+  "kind": "cap",
+  "fa": 75,
+  "fb": 94,
+  "ins": null
+ },
+ {
+  "txt": "não adiantou de nada.",
+  "kind": "cap",
+  "fa": 94,
+  "fb": 125,
+  "ins": null
+ },
+ {
+  "txt": "ADIANTOU",
+  "kind": "big",
+  "fa": 125,
+  "fb": 141,
+  "ins": null
+ },
+ {
+  "txt": "só que você ainda",
+  "kind": "cap",
+  "fa": 141,
+  "fb": 162,
+  "ins": null
+ },
+ {
+  "txt": "não consegue ver.",
+  "kind": "cap",
+  "fa": 162,
+  "fb": 187,
+  "ins": null
+ },
+ {
+  "txt": "Então faz uma coisa hoje.",
+  "kind": "cap",
+  "fa": 187,
+  "fb": 236,
+  "ins": null
+ },
+ {
+  "txt": "Pega uma coisa pequena,",
+  "kind": "cap",
+  "fa": 236,
+  "fb": 277,
+  "ins": null
+ },
+ {
+  "txt": "talvez que você nem precise",
+  "kind": "cap",
+  "fa": 277,
+  "fb": 317,
+  "ins": "arrasto"
+ },
+ {
+  "txt": "fazer com tanta urgência.",
+  "kind": "cap",
+  "fa": 317,
+  "fb": 352,
+  "ins": "arrasto"
+ },
+ {
+  "txt": "E faz.",
+  "kind": "cap",
+  "fa": 362,
+  "fb": 386,
+  "ins": null
+ },
+ {
+  "txt": "Toda vez que você aguenta",
+  "kind": "cap",
+  "fa": 386,
+  "fb": 423,
+  "ins": null
+ },
+ {
+  "txt": "uma frustração dessas,",
+  "kind": "cap",
+  "fa": 423,
+  "fb": 467,
+  "ins": null
+ },
+ {
+  "txt": "você assenta um tijolo.",
+  "kind": "cap",
+  "fa": 477,
+  "fb": 514,
+  "ins": "tijolo1"
+ },
+ {
+  "txt": "Frustração que|é atravessada",
+  "kind": "cap",
+  "fa": 520,
+  "fb": 570,
+  "ins": null
+ },
+ {
+  "txt": "VIRA|AUTOESTIMA",
+  "kind": "big",
+  "fa": 570,
+  "fb": 608,
+  "ins": null
+ },
+ {
+  "txt": "e é daí que",
+  "kind": "cap",
+  "fa": 609,
+  "fb": 625,
+  "ins": null
+ },
+ {
+  "txt": "quem tem borderline",
+  "kind": "cap",
+  "fa": 625,
+  "fb": 651,
+  "ins": null
+ },
+ {
+  "txt": "tem autonomia.",
+  "kind": "cap",
+  "fa": 651,
+  "fb": 682,
+  "ins": null
+ },
+ {
+  "txt": "O problema é que",
+  "kind": "cap",
+  "fa": 682,
+  "fb": 705,
+  "ins": null
+ },
+ {
+  "txt": "um ou dois tijolos",
+  "kind": "cap",
+  "fa": 705,
+  "fb": 744,
+  "ins": null
+ },
+ {
+  "txt": "parecem não adiantar|de nada,",
+  "kind": "cap",
+  "fa": 744,
+  "fb": 790,
+  "ins": null
+ },
+ {
+  "txt": "porque a crise passa",
+  "kind": "cap",
+  "fa": 790,
+  "fb": 822,
+  "ins": "queda"
+ },
+ {
+  "txt": "e chuta todos para o lado,",
+  "kind": "cap",
+  "fa": 822,
+  "fb": 866,
+  "ins": "queda"
+ },
+ {
+  "txt": "mas ela",
+  "kind": "cap",
+  "fa": 868,
+  "fb": 877,
+  "ins": null
+ },
+ {
+  "txt": "NÃO LEVA|EMBORA",
+  "kind": "big",
+  "fa": 877,
+  "fb": 904,
+  "ins": null
+ },
+ {
+  "txt": "o que você|aprendeu a aguentar.",
+  "kind": "cap",
+  "fa": 904,
+  "fb": 966,
+  "ins": null
+ },
+ {
+  "txt": "E os tijolos continuam",
+  "kind": "cap",
+  "fa": 970,
+  "fb": 1012,
+  "ins": "acumula"
+ },
+ {
+  "txt": "se acumulando, até que",
+  "kind": "cap",
+  "fa": 1012,
+  "fb": 1050,
+  "ins": "acumula"
+ },
+ {
+  "txt": "VIRAM|UM MURO",
+  "kind": "big",
+  "fa": 1050,
+  "fb": 1078,
+  "ins": "muro"
+ },
+ {
+  "txt": "Esse muro",
+  "kind": "cap",
+  "fa": 1078,
+  "fb": 1092,
+  "ins": "muro"
+ },
+ {
+  "txt": "não te separa das pessoas.",
+  "kind": "cap",
+  "fa": 1092,
+  "fb": 1131,
+  "ins": "muro"
+ },
+ {
+  "txt": "Ele fica entre você",
+  "kind": "cap",
+  "fa": 1133,
+  "fb": 1166,
+  "ins": null
+ },
+ {
+  "txt": "e o impulso,",
+  "kind": "cap",
+  "fa": 1166,
+  "fb": 1190,
+  "ins": null
+ },
+ {
+  "txt": "te dá tempo",
+  "kind": "cap",
+  "fa": 1190,
+  "fb": 1209,
+  "ins": null
+ },
+ {
+  "txt": "entre pensar e agir",
+  "kind": "cap",
+  "fa": 1209,
+  "fb": 1244,
+  "ins": null
+ },
+ {
+  "txt": "e te mostra como",
+  "kind": "cap",
+  "fa": 1244,
+  "fb": 1277,
+  "ins": null
+ },
+ {
+  "txt": "colocar limites.",
+  "kind": "cap",
+  "fa": 1277,
+  "fb": 1304,
+  "ins": null
+ },
+ {
+  "txt": "Manda esse vídeo",
+  "kind": "cap",
+  "fa": 1304,
+  "fb": 1319,
+  "ins": null
+ },
+ {
+  "txt": "pra quem acha que",
+  "kind": "cap",
+  "fa": 1319,
+  "fb": 1340,
+  "ins": null
+ },
+ {
+  "txt": "já tentou de tudo.",
+  "kind": "cap",
+  "fa": 1340,
+  "fb": 1370,
+  "ins": null
+ }
+]
