@@ -15,7 +15,7 @@ SAFE = dict(l=87, r=950, t=231, b=1536)      # 8% à esquerda, 12% à direita e 
 F_BASE = f'{ROOT}/fonts/Poppins-ExtraBold.ttf'
 F_BIG = f'{ROOT}/fonts/ArchivoBlack-Regular.ttf'
 BASE, LH_BASE, HI, LH_HI, MAXW = 66, 86, 80, 118, 790
-Y_FACE, Y_TITLE_CAP, Y_BRICK = 1345, 1447, 1468
+Y_FACE, Y_TITLE_CAP, Y_BRICK = 1345, 1478, 1468
 RED = (204, 0, 0)
 
 # ---------------------------------------------------------------- B-rolls
@@ -275,32 +275,33 @@ for b in blocks:
     if b['kind'] == 'cap': layout_cap(b, ncap); ncap += 1
     else: layout_big(b)
 
+TITLE_LINES = ["ISSO NÃO", "ADIANTA!"]                      # frase escolhida por ele; o ADIANTOU do primeiro corte responde
 def make_title():
-    f1, f2 = font(F_BIG, 50), font(F_BIG, 74)
-    t1, t2 = "BORDERLINE", "DEPOIS DA CRISE"
-    w1, w2 = f1.getlength(t1), f2.getlength(t2)
-    padx, bandh = 26, 78
-    bw = int(max(w1 + 2 * padx, w2)) + 80; bh = 60 + bandh + 16 + 96 + 40
+    f1, f2 = font(F_BIG, 56), font(F_BIG, 80)
+    t1 = "BORDERLINE"; w1 = f1.getlength(t1); ws = [f2.getlength(t) for t in TITLE_LINES]
+    padx, bandh, lh = 28, 84, 84
+    bw = int(max(w1 + 2 * padx, max(ws))) + 80; bh = 40 + bandh + 14 + lh * len(TITLE_LINES) + 50
     img = Image.new('RGBA', (bw, bh), (0, 0, 0, 0))
     sh = Image.new('L', (bw, bh), 0); ds = ImageDraw.Draw(sh)
     bx0 = bw / 2 - (w1 + 2 * padx) / 2; by0 = 40
-    ds.rounded_rectangle([bx0, by0 + 4, bx0 + w1 + 2 * padx, by0 + bandh + 4], radius=10, fill=120)
+    ds.rounded_rectangle([bx0, by0 + 4, bx0 + w1 + 2 * padx, by0 + bandh + 4], radius=11, fill=120)
     sh = sh.filter(ImageFilter.GaussianBlur(10)); img.paste(Image.new('RGBA', (bw, bh), (0, 0, 0, 255)), (0, 0), sh)
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([bx0, by0, bx0 + w1 + 2 * padx, by0 + bandh], radius=10, fill=RED + (255,))
+    d.rounded_rectangle([bx0, by0, bx0 + w1 + 2 * padx, by0 + bandh], radius=11, fill=RED + (255,))
     l, t, r, b_ = f1.getbbox(t1)
     d.text((bw / 2 - w1 / 2, by0 + bandh / 2 - (t + b_) / 2), t1, font=f1, fill=(255, 255, 255, 255))
     arr = np.array(img)
-    spr, ox, oy = render_text(t2, f2, stroke=3, shadow_blur=12, shadow_alpha=170, shadow_dy=5, pad=34)
-    x = int(bw / 2 - w2 / 2 - ox); y = int(by0 + bandh + 14 + 74 * 0.16 - oy)
-    h, w = spr.shape[:2]
-    x0, y0 = max(x, 0), max(y, 0); x1, y1 = min(x + w, bw), min(y + h, bh)
-    s = spr[y0 - y:y1 - y, x0 - x:x1 - x].astype(np.float32); dd = arr[y0:y1, x0:x1].astype(np.float32)
-    a = s[..., 3:4] / 255
-    dd[..., :3] = dd[..., :3] * (1 - a) + s[..., :3] * a; dd[..., 3:4] = np.maximum(dd[..., 3:4], s[..., 3:4])
-    arr[y0:y1, x0:x1] = dd.astype(np.uint8)
+    for li, (t2, w2) in enumerate(zip(TITLE_LINES, ws)):
+        spr, ox, oy = render_text(t2, f2, stroke=3, shadow_blur=12, shadow_alpha=170, shadow_dy=5, pad=34)
+        x = int(bw / 2 - w2 / 2 - ox); y = int(by0 + bandh + 14 + li * lh + 80 * 0.16 - oy)
+        h, w = spr.shape[:2]
+        x0, y0 = max(x, 0), max(y, 0); x1, y1 = min(x + w, bw), min(y + h, bh)
+        s = spr[y0 - y:y1 - y, x0 - x:x1 - x].astype(np.float32); dd = arr[y0:y1, x0:x1].astype(np.float32)
+        a = s[..., 3:4] / 255
+        dd[..., :3] = dd[..., :3] * (1 - a) + s[..., :3] * a; dd[..., 3:4] = np.maximum(dd[..., 3:4], s[..., 3:4])
+        arr[y0:y1, x0:x1] = dd.astype(np.uint8)
     return arr
-TITLE = make_title(); TITLE_YC = 1262
+TITLE = make_title(); TITLE_YC = 1160 - 40 + TITLE.shape[0] / 2   # topo da tarja em 1160, como antes
 
 def ease_out(p): return 1 - (1 - p) ** 3
 POP = [(0.72, 0.6), (0.98, 1), (1.07, 1), (1.02, 1)]
