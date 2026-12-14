@@ -62,6 +62,7 @@ O detalhe fica nos arquivos de `memoria/`. Aqui só o que muda decisão. Linhas 
 - Resposta longa → "vai se foser" depois de explicar o cofre → responder só o que perguntou, curto. (correcoes.md:142, aprendizados.md:23)
 - Demora longa sem aviso em peça que ele vê como simples → "Vc ficou todo esse tempo só pra fazer esses dois textos basicos?" (23/11; antes em 05/11 e 18/11) → dizer o tempo na primeira mensagem e mandar uma primeira versão em poucos minutos; acabamento fino só depois de ele ver. (correcoes.md, 23/11)
 - Reel falado com legenda simples e fixa, sem música nem SFX, por seguir o pedido escrito ao pé da letra → "E o vídeo final? Só apareceu um com legenda simples" (23/11), "Cadê as legendas kinect dinâmicas" (30/11) → primeira entrega já com legenda cinética palavra a palavra, destaques maiores nos impactos, frase fixa no topo do quadro 0 até o primeiro corte, SFX coordenados, zoom leve e trilha ou prompt do Suno. (correcoes.md, 23/11 e 30/11)
+- Gastar crédito do Higgsfield sem dizer o custo antes e sem o ok dele → "Naoooooooo meu deus vai acabar meus créditos assim" (23 créditos em quatro upscales Topaz, 14/12) → pedir a estimativa, dizer o número e esperar o ok; antes disso tentar o caminho sem crédito aqui (upscale local por código). (correcoes.md, 14/12)
 
 ## ATALHOS DE DECISÃO
 
