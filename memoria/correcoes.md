@@ -678,3 +678,6 @@ Correção: música caiu de 9,5 para cerca de 12 dB abaixo da voz (cama -28 LUFS
 Frase dele, depois da lista de riscos de flop: "Não vou regravar nada e só pra cortar algo se precisar se bem que sua opinião não é mto confiável né". Depois: "É só quando NÃO TÁ BEM", "Deixe viral".
 Regra: em peça já gravada, não sugerir regravação. Só propor o que se resolve com corte, mix ou edição. Análise de risco deve ser marcada como hipótese, sem tom de certeza.
 Feito: o áudio dizia "Procura a pessoa só quando ela tá bem" (sem o "não", conferido em duas transcrições). Cortei o "só" (0,233 s, 7 quadros em 40,0 s) com punch-in de zoom 1,08 para esconder o corte; frase ficou "Procura a pessoa quando ela tá bem". Trilha re-sincronizada com as âncoras deslocadas.
+
+## 17/12/2026, Reel Três coisas (certeza irrefutável)
+Frase dele, sobre eu apontar "certeza irrefutável" como exagero: "Não isso não é problema não / Só estando viral ok". Mantido. Não tratar intensidade emocional da fala dele como risco de dramatização clínica quando ela descreve o sentimento de quem vive.
