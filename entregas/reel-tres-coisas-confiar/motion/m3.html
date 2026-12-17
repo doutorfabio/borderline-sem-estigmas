@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+:root{--red:#e5301b;--ink:#0a0a0a;--paper:#f3f1ec;--b:.4725s;--F:200px;--S:.3;--P:60px;--PY:80px}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#stage{position:absolute;inset:0;background:var(--paper);overflow:hidden}
+#shake{position:absolute;left:54px;right:130px;top:0;height:1450px;display:flex;align-items:center;justify-content:center}
+#grp{display:flex;flex-direction:column;align-items:center;transform-origin:50% 50%}
+.w{font:900 var(--F)/.9 M;letter-spacing:-.035em;white-space:nowrap;color:var(--ink);position:relative}
+#m{opacity:0}
+#c{position:relative}
+#c .main{opacity:0}
+#c .echo{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:4px var(--ink);opacity:0}
+#p{position:absolute;left:50%;top:50%;font:900 var(--P)/1 M;letter-spacing:.06em;color:var(--red);white-space:nowrap;display:flex;transform:translate(-50%,var(--PY))}
+#p span{opacity:0}
+#flash{position:absolute;inset:0;background:var(--ink);opacity:0}
+#wipe{position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:50% 100%}
+#m{animation:slam calc(var(--b)*.7) cubic-bezier(.15,.9,.2,1) both}
+#flash{animation:flash calc(var(--b)*.35) ease-out both}
+#shake{animation:shk calc(var(--b)*.4) linear both}
+#c .main{animation:pop calc(var(--b)*.01) linear calc(var(--b)*1) forwards}
+#c .e1{animation:echoU calc(var(--b)*1.2) cubic-bezier(.3,.8,.3,1) calc(var(--b)*1) forwards}
+#c .e2{animation:echoD calc(var(--b)*1.2) cubic-bezier(.3,.8,.3,1) calc(var(--b)*1.12) forwards}
+#c .e3{animation:echoU2 calc(var(--b)*1.2) cubic-bezier(.3,.8,.3,1) calc(var(--b)*1.24) forwards}
+#grp{animation:shrink calc(var(--b)*.7) cubic-bezier(.7,0,.2,1) calc(var(--b)*1.6) both}
+#p span{animation:type .01s linear both;animation-delay:calc(var(--b)*2.0 + var(--i)*var(--b)*.12)}
+#wipe{animation:wipe calc(var(--b)*.5) cubic-bezier(.7,0,.3,1) calc(var(--b)*5.4) both}
+@keyframes slam{0%{opacity:0;transform:scale(1.6)}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:none}}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+@keyframes shk{0%,100%{transform:none}20%{transform:translate(-20px,13px)}40%{transform:translate(18px,-14px)}60%{transform:translate(-11px,7px)}80%{transform:translate(5px,-4px)}}
+@keyframes pop{to{opacity:1}}
+@keyframes echoU{0%{opacity:1;transform:translateY(-55%)}100%{opacity:0;transform:none}}
+@keyframes echoD{0%{opacity:1;transform:translateY(55%)}100%{opacity:0;transform:none}}
+@keyframes echoU2{0%{opacity:1;transform:translateY(-110%)}100%{opacity:0;transform:none}}
+@keyframes shrink{to{transform:translateY(-30px) scale(var(--S))}}
+@keyframes type{to{opacity:1}}
+@keyframes wipe{to{transform:scaleY(1)}}
+</style></head><body><div id="stage"><div id="shake"><div id="grp"><div class="w" id="m">MESMA</div>
+<div class="w" id="c"><span class="main">COISA</span><span class="echo e1">COISA</span><span class="echo e2">COISA</span><span class="echo e3">COISA</span></div></div>
+<div id="p"></div></div><div id="flash"></div><div id="wipe"></div></div>
+<script>const p=document.querySelector('#p');[...'PEQUENA'].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);p.append(s)});</script>
+</body></html>

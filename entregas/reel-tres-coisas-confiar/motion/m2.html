@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+:root{--red:#e5301b;--ink:#0a0a0a;--white:#fafafa;--b:.468s;--F:260px}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#stage{position:absolute;inset:0;background:var(--red);overflow:hidden}
+#shake{position:absolute;inset:0}
+.row{position:absolute;left:96px;overflow:hidden;font:900 var(--fs)/.92 M;letter-spacing:-.03em;white-space:nowrap;padding:.04em 0}
+.row .in{display:flex;transform:translateY(110%)}
+#r1{--fs:calc(var(--F)*.58);top:var(--y1);color:var(--ink)}
+#r2{--fs:var(--F);top:var(--y2);color:var(--ink)}
+#bar{position:absolute;left:0;top:var(--y3);width:100%;height:var(--F);background:var(--ink);transform:scaleX(0);transform-origin:left}
+#r3{--fs:var(--F);top:var(--y3);color:var(--white);height:var(--F);overflow:visible}
+#r3 .in{transform:none}
+#r3 span{display:inline-block;opacity:0;transform-origin:50% 100%}
+#mask{position:absolute;inset:0;background:var(--ink);transform:translateY(101%)}
+#flash{position:absolute;inset:0;background:var(--white);opacity:0}
+#r1 .in{animation:up calc(var(--b)*.6) cubic-bezier(.2,.9,.2,1) both}
+#r2 .in{animation:up calc(var(--b)*.6) cubic-bezier(.2,.9,.2,1) calc(var(--b)*.5) both}
+#bar{animation:wipe calc(var(--b)*.45) cubic-bezier(.7,0,.2,1) calc(var(--b)*.95) both}
+#r3 span{animation:fall calc(var(--b)*1.1) linear calc(var(--b)*1.0 + var(--i)*var(--b)*.1) both}
+#flash{animation:flash calc(var(--b)*.4) ease-out calc(var(--b)*1.05) forwards}
+#shake{animation:shk calc(var(--b)*.35) linear calc(var(--b)*.55) both,shk2 calc(var(--b)*.5) linear calc(var(--b)*1.45) both}
+#r2{animation:slump calc(var(--b)*.6) ease-in calc(var(--b)*2.4) both}
+#mask{animation:cover calc(var(--b)*.6) cubic-bezier(.7,0,.3,1) calc(var(--b)*4.4) both}
+@keyframes up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes wipe{to{transform:scaleX(1)}}
+@keyframes fall{0%{opacity:0;transform:translateY(-300%) rotate(var(--r0))}38%{opacity:1;transform:translateY(0) rotate(calc(var(--r)*-.5))}52%{transform:translateY(-22%) rotate(var(--r))}66%{transform:translateY(0) rotate(var(--r))}78%{transform:translateY(-6%) rotate(var(--r))}100%{opacity:1;transform:translateY(0) rotate(var(--r))}}
+@keyframes flash{0%{opacity:.8}100%{opacity:0}}
+@keyframes shk{0%,100%{transform:translate(0)}25%{transform:translate(0,14px)}50%{transform:translate(-7px,-9px)}75%{transform:translate(5px,5px)}}
+@keyframes shk2{0%,100%{transform:translate(0)}20%{transform:translate(-20px,17px)}40%{transform:translate(19px,-15px)}60%{transform:translate(-12px,9px)}80%{transform:translate(7px,-5px)}}
+@keyframes slump{to{transform:translateY(38px) skewX(-7deg)}}
+@keyframes cover{to{transform:none}}
+</style></head><body><div id="stage"><div id="shake"><div id="bar"></div>
+<div class="row" id="r1"><div class="in"></div></div><div class="row" id="r2"><div class="in"></div></div><div class="row" id="r3"><div class="in"></div></div>
+</div><div id="flash"></div><div id="mask"></div></div>
+<script>
+const R=[-9,6,-5,8,-7,5,-6,9];
+function fill(sel,t,fall){const el=document.querySelector(sel+' .in');[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;if(fall){s.style.setProperty('--i',i);s.style.setProperty('--r',R[i%8]+'deg');s.style.setProperty('--r0',(R[(i+3)%8]*5)+'deg')}el.append(s)})}
+fill('#r1','NA');fill('#r2','HORA');fill('#r3','RUIM',true);
+</script></body></html>

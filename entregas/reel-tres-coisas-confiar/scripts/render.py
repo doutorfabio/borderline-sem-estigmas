@@ -6,10 +6,11 @@ N=1943
 # b-roll: (arquivo, t_in, t_out, quadro inicial no clipe)
 BR=[('broll1.mp4',11.015,16.221,0),('broll2.mp4',28.575,31.433,30),('broll3.mp4',50.318,53.567,20)]
 # zoom do vídeo dele: (t0,t1,z0,z1)
-ZM=[(0.0,4.867,1.00,1.04),(20.0,21.033,1.10,1.10),(31.433,35.933,1.10,1.10),(47.533,50.667,1.10,1.10),(53.567,61.6,1.00,1.08)]
+ZM=[(0.0,4.867,1.00,1.04),(8.033,10.867,1.00,1.05),(16.221,20.0,1.00,1.04),(20.0,21.033,1.10,1.10),(24.7,28.575,1.00,1.06),(31.433,35.933,1.10,1.10),(35.933,38.167,1.08,1.08),(41.233,43.4,1.10,1.12),(47.533,50.667,1.10,1.10),(53.567,61.6,1.00,1.08),(61.6,64.8,1.00,1.05)]
 FLASH=[11.015,16.221]
 import glob
-MOT=[(32.379,sorted(glob.glob('/tmp/claude-0/s/412388033064/scratchpad/motion/f1/f*.png')))]
+GANCHO=Image.open('/tmp/claude-0/s/412388033064/scratchpad/v/gancho.png').convert('RGBA')
+MOT=[(32.379,sorted(glob.glob('/tmp/claude-0/s/412388033064/scratchpad/motion/f1/f*.png'))),(46.597,sorted(glob.glob('/tmp/claude-0/s/412388033064/scratchpad/motion/f2/f*.png'))),(58.762,sorted(glob.glob('/tmp/claude-0/s/412388033064/scratchpad/motion/f3/f*.png')))]
 CY=0.40  # foco vertical do zoom (rosto)
 def load(f):
     raw=subprocess.run(['ffmpeg','-v','error','-i',D+f,'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
@@ -45,6 +46,8 @@ while True:
         k=int(round((t-t0)*FPS))
         if 0<=k<len(fr):
             src=src.convert('RGBA'); src.alpha_composite(Image.open(fr[k]).convert('RGBA')); src=src.convert('RGB')
+    if t<4.867:
+        src=src.convert('RGBA'); src.alpha_composite(GANCHO); src=src.convert('RGB')
     arr=np.asarray(src).astype(np.float32)
     for ft in FLASH:
         d=round((t-ft)*FPS)
