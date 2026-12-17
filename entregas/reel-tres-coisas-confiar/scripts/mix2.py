@@ -1,0 +1,43 @@
+import subprocess, numpy as np
+SR=48000
+D='/tmp/claude-0/s/412388033064/scratchpad/v/'
+L='/workspace/borderline-sem-estigmas/memoria/sfx/editorpro/'
+U='/root/.claude/uploads/788242c4-52a3-50e7-96e7-031b0c07d058/'
+CARD=U+'2e2aeb5c-untitled-project-audio-003.mp3'; COZ=U+'79e3921c-untitled-project-audio-004.mp3'; CAFE=U+'c9337e36-untitled-project-audio-005.mp3'
+def dec(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).copy()
+def lufs(x):
+    x.astype(np.float32).tofile(D+'tmp.f32')
+    e=subprocess.run(['ffmpeg','-hide_banner','-f','f32le','-ar',str(SR),'-ac','2','-i',D+'tmp.f32','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+    return float(e.split('Summary')[1].split('I:')[1].split('LUFS')[0])
+voz=dec(D+'voz.wav'); n=len(voz)
+mus=dec(D+'musica_sync.wav'); mus=mus[:n] if len(mus)>=n else np.concatenate([mus,np.zeros((n-len(mus),2),np.float32)])
+# ducking: envelope da voz
+env=np.abs(voz).max(1); w=int(0.05*SR)
+env=np.convolve(env,np.ones(w)/w,'same'); act=(env>10**(-38/20)).astype(np.float32)
+a=int(0.08*SR); r=int(0.35*SR)
+sm=np.zeros(n,np.float32); g=0.0
+for i in range(0,n,240):
+    tgt=act[i]; g=g+(tgt-g)*(240/a if tgt>g else 240/r); g=min(max(g,0),1); sm[i:i+240]=g
+duck=10**(-5*sm/20)  # -5 dB quando fala
+mus*=duck[:,None]
+mus*=10**((-27.5-lufs(mus))/20)   # cama de música bem abaixo da voz (-15 LUFS)
+fx=np.zeros_like(voz)
+def put(f,t,pk,al='pico',seg=None,fade=None):
+    s=dec(f)
+    if seg: s=s[int(seg[0]*SR):int(seg[1]*SR)]
+    if fade:
+        fi,fo=int(fade[0]*SR),int(fade[1]*SR); s[:fi]*=np.linspace(0,1,fi)[:,None]; s[-fo:]*=np.linspace(1,0,fo)[:,None]
+    a=np.abs(s).max(1); s*=10**(pk/20)/a.max()
+    off=int(t*SR)-(int(a.argmax()) if al=='pico' else int(np.argmax(a>a.max()*0.05)))
+    if off<0: s=s[-off:]; off=0
+    m=min(len(s),n-off); fx[off:off+m]+=s[:m]
+for t in [4.867,21.033,38.167]: put(CARD,t,-22,'pico')
+put(L+'Whoosh_Swipe9.mp3',11.015,-25); put(L+'Whoosh_Fino6.mp3',28.575,-26); put(L+'Whoosh_Swipe9.mp3',50.318,-25)
+for t in [20.0,31.433,47.533]: put(L+'Futurista_Click4.mp3',t,-27,'inicio')
+put(COZ,28.575,-27,'inicio',seg=(0.5,3.5),fade=(0.25,0.5))
+put(CAFE,50.318,-28,'inicio',seg=(0.0,3.4),fade=(0.25,0.5))
+mix=voz+mus+fx
+f=int(0.25*SR); mix[-f:]*=np.linspace(1,0,f)[:,None]
+mix.astype(np.float32).tofile(D+'mix2.f32')
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i',D+'mix2.f32','-af','loudnorm=I=-14:TP=-1.2:LRA=11:print_format=summary','-ar',str(SR),D+'mix2.wav'],check=True)
+print('voz',lufs(voz),'musica',lufs(mus),'fx pico',20*np.log10(np.abs(fx).max()))
