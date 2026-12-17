@@ -20,7 +20,7 @@ for i in range(0,n,240):
     tgt=act[i]; g=g+(tgt-g)*(240/a if tgt>g else 240/r); g=min(max(g,0),1); sm[i:i+240]=g
 duck=10**(-4*sm/20)  # -5 dB quando fala
 mus*=duck[:,None]
-mus*=10**((-25.5-lufs(mus))/20)   # cama de música bem abaixo da voz (-15 LUFS)
+mus*=10**((-28.0-lufs(mus))/20)   # cama de música bem abaixo da voz (-15 LUFS)
 fx=np.zeros_like(voz)
 def put(f,t,pk,al='pico',seg=None,fade=None):
     s=dec(f)
@@ -31,14 +31,21 @@ def put(f,t,pk,al='pico',seg=None,fade=None):
     off=int(t*SR)-(int(a.argmax()) if al=='pico' else int(np.argmax(a>a.max()*0.05)))
     if off<0: s=s[-off:]; off=0
     m=min(len(s),n-off); fx[off:off+m]+=s[:m]
-for t in [4.867,21.033,38.167]: put(CARD,t,-22,'pico')
-put(L+'Whoosh_Swipe9.mp3',11.015,-25); put(L+'Whoosh_Fino6.mp3',28.575,-26); put(L+'Whoosh_Swipe9.mp3',50.318,-25)
-for t in [20.0,31.433]: put(L+'Futurista_Click4.mp3',t,-27,'inicio')
-for t in [46.597,46.831]: put(L+'Futurista_Click7.mp3',t,-28,'inicio')
-put(L+'HUD_Pop-Up2.mp3',47.065,-26,'inicio'); put(L+'Futurista_Click7.mp3',58.762,-28,'inicio'); put(L+'HUD_Pop-Up2.mp3',59.23,-27,'inicio'); put(L+'Whoosh_Swipe9.mp3',61.50,-28); put(L+'Whoosh_Swipe9.mp3',48.80,-28)
-put(L+'Futurista_Click7.mp3',32.379,-27,'inicio'); put(L+'HUD_Pop-Up2.mp3',32.852,-26,'inicio')
-put(COZ,28.575,-27,'inicio',seg=(0.5,3.5),fade=(0.25,0.5))
-put(CAFE,50.318,-28,'inicio',seg=(0.0,3.4),fade=(0.25,0.5))
+put(L+'HUD_Pop-Up2.mp3',0.02,-22,'inicio')
+for t in [4.867,21.033,38.167]: put(CARD,t,-20,'pico')
+put(L+'Whoosh_Swipe9.mp3',11.015,-22); put(L+'Whoosh_Fino6.mp3',28.575,-23); put(L+'Whoosh_Swipe9.mp3',50.318,-22)
+put(L+'Whoosh_Reverso.mp3',16.221,-25); put(L+'Whoosh_Fino6.mp3',31.433,-26); put(L+'Whoosh_Fino6.mp3',53.567,-25)
+for t in [20.0,35.933,41.233]: put(L+'Futurista_Click4.mp3',t,-24,'inicio')
+put(L+'Futurista_Click7.mp3',32.379,-24,'inicio'); put(L+'HUD_Pop-Up2.mp3',32.852,-23,'inicio')
+for t in [46.597,46.831]: put(L+'Futurista_Click7.mp3',t,-25,'inicio')
+put(L+'Whoosh_Swipe9.mp3',47.12,-25); put(L+'HUD_Pop-Up2.mp3',47.09,-24,'inicio')
+for i in range(4): put(L+'Futurista_Click4.mp3',47.27+i*0.047,-30,'inicio')
+put(L+'Whoosh_Swipe9.mp3',48.80,-25)
+put(L+'Futurista_Click7.mp3',58.762,-25,'inicio'); put(L+'Whoosh_Fino6.mp3',59.23,-26); put(L+'HUD_Pop-Up2.mp3',59.23,-24,'inicio')
+for i in range(7): put(L+'Futurista_Click4.mp3',59.70+i*0.0567,-32,'inicio')
+put(L+'Whoosh_Swipe9.mp3',61.50,-25)
+put(COZ,28.575,-25,'inicio',seg=(0.5,3.5),fade=(0.25,0.5))
+put(CAFE,50.318,-26,'inicio',seg=(0.0,3.4),fade=(0.25,0.5))
 mix=voz+mus+fx
 f=int(0.25*SR); mix[-f:]*=np.linspace(1,0,f)[:,None]
 g=-14.0-lufs(mix); print('ganho final dB',round(g,2))
