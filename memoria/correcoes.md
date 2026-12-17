@@ -681,3 +681,6 @@ Feito: o áudio dizia "Procura a pessoa só quando ela tá bem" (sem o "não", c
 
 ## 17/12/2026, Reel Três coisas (certeza irrefutável)
 Frase dele, sobre eu apontar "certeza irrefutável" como exagero: "Não isso não é problema não / Só estando viral ok". Mantido. Não tratar intensidade emocional da fala dele como risco de dramatização clínica quando ela descreve o sentimento de quem vive.
+
+## 17/12/2026, troca de fundo
+Ele perguntou como trocar só o fundo no Seedance; eu sugeri fazer no Reel pronto. Frase dele: "Tá maluco vc vaj estragar tudo". Regra: pergunta de como fazer é pergunta, não pedido para mexer na peça aprovada. Responder só o como e nunca oferecer alterar o vídeo final já entregue.
