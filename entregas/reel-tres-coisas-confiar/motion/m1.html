@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+:root{--ink:#0a0a0a;--paper:#f5f5f2;--hot:#ff3b1f;--b:.473s}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#stage{position:absolute;inset:0;background:var(--ink);overflow:hidden}
+#shake{position:absolute;left:0;right:0;top:0;height:1536px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 130px 0 54px}
+.word{font:900 var(--fs) M;letter-spacing:-.03em;display:flex;white-space:nowrap;color:var(--paper);line-height:1}
+.word span{display:inline-block;opacity:0}
+#eq{width:230px;height:130px;overflow:visible}
+#eq line{stroke:var(--hot);stroke-width:15;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+#flash,#flash2{position:absolute;inset:0;opacity:0}
+#flash{background:var(--paper)}#flash2{background:var(--hot)}
+#ring{position:absolute;left:50%;top:40%;width:150px;height:150px;margin:-75px;border:8px solid var(--hot);border-radius:50%;opacity:0}
+#a span{animation:slam calc(var(--b)*.9) cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*var(--b)*.06)}
+#b span{animation:slam2 calc(var(--b)*.9) cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--b)*1 + var(--i)*var(--b)*.06)}
+#eq line{animation:draw calc(var(--b)*.3) cubic-bezier(.6,0,.2,1) both}
+#eq .l1{animation-delay:calc(var(--b)*.45)}#eq .l2{animation-delay:calc(var(--b)*.7)}
+#flash{animation:flash calc(var(--b)*.5) ease-out both}
+#flash2{animation:flash calc(var(--b)*.5) ease-out calc(var(--b)*1) forwards}
+#ring{animation:ring calc(var(--b)*1.2) ease-out calc(var(--b)*1) forwards}
+#shake{animation:shk calc(var(--b)*.4) linear both,shk2 calc(var(--b)*.4) linear calc(var(--b)*1) both,out calc(var(--b)*.6) ease-in calc(var(--b)*2.4) both}
+#a{animation:dim calc(var(--b)*.6) ease-out calc(var(--b)*1.5) both}
+#b{animation:hot calc(var(--b)*.01) linear calc(var(--b)*1.5) both}
+#stage{animation:bgout calc(var(--b)*.5) ease-in calc(var(--b)*2.5) both}
+@keyframes slam{0%{opacity:0;transform:translateY(-60%) scale(1.3) rotate(-6deg);filter:blur(18px)}55%{opacity:1;transform:translateY(4%) scale(.96)}100%{opacity:1;transform:none;filter:none}}
+@keyframes slam2{0%{opacity:0;transform:translateY(60%) scale(1.3) rotate(6deg);filter:blur(18px)}55%{opacity:1;transform:translateY(-4%) scale(.96)}100%{opacity:1;transform:none;filter:none}}
+@keyframes draw{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+@keyframes ring{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(14)}}
+@keyframes shk{0%{transform:translate(0)}20%{transform:translate(-18px,9px)}40%{transform:translate(15px,-12px)}60%{transform:translate(-9px,6px)}80%{transform:translate(6px,-3px)}100%{transform:translate(0)}}
+@keyframes shk2{0%{transform:translate(0)}20%{transform:translate(-18px,9px)}40%{transform:translate(15px,-12px)}60%{transform:translate(-9px,6px)}80%{transform:translate(6px,-3px)}100%{transform:translate(0)}}
+@keyframes out{to{transform:scale(1.15);opacity:0}}
+@keyframes dim{to{color:transparent;-webkit-text-stroke:4px var(--paper)}}
+@keyframes hot{to{color:var(--hot)}}
+@keyframes bgout{to{opacity:0}}
+</style></head><body><div id="stage"><div id="shake"><div class="word" id="a"></div>
+<svg id="eq" viewBox="0 0 150 85"><line class="l1" x1="0" y1="14" x2="150" y2="14" pathLength="1"/><line class="l2" x1="0" y1="71" x2="150" y2="71" pathLength="1"/></svg>
+<div class="word" id="b"></div></div><div id="ring"></div><div id="flash"></div><div id="flash2"></div></div>
+<script>
+function fill(el,t){[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);el.append(s)})}
+fill(document.querySelector('#a'),'AMANHÃ');fill(document.querySelector('#b'),'NUNCA');
+</script></body></html>

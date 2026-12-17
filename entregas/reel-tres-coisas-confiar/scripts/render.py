@@ -8,6 +8,8 @@ BR=[('broll1.mp4',11.015,16.221,0),('broll2.mp4',28.575,31.433,30),('broll3.mp4'
 # zoom do vídeo dele: (t0,t1,z0,z1)
 ZM=[(0.0,4.867,1.00,1.04),(20.0,21.033,1.10,1.10),(31.433,35.933,1.10,1.10),(47.533,50.667,1.10,1.10),(53.567,61.6,1.00,1.08)]
 FLASH=[11.015,16.221]
+import glob
+MOT=[(32.379,sorted(glob.glob('/tmp/claude-0/s/412388033064/scratchpad/motion/f1/f*.png')))]
 CY=0.40  # foco vertical do zoom (rosto)
 def load(f):
     raw=subprocess.run(['ffmpeg','-v','error','-i',D+f,'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
@@ -39,6 +41,10 @@ while True:
             img=Image.fromarray(brf[k][j]); img=zoom(img,1.0+0.04*(t-a)/(b-a)); src=img; break
     if src is None:
         src=zoom(Image.frombuffer('RGB',(W,H),raw,'raw','RGB',0,1),zf(t))
+    for t0,fr in MOT:
+        k=int(round((t-t0)*FPS))
+        if 0<=k<len(fr):
+            src=src.convert('RGBA'); src.alpha_composite(Image.open(fr[k]).convert('RGBA')); src=src.convert('RGB')
     arr=np.asarray(src).astype(np.float32)
     for ft in FLASH:
         d=round((t-ft)*FPS)

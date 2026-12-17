@@ -34,6 +34,7 @@ def put(f,t,pk,al='pico',seg=None,fade=None):
 for t in [4.867,21.033,38.167]: put(CARD,t,-22,'pico')
 put(L+'Whoosh_Swipe9.mp3',11.015,-25); put(L+'Whoosh_Fino6.mp3',28.575,-26); put(L+'Whoosh_Swipe9.mp3',50.318,-25)
 for t in [20.0,31.433,47.533]: put(L+'Futurista_Click4.mp3',t,-27,'inicio')
+put(L+'Futurista_Click7.mp3',32.379,-27,'inicio'); put(L+'HUD_Pop-Up2.mp3',32.852,-26,'inicio')
 put(COZ,28.575,-27,'inicio',seg=(0.5,3.5),fade=(0.25,0.5))
 put(CAFE,50.318,-28,'inicio',seg=(0.0,3.4),fade=(0.25,0.5))
 mix=voz+mus+fx
