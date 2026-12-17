@@ -684,3 +684,6 @@ Frase dele, sobre eu apontar "certeza irrefutável" como exagero: "Não isso nã
 
 ## 17/12/2026, troca de fundo
 Ele perguntou como trocar só o fundo no Seedance; eu sugeri fazer no Reel pronto. Frase dele: "Tá maluco vc vaj estragar tudo". Regra: pergunta de como fazer é pergunta, não pedido para mexer na peça aprovada. Responder só o como e nunca oferecer alterar o vídeo final já entregue.
+
+## 17/12/2026, thumb do Reel Três coisas
+Ele: "Descrição e Thumb virais pra acompanhar o vídeo viral", depois "Agora uma decente". A thumb anterior (caixa preta atrás do texto, quadro com a boca aberta no meio da palavra) foi recusada. Nova: quadro real de 3,1 s, boca fechada, olhar direto, os três cartões em leque (ligação com 3 COISAS), sem caixa escura, degradê leve no topo, BORDERLINE gigante em branco e CONFIAR DE NOVO em faixa vermelha; texto de y 300 a 615, rosto e cartões dentro do recorte 3:4. Lição: escolher o quadro antes do texto, com boca fechada e olhar firme.
