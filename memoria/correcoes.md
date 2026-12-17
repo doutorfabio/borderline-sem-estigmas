@@ -687,3 +687,7 @@ Ele perguntou como trocar só o fundo no Seedance; eu sugeri fazer no Reel pront
 
 ## 17/12/2026, thumb do Reel Três coisas
 Ele: "Descrição e Thumb virais pra acompanhar o vídeo viral", depois "Agora uma decente". A thumb anterior (caixa preta atrás do texto, quadro com a boca aberta no meio da palavra) foi recusada. Nova: quadro real de 3,1 s, boca fechada, olhar direto, os três cartões em leque (ligação com 3 COISAS), sem caixa escura, degradê leve no topo, BORDERLINE gigante em branco e CONFIAR DE NOVO em faixa vermelha; texto de y 300 a 615, rosto e cartões dentro do recorte 3:4. Lição: escolher o quadro antes do texto, com boca fechada e olhar firme.
+
+## 17/12/2026, Reel Três coisas v8 (música, legenda, som da carta)
+Frases dele: "Ah mano essa música nessa altura não dá", "Manda com o vídeo então vai mas mais baixa né a música / E já coloca legendas pequenas abaixo do meu queixo menos no gancho que já tem frase", "E coloca o efeito da carta Sfx no lugar certo", "Nao repete legenda onde ja tem grase".
+Regras: em talking head com trilha, música cerca de 15 dB abaixo da voz (aqui -29 LUFS contra -14) e baixando 6 dB quando ele fala; 12 dB ainda ficou alto. Legenda pequena (Montserrat 700, 46 px, branca com contorno preto), até três palavras, abaixo do queixo e acima da margem de 20%; some em todo trecho que já tem frase na tela (gancho e motions) e não pisca antes ou depois deles. Som do cartão dele vai no gesto da carta (soltura), não no corte seguinte.
