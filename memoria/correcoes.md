@@ -654,3 +654,10 @@ Dr. Fabio rejeitou, nesta ordem: capas azul noturno de sono ("tá tudo uma bosta
 - "Só o do paciente": a versão de impressão importa para o material que vai para a mão do paciente.
 - "Faz mais listas úteis para o grupo". Entregues: comorbidades para rastrear (pergunta de entrada + instrumento + ponto de corte), frases que escalam a crise e o que dizer, seis níveis de validação, como comunicar o diagnóstico, e duas folhas A4 para o paciente (plano de crise para preencher, cartão semanal de emoções e habilidades).
 - Regra prática: para o grupo, ferramenta pronta para usar ou entregar ao paciente vale mais que resumo de princípio.
+
+## 17/12/2026 · Reel falado Três coisas que fazem o borderline confiar de novo (b-roll, SFX, música)
+
+- Mandou o vídeo sem texto e, quando o Claude começou o pacote padrão, disse "Pera". Depois mandou 3 b-rolls do Higgsfield: "Aqui tenho brolls só acrescente nos momentos certos e se precisar pode cortar e quero que mapeie todo o vídeo". Mapa entregue antes da montagem (gancho, 3 itens, fecho, CTA, onde entra cada b-roll).
+- "E coloque Sfx" / "Pode pedir em prompt os Sfx que quiser que eu gero". Regra: quando faltar um som específico da cena (cartão, cozinha, café), escrever o prompt e ele gera; a biblioteca cobre whoosh e clique.
+- "E a música de fundo estilo molchat doma que sincronize perfeitamente". Prompt do Suno sem nome de banda (cold wave post-punk, 126 BPM, instrumental); ele gerou. Sincronia feita por código: grade de batida da trilha, 2 compassos tirados no meio para o fim da música cair no CTA, e ajuste de andamento por trecho (rubberband, de 0,99 a 1,026) para cada corte dele cair na batida (erro medido abaixo de 20 ms, exceto um corte a 80 ms); entradas de b-roll movidas para a batida mais próxima sem deixar retalho.
+- "Sem legendas ainda": primeira versão sai sem legenda e sem texto na tela quando ele pedir assim. Isso prevalece sobre o pacote padrão de Reel falado.
