@@ -14,3 +14,18 @@ Para atualizar, copie de novo a pasta do repositório de origem.
 
 Regra: estas skills cuidam do visual. Texto, voz e sistema visual da marca seguem
 memoria/ e o arquivo de voz e formatos, que prevalecem em caso de conflito.
+
+# Skills de vídeo (19/12/2026)
+
+Código lido antes da instalação. Cópia na pasta, salvo onde diz plugin.
+
+| Pasta ou plugin | Origem | Commit | Licença |
+|---|---|---|---|
+| elevenlabs | github.com/digitalsamba/claude-code-video-toolkit (.claude/skills/elevenlabs) | 7548705 | MIT |
+| video-use | github.com/browser-use/video-use (sem static, poster e tests) | 43cfc56 | MIT |
+| reanimate | github.com/NiazMorshed2007/reanimate (skills/reanimate) | 3f7a55a | MIT |
+| plugin get-brolls@engenheirodevideo | github.com/engenheirodevideo/get-brolls, via .claude/settings.json | 3e4fd04 | AGPL-3.0 |
+| plugin rea-video@rea-video | github.com/JuneYaooo/rea-video, via .claude/settings.json | f306951 | Apache-2.0 |
+
+hyperframes e media-use já estavam aqui. skill-creator já vem ativa como anthropic-skills:skill-creator.
+elevenlabs e video-use pedem ELEVENLABS_API_KEY e acesso a api.elevenlabs.io.

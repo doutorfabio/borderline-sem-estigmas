@@ -1,13 +1,27 @@
 {
+  "enabledPlugins": {
+    "budgeting@novo-plugins": true,
+    "get-brolls@engenheirodevideo": true,
+    "rea-video@rea-video": true
+  },
   "extraKnownMarketplaces": {
     "novo-plugins": {
       "source": {
         "source": "directory",
         "path": "/home/user/Novo"
       }
+    },
+    "engenheirodevideo": {
+      "source": {
+        "source": "github",
+        "repo": "engenheirodevideo/get-brolls"
+      }
+    },
+    "rea-video": {
+      "source": {
+        "source": "github",
+        "repo": "JuneYaooo/rea-video"
+      }
     }
-  },
-  "enabledPlugins": {
-    "budgeting@novo-plugins": true
   }
 }
