@@ -303,6 +303,14 @@
       "acao": "Antes de qualquer disparo pago: pedir a estimativa, dizer o número e esperar o ok. Primeiro tentar o caminho sem crédito aqui (upscale local por código, edição por ffmpeg).",
       "ultima_violacao": "2026-12-14",
       "fonte": "memoria/correcoes.md (14/12)"
+    },
+    {
+      "id": "a31",
+      "erro": "Texto ou legenda em cima do rosto de pessoa no vídeo ou na thumb, posição escolhida no olho ou conferida em poucos quadros",
+      "consequencia": "Porra mas pq tem uns que vc deixa o texto bem na cara da pessoa? (19/12; antes em 07/12, pq na hora da imagem o texto não vai pro lugar reservado pra ele e sim em cima da pessoa)",
+      "acao": "Antes de queimar texto, medir o rosto por código em todos os quadros (detector YuNet) e escolher a altura e a janela de tempo com sobreposição zero; se o rosto ocupa o quadro inteiro, encurtar a janela ou abrir fundo desfocado no fim. Conferir em quadros do vídeo final, não só do original.",
+      "ultima_violacao": "2026-12-19",
+      "fonte": "memoria/correcoes.md (19/12)"
     }
   ],
   "atalhos": [
