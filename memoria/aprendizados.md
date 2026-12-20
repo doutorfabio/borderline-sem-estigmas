@@ -96,7 +96,7 @@ Estas cinco vêm de anotações de sessão, não de fala dele copiada inteira (b
 
 - Antes de propor gancho, roteiro ou edição de Reel, leia `memoria/reels-certeiros.md`: o consolidado do que mais funciona e do que mais flopa, com confiança e prova (01/11).
 - Profissional, dinâmico, cinematográfico, sem exagero. "Está muito simples e pouco dinâmico e lento", "Precisa ser profissional mas não deixar assim", "Mais curto".
-- Legenda: no máximo três palavras por vez, destaques maiores, sem quebrar feio, com hierarquia, destaques em vermelho e alternando serifada com sem serifa. "Três palavras por vez na legenda no máximo", "E destaques maiores", "A legenda pequena tudo errado também quebrando".
+- Legenda: no máximo três palavras por vez, destaques maiores, sem quebrar feio, com hierarquia, destaques em Anton caixa alta branca sobre tarja vermelha #CC0000, sem letra serifada ("Não dá pra ler direito confunde", 05/12; "Não dá para ler essa letra serifada, eu já falei isso outra vez", 20/12). "Três palavras por vez na legenda no máximo", "E destaques maiores", "A legenda pequena tudo errado também quebrando".
 - Tipografia forte e movimento que desliza. "melhore a porra das topografias bold", "Tipografia e movimentos tem q deslizar".
 - Efeitos sonoros baixos, e só os da biblioteca já extraída. "Sfx baixos", "só aqueles que já tínhamos extraído lembra?". Som fora de lugar ou piano sem ligação é erro. Impacto só com pedido.
 - Padrão de edição aprovado: `memoria/efeitos-video-aprovados.md`. Use só ele, salvo pedido. "os únicos efeitos qu tenhamos guardados sejam os do vídeo que te mandei".
@@ -122,7 +122,7 @@ Ele aprovou com "Ok" as recomendações abaixo.
 
 - Nenhuma frase começa com ele ou ela, nem capa, nem miolo, nem narração. Você é permitido.
 - Fundo preto proibido só no carrossel. Vídeo e Stories podem usar fundo escuro, como o padrão do Protocolo (#0D0D0D).
-- Vídeo: padrão de `efeitos-video-aprovados.md` (Montserrat ExtraBold no gancho), com serifada e sem serifa alternando nos destaques. Vermelho #CC0000. Efeitos sonoros sem grave, sem impacto e sem glitch, salvo pedido.
+- Vídeo: padrão de `efeitos-video-aprovados.md` (Montserrat ExtraBold no gancho), legenda em Montserrat 800 e destaques em Anton caixa alta branca sobre tarja vermelha. Nenhuma letra serifada em texto de vídeo ou de thumb (20/12, segunda vez). Vermelho #CC0000. Efeitos sonoros sem grave, sem impacto e sem glitch, salvo pedido.
 - Reel com o rosto dele: pergunte antes de propor. Os dados não separam Reel com e sem rosto; não afirme que o rosto é a causa.
 - Título: médico, pós-graduado em psiquiatria, ou médico com foco em TPB. Nunca psiquiatra.
 - COMEÇAR: no feed, comentar. Nos Stories, responder no story ou no direct.

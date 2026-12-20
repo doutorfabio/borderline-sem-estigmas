@@ -49,6 +49,7 @@ Esta página junta os erros que ele já pegou mais de uma vez. Não traz regra n
 - [ ] Texto grande na tela é a fala daquele instante, na ordem dita. (31/10)
 - [ ] Efeitos sonoros baixos, só os da biblioteca de [[efeitos-video-aprovados]]. (três vezes)
 - [ ] Primeiro e último quadro conferidos em tamanho real, olhando as bordas. (24/10, duas vezes)
+- [ ] Nenhuma letra serifada em legenda, destaque, título, contador ou thumb. Destaque em Anton caixa alta branca sobre tarja vermelha. (05/12 e 20/12)
 - [ ] Vai com legenda do post e capa.
 
 ## 5. Resposta e entrega

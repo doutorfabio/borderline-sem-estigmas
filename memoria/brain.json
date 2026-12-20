@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-14",
+  "atualizado": "2026-12-20",
   "regras": [
     {
       "id": "r1",
@@ -285,7 +285,7 @@
       "erro": "Demora longa sem aviso em peça que ele vê como simples",
       "consequencia": "Vc ficou todo esse tempo só pra fazer esses dois textos basicos?",
       "acao": "Dizer o tempo na primeira mensagem e mandar uma primeira versão em poucos minutos; acabamento fino só depois de ele ver.",
-      "ultima_violacao": "2026-12-08",
+      "ultima_violacao": "2026-12-20",
       "fonte": "memoria/correcoes.md (2026-11-23)"
     },
     {
@@ -311,6 +311,14 @@
       "acao": "Antes de queimar texto, medir o rosto por código em todos os quadros (detector YuNet) e escolher a altura e a janela de tempo com sobreposição zero; se o rosto ocupa o quadro inteiro, encurtar a janela ou abrir fundo desfocado no fim. Conferir em quadros do vídeo final, não só do original.",
       "ultima_violacao": "2026-12-19",
       "fonte": "memoria/correcoes.md (19/12)"
+    },
+    {
+      "id": "a32",
+      "erro": "Letra serifada (Fraunces itálica ou outra) em destaque de legenda, título, contador ou thumb de vídeo",
+      "consequencia": "Não dá para ler essa letra serifada, eu já falei isso outra vez (20/12; antes em 05/12, Essa fonte vermelha não / Não dá pra ler direito confunde)",
+      "acao": "Legenda em Montserrat 800; destaques, tarja do título e números em Anton caixa alta branca sobre tarja vermelha #CC0000. Nenhuma serifa em texto de vídeo ou thumb. Conferir a fonte nos quadros de teste antes do render final.",
+      "ultima_violacao": "2026-12-20",
+      "fonte": "memoria/correcoes.md (20/12)"
     }
   ],
   "atalhos": [
