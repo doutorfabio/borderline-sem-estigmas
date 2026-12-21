@@ -75,9 +75,32 @@ place('click4',T(145),-21,label='CINCO COISAS')
 for l in sorted(log): print(l)
 print('pico dos efeitos sozinhos (dBFS):',round(db(np.abs(fx).max()),1))
 mix=vp+fx
-# fade final curto
-nf=int(0.12*SR); mix[-nf:]*=np.linspace(1,0,nf)
-wr(S+'/mix_pre.wav',mix,2); I,P=lufs(S+'/mix_pre.wav'); print('mix antes',I,P)
+# ---------- trilha (Final_Chord, Suno): 5 compassos do trecho calmo repetidos, emenda no tempo ----------
+import os
+MUS=S+'/music.wav'
+if os.path.exists(MUS):
+    sr,m=wavfile.read(MUS); assert sr==SR; m=m.astype(np.float32)/32768
+    D=0.05; X=16.20; L=14.11; XF=0.06           # começo, ponto da emenda, 5 compassos, crossfade
+    a=m[int(D*SR):int((X+XF)*SR)].copy(); b=m[int((X-L)*SR):].copy()
+    n=int(XF*SR); t=np.linspace(0,np.pi/2,n)[:,None]
+    a[-n:]*=np.cos(t); b[:n]*=np.sin(t)
+    mu=np.zeros((len(a)-n+len(b),2),np.float32); mu[:len(a)]+=a; mu[len(a)-n:]+=b
+    mu=mu[:N]; mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))
+    fi=int(0.04*SR); mu[:fi]*=np.linspace(0,1,fi)[:,None]
+    wavfile.write(S+'/mus_arr.wav',SR,mu)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',S+'/mus_arr.wav','-af','highpass=f=55','-c:a','pcm_f32le',S+'/mus_hp.wav'],check=True)
+    Im,Pm=lufs(S+'/mus_hp.wav'); sr,mu=wavfile.read(S+'/mus_hp.wav'); mu=mu.astype(np.float32)[:N]
+    MUS_LUFS=-28.5; mu*=10**((MUS_LUFS-Im)/20)
+    seam=(X-D); print('trilha: emenda em',round(seam,2),'s; subida em',round(16.29+L-D,2),'s; acorde final em',round(27.59+L-D,2),'s; nivel',Im,'->',MUS_LUFS)
+    # medida voz x trilha nos trechos falados
+    w=int(.4*SR); act=[i for i in range(0,N-w,w) if np.sqrt((vp[i:i+w]**2).mean())>10**(-30/20)]
+    rv=np.sqrt(np.mean([ (vp[i:i+w]**2).mean() for i in act])); rm=np.sqrt(np.mean([ (mu[i:i+w]**2).mean() for i in act]))
+    print('voz x trilha nos trechos falados (dB):',round(db(rv)-db(rm),1))
+    mixS=np.repeat(mix[:,None],2,1)+mu
+else:
+    mixS=np.repeat(mix[:,None],2,1)
+nf=int(0.12*SR); mixS[-nf:]*=np.linspace(1,0,nf)[:,None]
+wavfile.write(S+'/mix_pre.wav',SR,mixS.astype(np.float32)); I,P=lufs(S+'/mix_pre.wav'); print('mix antes',I,P)
 g=-14.0-I
 subprocess.run(['ffmpeg','-v','error','-y','-i',S+'/mix_pre.wav','-af',f'volume={g:.2f}dB,alimiter=limit=0.82:attack=3:release=60:level=disabled','-c:a','pcm_s24le',S+'/mix.wav'],check=True)
 print('mix final',lufs(S+'/mix.wav'))
