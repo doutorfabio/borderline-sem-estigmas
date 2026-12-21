@@ -167,3 +167,8 @@ Tese: depois do diagnóstico, a família para de discordar com medo da crise; tr
 - Reel Almoço de família (15 s, mesmo método). Função: alcance. Público: família. Tese: estar de fora no meio da própria família, sem ninguém ter feito nada naquele almoço. Texto: BORDERLINE / ALMOÇO DE DOMINGO COM A FAMÍLIA. / TODO MUNDO RINDO E VOCÊ CADA VEZ MAIS LONGE. Veredito: feed.
 - Reel Cozinha voando (14 s, mesmo método). Função: confiança. Público: quem tem borderline. Tese: no pico da crise não se decide nem se responde; a crise sobe, tem pico e desce. Texto: BORDERLINE / NA CRISE, TUDO VOA DE UMA VEZ. / ESPERA POUSAR ANTES DE RESPONDER. Veredito: teste.
 - Arquivos: `entregas/reels-organico-higgsfield-0512/` (branch claude/nice-johnson-qp60vv).
+
+## Feito em 21/12/2026 (junção de duas tomadas do Higgsfield)
+
+- Reel Borderline há 800 anos (23,7 s, duas gerações dele do Higgsfield com o rosto dele, mesma fala; ainda não publicado na data do registro). Função: alcance. Público: quem tem borderline e quem convive. Tese: borderline não é invenção de agora; quem sente tudo mais forte já foi chamado de demônio, de falta de oração e de fraco, hoje é chamado de drama, e a culpa continua em quem sente. Cena: ele de blazer numa vila medieval ouvindo as acusações. Texto: BORDERLINE / HÁ 800 ANOS. Veredito: feed.
+- Arquivos: `entregas/reel-borderline-800-anos/` (branch claude/admiring-fermi-bfox55).
