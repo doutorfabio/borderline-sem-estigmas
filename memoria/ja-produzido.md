@@ -170,5 +170,5 @@ Tese: depois do diagnóstico, a família para de discordar com medo da crise; tr
 
 ## Feito em 21/12/2026 (junção de duas tomadas do Higgsfield)
 
-- Reel Borderline há 800 anos (23,7 s, duas gerações dele do Higgsfield com o rosto dele, mesma fala; ainda não publicado na data do registro). Função: alcance. Público: quem tem borderline e quem convive. Tese: borderline não é invenção de agora; quem sente tudo mais forte já foi chamado de demônio, de falta de oração e de fraco, hoje é chamado de drama, e a culpa continua em quem sente. Cena: ele de blazer numa vila medieval ouvindo as acusações. Texto: BORDERLINE / HÁ 800 ANOS. Veredito: feed.
+- Reel Borderline há 800 anos (v2, 25,6 s, parte medieval sem legenda; duas gerações dele do Higgsfield com o rosto dele, mesma fala; ainda não publicado na data do registro). Função: alcance. Público: quem tem borderline e quem convive. Tese: borderline não é invenção de agora; quem sente tudo mais forte já foi chamado de demônio, de falta de oração e de fraco, hoje é chamado de drama, e a culpa continua em quem sente. Cena: ele de blazer numa vila medieval ouvindo as acusações. Texto: BORDERLINE / HÁ 800 ANOS. Veredito: feed.
 - Arquivos: `entregas/reel-borderline-800-anos/` (branch claude/admiring-fermi-bfox55).

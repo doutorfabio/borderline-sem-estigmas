@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-20",
+  "atualizado": "2026-12-21",
   "regras": [
     {
       "id": "r1",
@@ -319,6 +319,22 @@
       "acao": "Legenda em Montserrat 800; destaques, tarja do título e números em Anton caixa alta branca sobre tarja vermelha #CC0000. Nenhuma serifa em texto de vídeo ou thumb. Conferir a fonte nos quadros de teste antes do render final.",
       "ultima_violacao": "2026-12-20",
       "fonte": "memoria/correcoes.md (20/12)"
+    },
+    {
+      "id": "a33",
+      "erro": "Corte de fala escolhido por limiar de volume alto (-28/-30 dB), sem ver o espectrograma, comendo fim ou começo de palavra",
+      "consequencia": "Mas pq vc cortou as frases? / Aff (21/12, v1 do Reel Borderline há 800 anos: sumiu o fim de Que roupa é essa?)",
+      "acao": "Em todo corte de fala: achar os limites da voz com detector de voz (Silero) e conferir cada corte no espectrograma; pelo menos 0,2 s de folga antes e depois de cada frase; na dúvida, corte mais longo. Vídeo mais curto não vale uma sílaba.",
+      "ultima_violacao": "2026-12-21",
+      "fonte": "memoria/correcoes.md (21/12)"
+    },
+    {
+      "id": "a34",
+      "erro": "Legenda de estilo atual ou b-roll por cima de cena de época ou encenada, em vídeo que ele mandou pronto",
+      "consequencia": "E esssa legenda atual no negócio medieval? Para de me atrapalhar cara (21/12)",
+      "acao": "Cena de época ou encenada fica limpa, sem legenda moderna. Legenda cinética só com ele falando para a câmera. Leitura do Claude: em junção de clipes prontos, a primeira entrega é o corte limpo; camada extra só se ele pedir.",
+      "ultima_violacao": "2026-12-21",
+      "fonte": "memoria/correcoes.md (21/12)"
     }
   ],
   "atalhos": [
