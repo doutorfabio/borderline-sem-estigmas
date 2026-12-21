@@ -3,11 +3,11 @@ W='work/'
 A=W+'A_higgs.mp4'; B=W+'B_copy.mp4'
 # (src, start_frame, end_frame, zoom, cx, cy)  all on 24 fps grid
 V=[('A',0,31,1.0,0,0),('A',31,77,1.06,374,250),('A',77,109,1.12,374,250),('A',109,143,1.0,0,0),
-   ('B',187,214,1.0,0,0),('A',216,274,1.0,0,0),('B',322,371,1.0,0,0),
-   ('A',371,433,1.0,0,0),('A',497,570,1.0,0,0),('A',570,648,1.0,0,0),
-   ('B',242,278,1.0,0,0),('A',684,720,1.10,360,330)]
-AU=[('A',0,5.4583),('B',7.2917,8.9167),('A',9.0,11.4167),('B',13.4167,15.4583),
-    ('A',15.4583,18.0417),('A',20.7083,23.75),('A',23.75,30.0)]
+   ('B',187,229,1.0,0,0),('A',216,282,1.0,0,0),('B',317,376,1.0,0,0),
+   ('A',361,437,1.0,0,0),('A',497,570,1.0,0,0),('A',570,614,1.0,0,0),
+   ('A',614,684,1.06,360,330),('A',684,720,1.12,360,330)]
+AU=[('A',0,5.4583),('B',7.2917,9.5417),('A',9.0,11.75),('B',13.2083,15.6667),
+    ('A',15.0417,18.2083),('A',20.7083,23.75),('A',23.75,30.0)]
 GA={'A':0.0,'B':-3.5}
 f=[]
 nA=sum(1 for v in V if v[0]=='A'); nB=len(V)-nA
@@ -23,7 +23,7 @@ for k,(s,a,b,z,cx,cy) in enumerate(V):
         ch+=f",crop={w:.2f}:{h:.2f}:{x0:.2f}:{y0:.2f}"
     ch+=f",scale=1080:1920:flags=lanczos,setsar=1,unsharp=5:5:0.55:5:5:0.0,format=yuv420p[v{k}]"
     f.append(ch); outs.append(f"[v{k}]")
-f.append(''.join(outs)+f"concat=n={len(V)}:v=1:a=0,tpad=stop_mode=clone:stop_duration=0.25,fade=t=out:st=23.5467:d=0.12[vout]")
+f.append(''.join(outs)+f"concat=n={len(V)}:v=1:a=0,tpad=stop_mode=clone:stop_duration=0.25,fade=t=out:st=25.505:d=0.12[vout]")
 ao=[]
 for k,(s,a,b) in enumerate(AU):
     idx=0 if s=='A' else 1
@@ -32,5 +32,5 @@ for k,(s,a,b) in enumerate(AU):
     ao.append(f"[s{k}]")
 f.append(''.join(ao)+f"concat=n={len(AU)}:v=0:a=1,apad=pad_dur=0.25[aout]")
 cmd=['ffmpeg','-v','error','-y','-i',A,'-i',B,'-filter_complex',';'.join(f),'-map','[vout]','-map','[aout]',
-     '-r','24','-c:v','libx264','-preset','medium','-crf','14','-pix_fmt','yuv420p','-c:a','pcm_s16le',W+'base.mov']
+     '-r','24','-c:v','libx264','-preset','medium','-crf','14','-pix_fmt','yuv420p','-c:a','pcm_s16le',W+'base2.mov']
 subprocess.run(cmd,check=True)
