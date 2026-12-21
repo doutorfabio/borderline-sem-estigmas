@@ -335,6 +335,14 @@
       "acao": "Cena de época ou encenada fica limpa, sem legenda moderna. Legenda cinética só com ele falando para a câmera. Leitura do Claude: em junção de clipes prontos, a primeira entrega é o corte limpo; camada extra só se ele pedir.",
       "ultima_violacao": "2026-12-21",
       "fonte": "memoria/correcoes.md (21/12)"
+    },
+    {
+      "id": "a35",
+      "erro": "Escolher a tomada de uma fala pelo cenário ou pela continuidade, sem comparar a clareza da voz entre as tomadas",
+      "consequencia": "É pq vc não deixa o slide final que eu falo certo? Colocou bem o finzinho que embola minha voz (21/12)",
+      "acao": "Com duas tomadas da mesma fala: transcrever o trecho isolado das duas, com dois modelos, e ficar com a que sai limpa. Continuidade de cenário vem depois. O Claude não ouve o áudio.",
+      "ultima_violacao": "2026-12-21",
+      "fonte": "memoria/correcoes.md (21/12)"
     }
   ],
   "atalhos": [
