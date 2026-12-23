@@ -340,7 +340,7 @@
       "id": "a35",
       "erro": "Escolher a tomada de uma fala pelo cenário ou pela continuidade, sem comparar a clareza da voz entre as tomadas",
       "consequencia": "É pq vc não deixa o slide final que eu falo certo? Colocou bem o finzinho que embola minha voz (21/12); O culpa eu falando no final ainda tá cuilpua (22/12)",
-      "acao": "Com duas tomadas da mesma fala: transcrever o trecho isolado das duas, com dois modelos, e ficar com a que sai limpa. Continuidade de cenário vem depois. O Claude não ouve o áudio. Transcrição não prova dicção: completa a palavra pelo contexto (22/12, culpa saía como culpu nas duas tomadas e a transcrição deu limpa). Em palavra final de fala gerada, medir a vogal contra outra palavra dele com a mesma vogal e pedir que ele ouça. Se nenhuma tomada tiver a palavra certa, dizer isso e regravar a fala inteira, sem emendar sílaba.",
+      "acao": "Com duas tomadas da mesma fala: transcrever o trecho isolado das duas, com dois modelos, e ficar com a que sai limpa. Continuidade de cenário vem depois. O Claude não ouve o áudio. Transcrição não prova dicção: completa a palavra pelo contexto (22/12, culpa terminava sem o pa nas duas tomadas e a transcrição deu limpa). Em palavra final de fala gerada, conferir com reconhecedor de fonemas (onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX, roda aqui sem crédito) e com o espectrograma, e pedir que ele ouça. Ao gerar fala, pedir 3 s de silêncio depois da última palavra: geração que acaba junto com a fala corta a última sílaba. Se nenhuma tomada tiver a palavra certa, dizer isso e regravar a fala inteira, sem emendar sílaba.",
       "ultima_violacao": "2026-12-22",
       "fonte": "memoria/correcoes.md (21/12)"
     }
