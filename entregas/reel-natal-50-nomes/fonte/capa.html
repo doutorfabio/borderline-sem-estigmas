@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8" />
+<style>
+@font-face{font-family:"Montserrat";src:url("../hf/assets/fonts/Montserrat.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"Anton";src:url("../hf/assets/fonts/anton.woff2") format("woff2");font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0d0d}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d0d0d;color:#fff;font-family:"Montserrat",sans-serif}
+.luz{position:absolute;border-radius:50%}
+#v{position:absolute;inset:0;background:radial-gradient(ellipse 66% 40% at 50% 50%, rgba(13,13,13,.92) 0%, rgba(13,13,13,.62) 58%, rgba(13,13,13,0) 100%)}
+#t{position:absolute;left:110px;width:860px;top:240px;height:1440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.strip{display:inline-block;background:#cc0000;font-family:"Anton",sans-serif;font-size:92px;line-height:1.08;padding:8px 30px 12px;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.big{display:block;font-family:"Anton",sans-serif;font-size:200px;line-height:1.04;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+.sub{display:block;font-weight:800;font-size:40px;line-height:1.22;margin-top:44px;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+.as{display:block;font-weight:700;font-size:25px;letter-spacing:.16em;opacity:.78;margin-top:70px;white-space:nowrap}
+.sp{height:46px}
+</style></head><body><div id="c"><div id="l"></div><div id="v"></div>
+<div id="t">
+<span class="strip">FELIZ NATAL</span><div class="sp"></div>
+<span class="big">SEU NOME</span>
+<span class="big">ESTÁ AQUI?</span>
+<span class="sub">50 NOMES DE QUEM MAIS ESTEVE</span>
+<span class="sub" style="margin-top:0">NESTA PÁGINA DESDE OUTUBRO</span>
+<span class="as">BORDERLINE SEM ESTIGMA · DR. FABIO SCHMIDT</span>
+</div></div>
+<script>
+var seed=2412;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
+var cores=["255,179,71","255,210,122","255,138,92","201,74,58","255,241,201"];var L=document.getElementById("l");
+for(var k=0;k<26;k++){var d=document.createElement("div");d.className="luz";var s=80+rnd()*230,x=rnd()*1080,y=rnd()*1920,c=cores[Math.floor(rnd()*cores.length)];
+d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(x-s/2)+"px;top:"+(y-s/2)+"px;opacity:"+(0.3+rnd()*0.4)+";background:radial-gradient(circle, rgba("+c+",0.5) 0%, rgba("+c+",0.3) 52%, rgba("+c+",0) 70%)";L.appendChild(d);}
+</script></body></html>

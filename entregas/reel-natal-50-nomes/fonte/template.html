@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Feliz Natal, 50 nomes</title>
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/Montserrat.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Anton";
+        src: url("assets/fonts/anton.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0d0d; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: #0d0d0d; color: #fff; font-family: "Montserrat", sans-serif;
+      }
+      .clip { position: absolute; inset: 0; }
+      /* luzes de fundo */
+      .luz { position: absolute; border-radius: 50%; }
+      #vinheta {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 62% 46% at 50% 45%, rgba(13,13,13,0.9) 0%, rgba(13,13,13,0.62) 55%, rgba(13,13,13,0) 100%);
+      }
+      #blackout { position: absolute; inset: 0; background: #000; opacity: 0; }
+      /* coluna segura: 130 px de cada lado, centro em y 868 */
+      .stack {
+        position: absolute; left: 130px; width: 820px; top: 200px; height: 1336px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 20px; text-align: center;
+      }
+      .m {
+        display: block; font-weight: 800; font-size: 68px; line-height: 1.12; letter-spacing: -0.005em;
+        white-space: nowrap; text-shadow: 0 4px 18px rgba(0,0,0,0.55);
+      }
+      .strip {
+        display: inline-block; background: #cc0000; color: #fff; font-family: "Anton", sans-serif;
+        font-weight: 400; line-height: 1.08; white-space: nowrap; padding: 8px 30px 12px;
+        box-shadow: 0 8px 26px rgba(0,0,0,0.35);
+      }
+      .big { display: block; font-family: "Anton", sans-serif; font-weight: 400; line-height: 1.05; white-space: nowrap; text-shadow: 0 4px 18px rgba(0,0,0,0.55); }
+      .gap { height: 26px; width: 10px; }
+      /* cena dos nomes */
+      #cab { position: absolute; left: 130px; width: 820px; top: 232px; text-align: center; }
+      #cabLabel { display: block; font-weight: 700; font-size: 25px; letter-spacing: 0.13em; opacity: 0.72; white-space: nowrap; }
+      #cont { display: flex; justify-content: center; align-items: flex-start; gap: 16px; margin-top: 20px; height: 84px; }
+      #odo { height: 84px; overflow: hidden; width: 96px; text-align: right; }
+      #odoList { display: block; width: 96px; }
+      .odoN { height: 84px; line-height: 84px; font-family: "Anton", sans-serif; font-size: 74px; }
+      #de { display: block; height: 84px; line-height: 84px; font-family: "Anton", sans-serif; font-size: 74px; opacity: 0.5; white-space: nowrap; }
+      #trilho { position: relative; margin: 22px auto 0; width: 320px; height: 5px; background: rgba(255,255,255,0.18); border-radius: 3px; overflow: hidden; }
+      #prog { position: absolute; left: 0; top: 0; width: 320px; height: 5px; background: #cc0000; transform-origin: 0 50%; }
+      #wheelZoom { position: absolute; inset: 0; transform-origin: 540px 865px; }
+      #wheelIn { position: absolute; left: 130px; width: 820px; top: 470px; height: 790px; }
+      #wheelView {
+        position: absolute; inset: 0; overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
+      }
+      #wheel { position: absolute; left: 0; top: 339px; width: 820px; height: 5600px; }
+      .row { position: absolute; left: 0; width: 820px; height: 112px; display: flex; align-items: center; justify-content: center; }
+      .nm { display: block; font-weight: 800; line-height: 1; white-space: nowrap; letter-spacing: -0.005em; text-shadow: 0 4px 18px rgba(0,0,0,0.5); }
+      #glauTag { position: absolute; left: 130px; width: 820px; top: 968px; text-align: center; }
+      #glauTag .strip { font-size: 58px; }
+      /* mural */
+      #topo { position: absolute; left: 130px; width: 820px; top: 214px; height: 170px; }
+      #obrigado, #natalWrap { position: absolute; left: 0; width: 820px; top: 0; height: 170px; display: flex; align-items: center; justify-content: center; }
+      #obrigado .big { font-size: 128px; }
+      #natal { font-size: 122px; }
+      #muralSub { position: absolute; left: 130px; width: 820px; top: 404px; text-align: center; font-weight: 700; font-size: 24px; letter-spacing: 0.13em; opacity: 0.72; white-space: nowrap; }
+      #muralGrid {
+        position: absolute; left: 130px; width: 820px; top: 456px;
+        display: grid; grid-template-columns: 400px 400px; column-gap: 20px;
+        grid-template-rows: repeat(25, 37px); grid-auto-flow: column;
+      }
+      .mn { display: block; height: 37px; line-height: 37px; text-align: center; font-weight: 700; font-size: 31px; letter-spacing: 0.03em; white-space: nowrap; }
+      .mn.glau { background: #cc0000; border-radius: 4px; width: 160px; justify-self: center; font-weight: 800; }
+      #recado { position: absolute; left: 160px; width: 760px; top: 1398px; text-align: center; font-weight: 600; font-size: 31px; line-height: 1.3; }
+      #assina { position: absolute; left: 130px; width: 820px; top: 1497px; text-align: center; font-weight: 700; font-size: 22px; letter-spacing: 0.16em; opacity: 0.7; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.2" data-width="1080" data-height="1920">
+      <div id="fundo" class="clip" data-start="0" data-duration="35.2" data-track-index="0">
+        <div id="luzes"></div>
+        <div id="vinheta"></div>
+      </div>
+
+      <section id="gancho1" class="clip" data-start="0" data-duration="3.2" data-track-index="1">
+        <div class="stack" id="g1">
+          <span class="m">UMA PESSOA CURTIU</span>
+          <span class="strip" style="font-size: 82px">OS ÚLTIMOS 100 POSTS</span>
+          <span class="m">DESTA PÁGINA.</span>
+          <span class="gap"></span>
+          <span class="big" id="g1tag" style="font-size: 132px">TODOS OS 100.</span>
+        </div>
+      </section>
+
+      <section id="gancho2" class="clip" data-start="3.2" data-duration="3.2" data-track-index="2">
+        <div class="stack" id="g2">
+          <span class="m g2l">FUI VER QUEM MAIS</span>
+          <span class="m g2l">ESTEVE AQUI</span>
+          <span class="m g2l">DESDE OUTUBRO.</span>
+          <span class="gap"></span>
+          <span class="m" id="g2achei">ACHEI</span>
+          <span class="strip" id="g2strip" style="font-size: 172px">50 NOMES</span>
+        </div>
+      </section>
+
+      <section id="umporum" class="clip" data-start="6.4" data-duration="0.8" data-track-index="3">
+        <div class="stack" id="upu">
+          <span class="big" style="font-size: 158px">UM POR UM.</span>
+        </div>
+      </section>
+
+      <section id="nomes" class="clip" data-start="7" data-duration="21" data-track-index="4">
+        <div id="nomesAll">
+          <div id="cab">
+            <span id="cabLabel">QUEM MAIS ESTEVE AQUI DESDE OUTUBRO</span>
+            <div id="cont">
+              <div id="odo"><div id="odoList">
+__ODO__
+              </div></div>
+              <span id="de">DE 50</span>
+            </div>
+            <div id="trilho"><div id="prog"></div></div>
+          </div>
+          <div id="wheelZoom">
+            <div id="wheelIn">
+              <div id="wheelView">
+                <div id="wheel">
+__ROWS__
+                </div>
+              </div>
+            </div>
+            <div id="glauTag"><span class="strip" id="glauStrip">CURTIU OS 100 POSTS</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="fecho" class="clip" data-start="28" data-duration="2.4" data-track-index="5">
+        <div class="stack" id="fe">
+          <span class="m fel" style="font-size: 74px">VOCÊS CURTIRAM</span>
+          <span class="m fel" style="font-size: 74px">E COMENTARAM</span>
+          <span class="strip" id="festrip" style="font-size: 112px">POST APÓS POST.</span>
+        </div>
+      </section>
+
+      <section id="mural" class="clip" data-start="30.4" data-duration="4.8" data-track-index="6">
+        <div id="muralAll">
+          <div id="topo">
+            <div id="obrigado"><span class="big" id="obrigadoT">OBRIGADO.</span></div>
+            <div id="natalWrap"><span class="strip" id="natal">FELIZ NATAL</span></div>
+          </div>
+          <div id="muralSub">QUEM MAIS ESTEVE AQUI DESDE OUTUBRO</div>
+          <div id="muralGrid">
+__MURAL__
+          </div>
+          <div id="recado">Se o seu nome não passou aqui, o obrigado vale para você também.</div>
+          <div id="assina">DR. FABIO SCHMIDT · BORDERLINE SEM ESTIGMA</div>
+        </div>
+      </section>
+
+      <div id="fim" class="clip" data-start="34.9" data-duration="0.3" data-track-index="7">
+        <div id="blackout"></div>
+      </div>
+
+      <audio id="trilha" src="assets/audio/mix.wav" data-start="0" data-duration="35.2" data-track-index="8" data-volume="1"></audio>
+    </div>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        var T = __T__;
+        var END = __END__;
+        var GL = 26, H = 112, OH = 84;
+        var tl = gsap.timeline({ paused: true });
+
+        // luzes quentes de fundo, posicoes fixas por semente
+        var seed = 2412;
+        function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+        var cores = ["255,179,71", "255,210,122", "255,138,92", "201,74,58", "255,241,201"];
+        var luzes = document.getElementById("luzes");
+        for (var k = 0; k < 22; k++) {
+          var d = document.createElement("div");
+          d.className = "luz";
+          var s = 70 + rnd() * 210;
+          var x = rnd() * 1080, y = rnd() * 1920;
+          var c = cores[Math.floor(rnd() * cores.length)];
+          d.style.width = s + "px"; d.style.height = s + "px";
+          d.style.left = (x - s / 2) + "px"; d.style.top = (y - s / 2) + "px";
+          d.style.background = "radial-gradient(circle, rgba(" + c + ",0.5) 0%, rgba(" + c + ",0.3) 52%, rgba(" + c + ",0) 70%)";
+          luzes.appendChild(d);
+          var a0 = 0.16 + rnd() * 0.2, a1 = 0.42 + rnd() * 0.3, dur = 2.6 + rnd() * 3.2;
+          var rep = Math.ceil(36 / dur);
+          tl.fromTo(d, { opacity: a0, y: 0, x: 0 }, { opacity: a1, y: -30 - rnd() * 50, x: (rnd() - 0.5) * 40, duration: dur, ease: "sine.inOut", yoyo: true, repeat: rep }, 0);
+        }
+
+        // gancho 1: texto ja visivel no quadro 0
+        tl.fromTo("#g1", { scale: 1 }, { scale: 1.04, duration: 3.2, ease: "none" }, 0);
+        tl.fromTo("#g1tag", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.52);
+        tl.fromTo("#g1", { opacity: 1, y: 0 }, { opacity: 0, y: -34, duration: 0.22, ease: "power2.in" }, 2.98);
+
+        // gancho 2
+        tl.fromTo(".g2l", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out", stagger: 0.07 }, 3.2);
+        tl.fromTo("#g2achei", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 4.66);
+        tl.fromTo("#g2strip", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 4.74);
+        tl.fromTo("#g2", { scale: 1 }, { scale: 1.035, duration: 3.2, ease: "none" }, 3.2);
+        tl.fromTo("#g2", { opacity: 1, y: 0 }, { opacity: 0, y: -34, duration: 0.2, ease: "power2.in" }, 6.2);
+
+        // um por um
+        tl.fromTo("#upu", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 6.4);
+        tl.to("#upu", { opacity: 0, y: -70, duration: 0.2, ease: "power2.in" }, 7.0);
+
+        // nomes
+        tl.fromTo("#cab", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 7.02);
+        tl.fromTo("#wheelIn", { opacity: 0, y: 240 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 7.02);
+        tl.fromTo("#prog", { scaleX: 0.02 }, { scaleX: 1, duration: 20.4, ease: "none" }, 7.2);
+        tl.fromTo("#wheelZoom", { scale: 1 }, { scale: 1.04, duration: 10.3, ease: "none" }, 7.2);
+        for (var i = 0; i < T.length; i++) {
+          var on = T[i] - 0.08, off = END[i] - 0.08;
+          var foco = i === GL ? 1.32 : 1;
+          tl.fromTo("#nm" + i, { scale: 0.5, opacity: 0.3 }, { scale: foco, opacity: 1, duration: 0.24, ease: "power3.out" }, i === 0 ? 7.02 : on);
+          tl.to("#nm" + i, { scale: 0.5, opacity: 0.3, duration: 0.24, ease: "power2.out" }, off);
+          if (i > 0) {
+            tl.to("#wheel", { y: -i * H, duration: 0.26, ease: "power3.out" }, on);
+            tl.to("#odoList", { y: -i * OH, duration: 0.2, ease: "power3.out" }, on);
+          }
+        }
+        // Glau: 100 de 100
+        var g0 = T[GL] - 0.08, g1 = END[GL] - 0.1;
+        tl.to(".row:not(#row26)", { opacity: 0.05, duration: 0.2, ease: "power2.out" }, g0);
+        tl.to("#wheelZoom", { scale: 1.1, duration: 0.3, ease: "power3.out" }, g0);
+        tl.fromTo("#glauTag", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, g0 + 0.06);
+        tl.to("#glauTag", { opacity: 0, y: -20, duration: 0.16, ease: "power2.in" }, g1 - 0.06);
+        tl.to(".row:not(#row26)", { opacity: 1, duration: 0.2, ease: "power2.out" }, g1);
+        tl.to("#wheelZoom", { scale: 1.04, duration: 0.26, ease: "power2.out" }, g1);
+        tl.to("#wheelZoom", { scale: 1.07, duration: 9.0, ease: "none" }, 19.0);
+        tl.fromTo("#nomesAll", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 27.82);
+
+        // fecho
+        tl.fromTo(".fel", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out", stagger: 0.08 }, 28.0);
+        tl.fromTo("#festrip", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.5)" }, 28.5);
+        tl.fromTo("#fe", { scale: 1 }, { scale: 1.035, duration: 2.4, ease: "none" }, 28.0);
+        tl.fromTo("#fe", { opacity: 1, y: 0 }, { opacity: 0, y: -34, duration: 0.2, ease: "power2.in" }, 30.2);
+
+        // mural
+        tl.fromTo("#obrigadoT", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 30.4);
+        tl.fromTo("#muralSub", { opacity: 0 }, { opacity: 0.72, duration: 0.3, ease: "power2.out" }, 30.5);
+        tl.fromTo(".mn", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out", stagger: 0.022 }, 30.5);
+        tl.to("#obrigadoT", { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" }, 31.8);
+        tl.fromTo("#natal", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.5)" }, 31.94);
+        tl.fromTo("#recado", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 32.3);
+        tl.fromTo("#assina", { opacity: 0 }, { opacity: 0.7, duration: 0.4, ease: "power2.out" }, 32.6);
+        tl.fromTo("#muralAll", { scale: 1 }, { scale: 1.015, duration: 4.8, ease: "none", transformOrigin: "540px 868px" }, 30.4);
+        tl.fromTo("#blackout", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 35.1);
+
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
