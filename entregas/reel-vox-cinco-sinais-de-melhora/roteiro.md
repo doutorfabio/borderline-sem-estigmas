@@ -1,6 +1,6 @@
-# Reel Vox, cinco sinais de melhora (44,8 s)
+# Reel Vox, cinco sinais de melhora (45,0 s)
 
-Status: aguardando o ok do Dr. Fabio para animar. Voz original do começo ao fim. Cor: âmbar #FFB81C.
+Status: entregue em 26/12/2026, aguardando a reação dele. Voz original do começo ao fim. Cor: âmbar #FFB81C.
 
 | Segundo | Fala | Quem | Imagem |
 |---|---|---|---|
@@ -16,6 +16,6 @@ Status: aguardando o ok do Dr. Fabio para animar. Voz original do começo ao fim
 | 36,1 a 39,4 | como argumento para dizer que o tratamento inteiro não funcionou. | B-roll | Calendário com um único dia escuro. INTEIRO |
 | 39,4 a 44,8 | Manda esse vídeo para quem está se esforçando muito para melhorar, mas que ainda assim acha que não saiu do lugar. | Rosto | LUGAR |
 
-Créditos: 4 imagens feitas (1,00). Falta 1 imagem (0,25) e 4 clipes de 4 s no Muse Video 2.0 (16,00). Calendário animado por código, sem crédito. Total 17,25. Reserva para refazer até 2 clipes: 8.
+Créditos: 4 imagens feitas (1,00). Mais 1 imagem (0,25) e 4 clipes de 4 s no Muse Video 2.0 (16,00), sem refazer nenhum. Calendário animado por código, sem crédito. Total 17,25.
 
 Jobs Muse Image 2.0: dias d5214b4a, dor 8c0c6efb, mesa df9d8be5, calendário deb7161d.
