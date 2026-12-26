@@ -1,6 +1,6 @@
 # Reel Vox, cinco sinais de melhora (45,0 s)
 
-Status: v2 entregue em 26/12/2026 (inícios de fala refeitos e movimento reduzido; tempos em fonte/v2/corte2.py), aguardando a reação dele. Voz original. Cor: âmbar #FFB81C.
+Status: v3 entregue em 26/12/2026: igual à v2, com a trilha do Suno que ele mandou (fonte/v2/trilha.sh 0.08 -5). Aguardando a reação dele. Voz original. Cor: âmbar #FFB81C.
 
 | Segundo | Fala | Quem | Imagem |
 |---|---|---|---|
