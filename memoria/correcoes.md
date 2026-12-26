@@ -792,3 +792,4 @@ Mesmo anúncio Vox CALMA, som. Ele: "E prompt para suno com sfx cinematográfico
 
 ## 26/12/2026, vídeo Vox Conselho vira barulho, voz
 - A gravação dele chegou cortada em "Fala pouco e de...". Pedi o resto e ele respondeu "Por o que dá". Ou seja: montar com o material que existe e entregar, em vez de parar para pedir. A voz dele foi até "só senta ali perto"; o resto seguiu só com texto na tela.
+- Depois ele pediu "Gera com clone o resto da voz". Feito: seed_audio, voz Fabio, job 2db62e11, 1,7 crédito, uma tomada só para o resto (exceção pedida por ele à regra da narração inteira numa tomada). Clone 1,06x mais rápido, com timbre e volume igualados aos da gravação. Vídeo ficou com 33,6 s. Aguardando a reação dele.
