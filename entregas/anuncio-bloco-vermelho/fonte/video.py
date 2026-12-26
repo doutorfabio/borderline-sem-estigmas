@@ -89,8 +89,7 @@ c1c,c1d=T('Você pediu',AB,tam=146),T('calma.',AB,tam=146); c1e=T('Piorou.',AB,l
 EX,PR,PD=T('Explicou.',AB,larg=880),T('Provou.',AB,larg=880),T('Pediu desculpa.',AB,larg=900)
 TO=T('soa como ordem.',AB,larg=898).tam
 c3a=T('Na crise, pedir calma',AB,larg=900); c3b,c3c=T('soa como ',AB,tam=TO),T('ordem.',AB,tam=TO)
-c4a=T('Diga só isto',PO,tam=58); c4b=T('Eu tô aqui.',AB,larg=760); c4c,c4d=T('Eu volto a conversar',PO,larg=760),None
-c4d=T('quando baixar.',PO,tam=c4c.tam)
+c4a=T('Diga só isto',PO,tam=58); c4b=T('Eu tô aqui.',AB,larg=760); c4c,c4d=T('Daqui a pouco',PO,tam=76),T('a gente conversa.',PO,tam=76)
 c5a=T('Essa é a tarefa do Dia 1',PO,tam=66); c5b,c5c=T('Protocolo',AB,larg=860),T('7 Dias',AB,tam=1); c5c.tam=c5b.tam
 c5d=T('Curso gravado para a família',PO,tam=58)
 c5e,c5f=T('Conteúdo educativo. Não substitui tratamento.',PO,tam=30),T('Em caso de risco, ligue 192.',PO,tam=30)
