@@ -23,7 +23,7 @@ O detalhe fica nos arquivos de `memoria/`. Aqui só o que muda decisão. Linhas 
 1. Tese aprovada por ele antes de gerar imagem ou montar vídeo. (checklist-entrega.md:21)
 2. Assunto novo vem do Vamos, com prova de post validado. Desde 07/11 Claude também pode criar tema ("Ou crie vc também"), com prova e pelo mesmo corte. (correcoes.md:225, correcoes.md:134)
 3. Entrega sempre em alta: imagem 2k, vídeo 1080p. Rascunho em baixa só se ele pedir. (correcoes.md:168)
-4. Imagem com texto: GPT Image 2.6 Sunburst (`gpt_image_2_6`, sem parâmetro variant; pedido dele em 11/11), alta, 2k, conferida letra por letra. Antes era o 2.5 Sunburst. (aprendizados.md:37, aprendizados.md:81, correcoes.md:219)
+4. Imagem e vídeo: sempre Muse, `muse_image_2_0` em 2k e `muse_video_2_0` ("Muse sempre imagem. Evidente", "E vídeo", 26/12). Imagem com texto conferida letra por letra. Regra anterior, substituída: GPT Image 2.6 Sunburst (`gpt_image_2_6`, sem parâmetro variant; pedido dele em 11/11), alta, 2k, conferida letra por letra. Antes era o 2.5 Sunburst. (aprendizados.md:37, aprendizados.md:81, correcoes.md:219)
 5. Quantidade exata: pediu N, são N. Carrossel tem 8 slides, salvo pedido. (aprendizados.md:31, aprendizados.md:88, correcoes.md:197)
 6. Rodar a auditoria de texto da seção 0 antes da primeira entrega, não depois. (aprendizados.md:7-17, correcoes.md:70)
 7. Nenhuma palavra cortada em fala ou narração. Medir as pontas em -55/-60 dB e ouvir cada corte. (correcoes.md:34, checklist-entrega.md:47)

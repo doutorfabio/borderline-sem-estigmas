@@ -22,7 +22,7 @@
     },
     {
       "id": "r4",
-      "texto": "Imagem com texto: GPT Image 2.6 Sunburst (gpt_image_2_6, sem parâmetro variant; pedido dele em 11/11), alta, 2k, conferida letra por letra. Antes era o 2.5 Sunburst.",
+      "texto": "Imagem e vídeo: sempre Muse, muse_image_2_0 em 2k e muse_video_2_0 (pedido dele em 26/12). Imagem com texto conferida letra por letra. Regra anterior, substituída: GPT Image 2.6 Sunburst.",
       "desde": "2026-10-24",
       "fonte": "memoria/aprendizados.md:37"
     },
