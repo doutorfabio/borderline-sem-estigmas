@@ -89,15 +89,15 @@ T3=[(S(38.85),S(40.75))];T4=[(S(52.7),S(54.1))];T5=[(S(84.4),99)]
 B=[S(19.95)-.14,S(23.36)-.10,S(24.95)-.10,S(29.84)-.14,S(32.93)-.12,S(36.85)-.14,S(43.03)-.14,S(46.35)-.10,S(55.2)-.10,S(79.96)-.14]
 v.INI=[0]+B+[DUR]; A=lambda k:v.INI[k]-.3
 v.CENAS=[
- rosto(0,D0,[(-1,99)],[g0('BORDERLINE',354,-2,850,99)],[L('A melhora que passa batido no',302,-1,54)]+legs(1480,[(-1,'Cinco coisas'),(S(1.26),'que o borderline'),(S(1.94),'começa a fazer'),(S(2.64),'quando o tratamento'),(S(3.4),'está funcionando')],99)),
- [G('3 DIAS',384,S(21.78),800),P('dias',502,1400,790,A(1)),L('1. Aquela discussão que custava',318,S(19.95),54),L('de relacionamento',1500,S(22.55),56)],
+ rosto(0,D0,[(-1,99)],[g0('BORDERLINE',394,-2,850,99)],[L('5 coisas que mostram',272,-1,58),L('melhora no',344,-1,58)]+legs(1480,[(-1,'Cinco coisas'),(S(1.26),'que o borderline'),(S(1.94),'começa a fazer'),(S(2.64),'quando o tratamento'),(S(3.4),'está funcionando')],99)),
+ [G('3 DIAS',384,S(21.78),800),P('dias',502,1400,790,A(1)),L('Aquela discussão que custava',318,S(19.95),54),L('de relacionamento',1500,S(22.55),56)],
  rosto(2,D0,[],[],legs(1480,[(v.INI[2]+.2,'Hoje você até para,'),(S(24.3),'respira')],99)),
  [G('10 MIN',462,S(26.6),760),P('conversa',502,1420,730,A(3)),L('e consegue voltar',318,S(24.95),56),L('para a conversa',396,S(25.76),56),L('depois',1510,S(27.18),56)],
- rosto(4,D0,[],[],legs(1480,[(v.INI[4]+.2,'2. Você consegue falar'),(S(30.76),'para o outro'),(S(31.5),'que ficou magoado')],99)),
+ rosto(4,D0,[],[],legs(1480,[(v.INI[4]+.2,'Você consegue falar'),(S(30.76),'para o outro'),(S(31.5),'que ficou magoado')],99)),
  [G('DOR',462,S(35.42),600),P('dor',502,1990,1290,A(5),chao=False),v.veu(1380,1600),L('sem precisar fazer ele entender',318,S(32.93),54),L('o mesmo tamanho da',396,S(34.84),54)],
  rosto(6,D0,T3,[g0('RECONHECE',300,S(38.88),850,S(40.7))],legs(1480,[(v.INI[6]+.2,'A terceira,'),(S(37.36),'você passa'),(S(37.92),'do ponto em algo,'),(S(38.88),''),(S(40.12),'e não sai'),(S(40.72),'dali achando'),(S(41.46),'que você é'),(S(41.9),'uma pessoa horrível')],99)),
- [G('NÃO VAI DAR',430,S(44.96),840),P('mesa',502,1420,810,A(7)),L('4. Alguém que você ama diz que',340,S(43.6),54),L('para te ver',1510,S(45.56),56)],
- rosto(8,D0,T4,[g0('CRISE',300,S(52.72),560,S(54.1))],legs(1480,[(v.INI[8]+.2,'Bate uma tristeza,'),(S(47.18),'mas logo'),(S(47.52),'você entende'),(S(48.12),'que talvez'),(S(48.6),'a pessoa tenha'),(S(49.26),'um outro compromisso'),(S(52.42)-.12,'5. Vem uma'),(S(52.72),''),(S(53.2),'e você não'),(S(54.12),'pega isso')],99)),
+ [G('NÃO VAI DAR',430,S(44.96),840),P('mesa',502,1420,810,A(7)),L('Alguém que você ama diz que',340,S(43.6),54),L('para te ver',1510,S(45.56),56)],
+ rosto(8,D0,T4,[g0('CRISE',300,S(52.72),560,S(54.1))],legs(1480,[(v.INI[8]+.2,'Bate uma tristeza,'),(S(47.18),'mas logo'),(S(47.52),'você entende'),(S(48.12),'que talvez'),(S(48.6),'a pessoa tenha'),(S(49.26),'um outro compromisso'),(S(52.42)-.12,'Vem uma'),(S(52.72),''),(S(53.2),'e você não'),(S(54.12),'pega isso')],99)),
  [G('INTEIRO',456,S(56.98),720),calend(A(9)),L('como argumento',318,S(55.2),56),L('para dizer que o tratamento',396,S(55.92),54),L('não funcionou',1528,S(57.48),56)],
  rosto(10,D0,T5,[g0('LUGAR',352,S(85.16),520,99)],[L('não saiu do',302,S(84.42),54)]+legs(1480,[(v.INI[10]+.2,'Manda esse vídeo'),(S(80.46),'para quem está'),(S(80.9),'se esforçando muito'),(S(81.94),'para melhorar,'),(S(83.28),'mas que ainda'),(S(83.6),'assim acha que'),(S(84.4),'')],99)),
 ]
