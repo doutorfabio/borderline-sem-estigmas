@@ -90,16 +90,16 @@ def veu(y0=1330, y1=1560):
     def d(c, t, al): c.drawRect(skia.Rect(-400, y0, W + 400, H + 600), skia.Paint(Dither=True, Shader=skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [C((7, 7, 8), 0), C((7, 7, 8), al)])))
     return -1, d, None
 
-INI = [0, 3.3, 8.1, 10.8, 14.3, 18.6, 23.0, 26.3, DUR]     # começo de cada cena
+INI = [0, 3.2, 8.7, 10.9, 14.2, 19.0, 23.3, 26.6, DUR]     # começo de cada cena, casado com a voz (fonte/voz.py)
 CENAS = [
- [gigante('BARULHO', 456, 1.55, modo='treme'), pessoa('encolhida', 490, 1490, 820, -1), linha('Na crise do borderline,', 318, 0), linha('conselho vira', 396, .95)],
- [gigante('CERTO', 374, 6.95), pessoa('conselho', 560, 1900, 1210, 3.0, vem=(0, 260), chao=False), veu(), balao('Respira.', 226, 1010, -5, 3.75), balao('Isso passa.', 262, 1190, 4, 4.65), balao('Amanhã você vê.', 372, 1400, -3, 5.55, 56), linha('Você falou tudo', 318, 6.35)],
- [gigante('CRESCEU', 374, 8.75, modo='cresce'), pessoa('crise', 502, 1960, 1370, 7.8, chao=False, vem=(0, 260)), veu(), balao('Respira.', 226, 1190, -5, 8.3), balao('Isso passa.', 722, 1300, 4, 8.4), balao('Amanhã você vê.', 400, 1445, -3, 8.5, 56), linha('A crise', 318, 8.3)],
- [gigante('SOLUÇÃO', 456, 13.05), pessoa('encolhida', 600, 1500, 700, 10.5, desl=2.2), balao('Respira.', 206, 1010, -7, 11.2, 50), balao('Isso passa.', 236, 1150, 4, 11.7, 50), balao('Amanhã você vê.', 308, 1290, -4, 12.2, 48), linha('Nessa hora, a cabeça', 318, 11.0), linha('não tem espaço para', 396, 12.0)],
- [gigante('PERTO', 374, 14.95), pessoa('encolhida', 735, 1376, 600, 14.0, espelha=True, desl=1), pessoa('perto', 272, 1376, 680, 14.25, vem=(-520, 0), z=-30), linha('Senta', 318, 14.5), linha('Fala pouco e devagar.', 1452, 15.9, 56), linha('Estou aqui.', 1518, 17.3, 56)],
- [gigante('DEPOIS', 374, 19.85), pessoa('depois', 502, 1352, 684, 18.3, vem=(0, 200)), linha('O conselho tem hora:', 318, 18.8), linha('Com a respiração de volta,', 1452, 20.8, 52), linha('a mesma frase chega diferente.', 1520, 21.7, 52)],
- [gigante('192', 800, 25.05, 700), linha('Se houver agressão,', 440, 22.95, 68), linha('saia e se proteja.', 526, 23.6, 68), linha('Risco de vida: SAMU', 730, 24.6, 62), linha('Para conversar: CVV 188', 1490, 25.4, 56)],
- [gigante('LADO', 456, 28.35), pessoa('encolhida', 735, 1500, 590, 26.0, espelha=True, desl=3), pessoa('perto', 272, 1500, 670, 26.0, desl=3, z=-30), linha('Se a crise é sua, manda', 318, 26.5), linha('pra quem senta do seu', 396, 27.4)],
+ [gigante('BARULHO', 456, 2.2, modo='treme'), pessoa('encolhida', 490, 1490, 820, -1), linha('Na crise do borderline,', 318, 0), linha('o conselho vira', 396, 1.4)],
+ [gigante('CERTO', 374, 7.75), pessoa('conselho', 560, 1900, 1210, 2.9, vem=(0, 260), chao=False), veu(), balao('Respira.', 226, 1010, -5, 3.35), balao('Isso passa.', 262, 1190, 4, 4.38), balao('Amanhã você vê.', 372, 1400, -3, 5.62, 56), linha('Você pode até falar tudo', 318, 6.95)],
+ [gigante('CRESCE', 374, 9.15, modo='cresce'), pessoa('crise', 502, 1960, 1370, 8.4, chao=False, vem=(0, 260)), veu(), balao('Respira.', 226, 1190, -5, 8.7), balao('Isso passa.', 722, 1300, 4, 8.8), balao('Amanhã você vê.', 400, 1445, -3, 8.9, 56), linha('e a crise', 318, 8.65)],
+ [gigante('SOLUÇÃO', 456, 12.85), pessoa('encolhida', 600, 1500, 700, 10.6, desl=2.2), balao('Respira.', 206, 1010, -7, 11.3, 50), balao('Isso passa.', 236, 1150, 4, 11.7, 50), balao('Amanhã você vê.', 308, 1290, -4, 12.1, 48), linha('Nessa hora, a cabeça', 318, 10.95), linha('não tem espaço para a', 396, 11.65)],
+ [gigante('PERTO', 374, 15.48), pessoa('encolhida', 735, 1376, 600, 13.9, espelha=True, desl=1), pessoa('perto', 272, 1376, 680, 14.3, vem=(-520, 0), z=-30), linha('Então, só senta ali', 318, 14.25), linha('Fala pouco e devagar.', 1452, 16.4, 56), linha('Estou aqui.', 1518, 17.5, 56)],
+ [gigante('DEPOIS', 374, 19.95), pessoa('depois', 502, 1352, 684, 18.7, vem=(0, 200)), linha('O conselho tem hora:', 318, 19.1), linha('Com a respiração de volta,', 1452, 20.8, 52), linha('a mesma frase chega diferente.', 1520, 21.5, 52)],
+ [gigante('192', 800, 24.5, 700), linha('Se houver agressão,', 440, 23.2, 68), linha('saia e se proteja.', 526, 23.5, 68), linha('Risco de vida: SAMU', 730, 24.2, 62), linha('Para conversar: CVV 188', 1490, 24.9, 56)],
+ [gigante('LADO', 456, 27.9), pessoa('encolhida', 735, 1500, 590, 26.3, espelha=True, desl=3), pessoa('perto', 272, 1500, 670, 26.3, desl=3, z=-30), linha('Se a crise é sua, manda', 318, 26.7), linha('pra quem senta do seu', 396, 27.3)],
 ]
 D, FO, TR = 1700., 1000., .80                            # distância entre cenas, lente, duração da passagem
 def camera(t):
