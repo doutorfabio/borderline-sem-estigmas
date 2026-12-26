@@ -7,7 +7,7 @@ OURO,OFF=(0xC9,0xE7,0xB0),(255,255,255); SO=skia.SamplingOptions(skia.FilterMode
 C=lambda c,a=1:skia.Color(*c,round(255*a))
 def rec(n):
     im=Image.open(f'{AQ}/../recortes/{n}.png').convert('RGBA'); return skia.Image.fromarray(np.asarray(im).copy(),colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
-R={n:rec(n) for n in 'mae-sentada filha-alterada filha-sentada relogio xicara'.split()}
+R={n:rec(n) for n in 'encolhida crise perto depois'.split()}
 erros=[]
 def tinta(s,f,t):
     ft=skia.Font(F[f],t); ft.setHinting(skia.FontHinting.kNone); ft.setSubpixel(True); p=skia.Path(); x=0
@@ -56,20 +56,18 @@ def balao(c,s,x,y,ang,t=60):
     if x-w/2-6<ML or x+w/2+6>MR: erros.append((s,x-w/2,x+w/2))
 def q1(c):
     fundo(c,502,900); linha(c,'Na crise do borderline,',318,62); linha(c,'conselho vira',396,62)
-    gigante(c,'BARULHO',452); luzchao(c,470,1500,520,90); chao(c,470,1488,320,20); foto(c,'filha-sentada',432,1510,868)
+    gigante(c,'BARULHO',452); luzchao(c,502,1490,520,90); chao(c,502,1478,340,20); foto(c,'encolhida',480,1500,860)
 def q2(c):
-    fundo(c,600); linha(c,'Você falou tudo certo.',318,62); linha(c,'A crise',396,62); gigante(c,'CRESCEU',452); foto(c,'filha-alterada',650,2130,1470)
-    balao(c,'Respira.',225,900,-5); balao(c,'Isso passa.',275,1090,4); base(c,1400); balao(c,'Amanhã você vê.',345,1455,-3,56)
+    fundo(c,502); linha(c,'Você falou tudo certo.',318,62); linha(c,'A crise',396,62); gigante(c,'CRESCEU',452); foto(c,'crise',502,1960,1330)
+    base(c,1330); balao(c,'Respira.',222,1180,-5); balao(c,'Isso passa.',728,1290,4); balao(c,'Amanhã você vê.',400,1440,-3,56)
 def q3(c):
-    fundo(c,502,900); linha(c,'Senta',318,62); gigante(c,'PERTO',374); luzchao(c,502,1385,540,100)
-    chao(c,330,1360,215,14); foto(c,'mae-sentada',305,1374,730)
-    chao(c,700,1362,190,16); c.save(); c.translate(1360,0); c.scale(-1,1); foto(c,'filha-sentada',680,1378,535); c.restore()
+    fundo(c,502,900); linha(c,'Senta',318,62); gigante(c,'PERTO',374); luzchao(c,502,1370,540,100)
+    chao(c,270,1352,230,16); foto(c,'perto',275,1372,680)
+    chao(c,745,1352,220,16); c.save(); c.translate(1490,0); c.scale(-1,1); foto(c,'encolhida',745,1372,600); c.restore()
     linha(c,'Fala pouco e devagar.',1448,56); linha(c,'Estou aqui.',1518,56)
 def q4(c):
-    fundo(c,502,900); linha(c,'O conselho tem hora:',318,62); gigante(c,'DEPOIS',374); luzchao(c,502,1365,560,100)
-    foto(c,'relogio',502,1245,600)
-    chao(c,255,1358,185,16); foto(c,'xicara',255,1372,340)
-    chao(c,749,1358,185,16); c.save(); c.translate(1498,0); c.scale(-1,1); foto(c,'xicara',749,1372,340); c.restore()
+    fundo(c,502,900); linha(c,'O conselho tem hora:',318,62); gigante(c,'DEPOIS',374); luzchao(c,502,1350,560,100)
+    w=960; h=w*R['depois'].height()/R['depois'].width(); chao(c,502,1330,460,18); foto(c,'depois',502,1350,h)
     linha(c,'Com a respiração de volta,',1452,52); linha(c,'a mesma frase chega diferente.',1520,52)
 os.makedirs(sys.argv[1],exist_ok=True)
 for i,q in enumerate((q1,q2,q3,q4),1):
