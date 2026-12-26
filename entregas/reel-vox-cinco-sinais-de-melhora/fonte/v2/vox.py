@@ -96,8 +96,8 @@ v.CENAS=[
  rosto(4,D0,[],[],legs(1480,[(v.INI[4]+.2,'2. Você consegue falar'),(S(30.76),'para o outro'),(S(31.5),'que ficou magoado')],99)),
  [G('DOR',462,S(35.42),600),P('dor',502,1990,1290,A(5),chao=False),v.veu(1380,1600),L('sem precisar fazer ele entender',318,S(32.93),54),L('o mesmo tamanho da',396,S(34.84),54)],
  rosto(6,D0,T3,[g0('RECONHECE',300,S(38.88),850,S(40.7))],legs(1480,[(v.INI[6]+.2,'A terceira,'),(S(37.36),'você passa'),(S(37.92),'do ponto em algo,'),(S(38.88),''),(S(40.12),'e não sai'),(S(40.72),'dali achando'),(S(41.46),'que você é'),(S(41.9),'uma pessoa horrível')],99)),
- [G('NÃO VAI DAR',430,S(44.96),840),P('mesa',502,1420,810,A(7)),L('Alguém que você ama diz que',340,S(43.6),56),L('para te ver',1510,S(45.56),56)],
- rosto(8,D0,T4,[g0('CRISE',300,S(52.72),560,S(54.1))],legs(1480,[(v.INI[8]+.2,'Bate uma tristeza,'),(S(47.18),'mas logo'),(S(47.52),'você entende'),(S(48.12),'que talvez'),(S(48.6),'a pessoa tenha'),(S(49.26),'um outro compromisso'),(S(50.55),'E a quinta,'),(S(52.42),'vem uma'),(S(52.72),''),(S(53.2),'e você não'),(S(54.12),'pega isso')],99)),
+ [G('NÃO VAI DAR',430,S(44.96),840),P('mesa',502,1420,810,A(7)),L('4. Alguém que você ama diz que',340,S(43.6),54),L('para te ver',1510,S(45.56),56)],
+ rosto(8,D0,T4,[g0('CRISE',300,S(52.72),560,S(54.1))],legs(1480,[(v.INI[8]+.2,'Bate uma tristeza,'),(S(47.18),'mas logo'),(S(47.52),'você entende'),(S(48.12),'que talvez'),(S(48.6),'a pessoa tenha'),(S(49.26),'um outro compromisso'),(S(52.42)-.12,'5. Vem uma'),(S(52.72),''),(S(53.2),'e você não'),(S(54.12),'pega isso')],99)),
  [G('INTEIRO',456,S(56.98),720),calend(A(9)),L('como argumento',318,S(55.2),56),L('para dizer que o tratamento',396,S(55.92),54),L('não funcionou',1528,S(57.48),56)],
  rosto(10,D0,T5,[g0('LUGAR',352,S(85.16),520,99)],[L('não saiu do',302,S(84.42),54)]+legs(1480,[(v.INI[10]+.2,'Manda esse vídeo'),(S(80.46),'para quem está'),(S(80.9),'se esforçando muito'),(S(81.94),'para melhorar,'),(S(83.28),'mas que ainda'),(S(83.6),'assim acha que'),(S(84.4),'')],99)),
 ]
