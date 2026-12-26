@@ -1,6 +1,6 @@
 # Reel Vox, cinco sinais de melhora (45,0 s)
 
-Status: v4 entregue em 26/12/2026 (voz entra aos 0,4 s, mais pausa entre falas, "E a quinta" virou 5 na tela, trilha do Suno). Aguardando a reação dele. Voz original. Cor: âmbar #FFB81C.
+Status: v4 entregue em 26/12/2026 (voz entra aos 0,4 s, mais pausa entre falas, "E a quinta" virou 5 na tela, trilha do Suno). Ele ainda ouve corte no início das falas, mas mandou deixar assim. Voz original. Cor: âmbar #FFB81C.
 
 | Segundo | Fala | Quem | Imagem |
 |---|---|---|---|
