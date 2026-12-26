@@ -2,7 +2,7 @@
 # Com quadros soltos no fim, salva SAIDA_<n>.png em vez de vídeo.
 # CLIPES = pasta com encolhida.npz etc. (feitos por chave.py). Tempos em segundos; mude só CENAS e T para casar com a voz.
 import sys, os, subprocess, numpy as np, skia
-AQ = os.path.dirname(os.path.abspath(__file__)); W, H, FPS, DUR = 1080, 1920, 30, 30.0
+AQ = os.path.dirname(os.path.abspath(__file__)); W, H, FPS, DUR = 1080, 1920, 30, 33.6
 ML, MR, YT, YB = 54, 950, 250, 1536; CX, CY = 502, 900
 F = {k: skia.Typeface.MakeFromFile(f'{AQ}/fontes/{v}') for k, v in dict(an='Anton-Regular.ttf', po='Poppins-SemiBold.ttf').items()}
 VERDE, OFF, ESC = (0xC9, 0xE7, 0xB0), (255, 255, 255), (15, 58, 58)
@@ -90,16 +90,16 @@ def veu(y0=1330, y1=1560):
     def d(c, t, al): c.drawRect(skia.Rect(-400, y0, W + 400, H + 600), skia.Paint(Dither=True, Shader=skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [C((7, 7, 8), 0), C((7, 7, 8), al)])))
     return -1, d, None
 
-INI = [0, 3.2, 8.7, 10.9, 14.2, 19.0, 23.3, 26.6, DUR]     # começo de cada cena, casado com a voz (fonte/voz.py)
+INI = [0, 3.1, 8.45, 10.2, 13.1, 18.05, 23.85, 29.5, DUR]     # começo de cada cena, casado com a voz (fonte/voz.py)
 CENAS = [
  [gigante('BARULHO', 456, 2.2, modo='treme'), pessoa('encolhida', 490, 1490, 820, -1), linha('Na crise do borderline,', 318, 0), linha('o conselho vira', 396, 1.4)],
- [gigante('CERTO', 374, 7.75), pessoa('conselho', 560, 1900, 1210, 2.9, vem=(0, 260), chao=False), veu(), balao('Respira.', 226, 1010, -5, 3.35), balao('Isso passa.', 262, 1190, 4, 4.38), balao('Amanhã você vê.', 372, 1400, -3, 5.62, 56), linha('Você pode até falar tudo', 318, 6.95)],
- [gigante('CRESCE', 374, 9.15, modo='cresce'), pessoa('crise', 502, 1960, 1370, 8.4, chao=False, vem=(0, 260)), veu(), balao('Respira.', 226, 1190, -5, 8.7), balao('Isso passa.', 722, 1300, 4, 8.8), balao('Amanhã você vê.', 400, 1445, -3, 8.9, 56), linha('e a crise', 318, 8.65)],
- [gigante('SOLUÇÃO', 456, 12.85), pessoa('encolhida', 600, 1500, 700, 10.6, desl=2.2), balao('Respira.', 206, 1010, -7, 11.3, 50), balao('Isso passa.', 236, 1150, 4, 11.7, 50), balao('Amanhã você vê.', 308, 1290, -4, 12.1, 48), linha('Nessa hora, a cabeça', 318, 10.95), linha('não tem espaço para a', 396, 11.65)],
- [gigante('PERTO', 374, 15.48), pessoa('encolhida', 735, 1376, 600, 13.9, espelha=True, desl=1), pessoa('perto', 272, 1376, 680, 14.3, vem=(-520, 0), z=-30), linha('Então, só senta ali', 318, 14.25), linha('Fala pouco e devagar.', 1452, 16.4, 56), linha('Estou aqui.', 1518, 17.5, 56)],
- [gigante('DEPOIS', 374, 19.95), pessoa('depois', 502, 1352, 684, 18.7, vem=(0, 200)), linha('O conselho tem hora:', 318, 19.1), linha('Com a respiração de volta,', 1452, 20.8, 52), linha('a mesma frase chega diferente.', 1520, 21.5, 52)],
- [gigante('192', 800, 24.5, 700), linha('Se houver agressão,', 440, 23.2, 68), linha('saia e se proteja.', 526, 23.5, 68), linha('Risco de vida: SAMU', 730, 24.2, 62), linha('Para conversar: CVV 188', 1490, 24.9, 56)],
- [gigante('LADO', 456, 27.9), pessoa('encolhida', 735, 1500, 590, 26.3, espelha=True, desl=3), pessoa('perto', 272, 1500, 670, 26.3, desl=3, z=-30), linha('Se a crise é sua, manda', 318, 26.7), linha('pra quem senta do seu', 396, 27.3)],
+ [gigante('CERTO', 374, 7.5), pessoa('conselho', 560, 1900, 1210, 2.8, vem=(0, 260), chao=False), veu(), balao('Respira.', 226, 1010, -5, 3.25), balao('Isso passa.', 262, 1190, 4, 4.28), balao('Amanhã você vê.', 372, 1400, -3, 5.52, 56), linha('Você pode até falar tudo', 318, 6.7)],
+ [gigante('CRESCE', 374, 8.9, modo='cresce'), pessoa('crise', 502, 1960, 1370, 8.15, chao=False, vem=(0, 260)), veu(), balao('Respira.', 226, 1190, -5, 8.45), balao('Isso passa.', 722, 1300, 4, 8.55), balao('Amanhã você vê.', 400, 1445, -3, 8.65, 56), linha('e a crise', 318, 8.4)],
+ [gigante('SOLUÇÃO', 456, 12.12), pessoa('encolhida', 600, 1500, 700, 9.9, desl=2.2), balao('Respira.', 206, 1010, -7, 10.6, 50), balao('Isso passa.', 236, 1150, 4, 11.0, 50), balao('Amanhã você vê.', 308, 1290, -4, 11.4, 48), linha('Nessa hora, a cabeça', 318, 10.25), linha('não tem espaço para a', 396, 10.95)],
+ [gigante('PERTO', 374, 14.39), pessoa('encolhida', 735, 1376, 600, 12.8, espelha=True, desl=1), pessoa('perto', 272, 1376, 680, 13.2, vem=(-520, 0), z=-30), linha('Então, só senta ali', 318, 13.15), linha('Fala pouco e devagar.', 1452, 15.25, 56), linha('Estou aqui.', 1518, 17.15, 56)],
+ [gigante('DEPOIS', 374, 19.47), pessoa('depois', 502, 1352, 684, 17.75, vem=(0, 200)), linha('O conselho tem hora:', 318, 18.2), linha('Com a respiração de volta,', 1452, 20.68, 52), linha('a mesma frase chega diferente.', 1520, 22.1, 52)],
+ [gigante('SAIA', 374, 25.28, 540), gigante('192', 1000, 28.38, 540), linha('Se houver agressão,', 318, 23.95), linha('e se proteja.', 800, 25.68), linha('Risco de vida: SAMU', 950, 26.8), linha('Para conversar: CVV 188', 1500, 27.2, 56)],
+ [gigante('LADO', 456, 32.02), pessoa('encolhida', 735, 1500, 590, 29.2, espelha=True, desl=3), pessoa('perto', 272, 1500, 670, 29.2, desl=3, z=-30), linha('Se a crise é sua, manda', 318, 29.7), linha('pra quem senta do seu', 396, 31.2)],
 ]
 D, FO, TR = 1700., 1000., .80                            # distância entre cenas, lente, duração da passagem
 def camera(t):
