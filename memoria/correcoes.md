@@ -804,3 +804,4 @@ Mesmo Reel, ainda 26/12/2026, reprovações dele: "Está cortando início das fa
 - Movimento: rosto parado, sem zoom nem deslize; palavra gigante aparece sem pular; pessoa entra já no lugar; passagem por aproximação curta com fusão de 0,4 s, sem borrão nem voo de câmera. Isto prevalece sobre a câmera 3D do Conselho vira barulho quando ele aparece falando.
 - Ele pediu também o prompt de trilha para o Suno (instrumental, piano discreto). v2 entregue, aguardando a reação dele.
 Mesmo Reel: ele gerou a trilha no Suno e mandou o arquivo. v3 entregue com ela contínua, sem emenda, cerca de 20 dB abaixo da voz na faixa da fala. Aguardando a reação dele.
+Mesmo Reel, v3 reprovada: "Ainda cortando". A onda do áudio estava inteira, mas a voz entrava 0,12 s depois do play e as falas estavam coladas. v4: voz só a partir de 0,4 s, cerca de 0,25 a 0,4 s de silêncio real antes de cada fala, e nenhuma emenda no meio de frase corrida quando der para evitar. Aguardando a reação dele.
