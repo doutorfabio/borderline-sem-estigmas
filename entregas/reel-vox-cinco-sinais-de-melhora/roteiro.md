@@ -1,6 +1,6 @@
 # Reel Vox, cinco sinais de melhora (45,0 s)
 
-Status: v5 entregue em 26/12/2026, título 5 coisas que mostram melhora no BORDERLINE, capa thumb-5-coisas.png, S de "depois" completado com o S de "minutos". Ele pretende postar hoje. Voz original. Cor: âmbar #FFB81C.
+Status: v6 entregue (itens numerados de 1 a 5) em 26/12/2026, título 5 coisas que mostram melhora no BORDERLINE, capa thumb-5-coisas.png, S de "depois" completado com o S de "minutos". Ele pretende postar hoje. Voz original. Cor: âmbar #FFB81C.
 
 | Segundo | Fala | Quem | Imagem |
 |---|---|---|---|
