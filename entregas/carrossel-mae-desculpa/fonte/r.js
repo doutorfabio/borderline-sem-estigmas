@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1440},deviceScaleFactor:2});await p.goto('file://'+__dirname+'/s.html');
+console.log(await p.evaluate(async()=>{await document.fonts.ready;let z=7;const R=()=>(z=(z*16807)%2147483647)/2147483647;const out=[];
+document.querySelectorAll('.p').forEach(e=>{const W=e.offsetWidth,H=e.offsetHeight;const mk=(amp,o)=>{const pt=[];const edge=(n,f)=>{let v=0;for(let i=0;i<=n;i++){v=v*.72+(R()-.5)*amp;f(i/n,v+(R()-.5)*2.4)}};const n=Math.round(W/9),h=Math.round(H/9);
+edge(n,(t,v)=>pt.push([t*W,v+o]));edge(h,(t,v)=>pt.push([W+v*.6-o,t*H]));edge(n,(t,v)=>pt.push([W-t*W,H+v-o]));edge(h,(t,v)=>pt.push([v*.6+o,H-t*H]));return 'M'+pt.map(q=>q.map(x=>x.toFixed(1)).join(' ')).join('L')+'Z'};
+e.insertAdjacentHTML('afterbegin',`<svg width=${W} height=${H}><path d="${mk(9,0)}" fill="#FFFDF7"/><path d="${mk(8,5)}" fill="#F6F0E3"/></svg>`)});
+document.querySelectorAll('.s').forEach(s=>{const S=s.getBoundingClientRect();let L=1e9,r=0,T=1e9,B=0;s.querySelectorAll('.p>b').forEach(e=>{for(const q of e.getClientRects()){L=Math.min(L,q.left);r=Math.max(r,q.right);T=Math.min(T,q.top-S.top);B=Math.max(B,q.bottom-S.top)}});out.push([s.id,L,1080-r,T,1440-B].map(x=>x.toFixed?Math.round(x):x).join(' '))});return out.join('\n')}));
+for(let i=1;i<=9;i++)await p.locator('#s'+i).screenshot({path:`0${i}.png`});await b.close()})()
