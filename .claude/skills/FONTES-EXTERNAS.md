@@ -14,3 +14,13 @@ Para atualizar, copie de novo a pasta do repositório de origem.
 
 Regra: estas skills cuidam do visual. Texto, voz e sistema visual da marca seguem
 memoria/ e o arquivo de voz e formatos, que prevalecem em caso de conflito.
+
+## Vídeo e som
+
+Instaladas ou atualizadas em 27/12/2026, a pedido do Dr. Fabio.
+
+| Pasta | Origem | Commit | Licença |
+|---|---|---|---|
+| lemo-opuscar | github.com/lemomo-ai/lemo-opuscar | 439b98a | código MIT, textos CC BY-NC 4.0 |
+| blender | github.com/arjun988/blender-skills | 357fc8f | MIT |
+| earshot | github.com/Leonxlnx/earshot | 613c867 | MIT |
