@@ -1,6 +1,6 @@
-# 5 verdades sobre o borderline, vídeo Vox (rascunho, aguardando aprovação)
+# 5 verdades sobre o borderline, vídeo Vox (entregue, 34 s)
 
-1. Cinco verdades sobre o borderline que quase ninguém te conta.
+1. Cinco verdades que quase ninguém te conta. (borderline só na tela)
 2. Uma. O medo de abandono aparece até com a pessoa do seu lado.
 3. Duas. Você sente demais e pensa depois. Quando percebe, já fez. Aí vem a culpa.
 4. Três. O vazio aparece até no meio da festa.
