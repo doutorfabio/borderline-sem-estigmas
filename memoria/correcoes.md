@@ -814,3 +814,11 @@ Mesmo Reel, v6: "Faltou número dos itens não?". Lista com número no título l
 Ele: "o que eu sempre quero dos posts meus é que eles tragam, e eu vejo que os maiores fazem isso de imediato, trazendo uma tipografia imperante e uma imagem que contribua de forma indireta para aquilo, não com uma metáfora boba e direta. Então, tendo essa ressonância, texto, verbo, imagem e movimento. Identificação imediata e subtítulos, não temas, mas subtemas, né? Então, mas que acompanhem os que eu tenho a máxima chance de ir bem, para não me frustrar novamente."
 Leitura do Claude: propor subtema filho de um carrossel dele que já foi forte, nunca tema solto; a imagem mostra o antes, o depois ou o que ninguém na cena percebeu, sem ilustrar a frase; texto, verbo, imagem e movimento contam a mesma cena.
 Propostos em 27/12, nada gerado, aguardando ele escolher: PROMETEU QUE ERA A ÚLTIMA VEZ. E ACREDITOU. (mãe: Conselho vira barulho); QUEM PISA EM OVOS NA SUA CASA? (mãe: Adoece a família); EM TODA FOTO DA FAMÍLIA, EU ME OFEREÇO PRA TIRAR. (mãe: Quieta na mesa); FUI BUSCAR RESPOSTA PRA MINHA FILHA. ACHEI A MINHA. (mãe: Três gerações). BORDERLINE é a maior palavra nas quatro.
+
+## 27/12/2026, fotos, assets e letra dele no carrossel
+
+- Dr. Fabio: "use as minhas fotos e os meus assets do higgsfield, além da minha fonte manuscrita."
+- Vale para o carrossel PROMETEU QUE ERA A ÚLTIMA VEZ. E ACREDITOU. Leitura do Claude: foto real dele no slide 8, personagem da conta dele na capa e a letra dele no slide do combinado.
+- Fonte manuscrita: o arquivo não foi achado no repositório nem nas buscas feitas no Drive e no Higgsfield. Pedido a ele. Não trocar por Caveat ou outra genérica dizendo que é a letra dele.
+- Erro do Claude corrigido: a cena da capa proposta antes terminava numa cadeira vazia, símbolo vetado em `capas-base-tecnica.md`. A cena agora tem a segunda pessoa parada na porta.
+- Uploads do Higgsfield: abrir só arquivo com nome de peça ou que ele indicar. Os de câmera (IMG_) misturam material pessoal.
