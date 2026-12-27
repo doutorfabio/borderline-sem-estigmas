@@ -466,3 +466,33 @@ Pedido dele: "discuta com estrategistas e com VAMOS aí já conectado antes de f
 - Comparação de fora: sem amostra suficiente de carrosséis recentes em português sobre borderline; ficou sem conclusão. Nenhuma prova de post validado veio desta consulta.
 - Avisos úteis do Vamos: a 11 pode ser lida como abandono de tratamento e traz depoimento em primeira pessoa sem fonte; a 1 repete o carrossel de hoje e a cena do de 13/11; o lote tem excesso de máscara, confinamento e coisa escondida.
 - Leitura do Claude (interpretação): a ordem do Vamos bate com o painel na 6 entre as três primeiras e no fim da fila (1, 4, 10, 11). Diverge na 2, que acusa a família e que o próprio Vamos tinha deixado como não posta em 10/11 por estar perto do carrossel de 31/10, e na 16 e na 7, que as três leituras do painel puseram no topo. Quase todas as frases propostas pelo Vamos estão em primeira pessoa (EU PEÇO PRA VOCÊ FICAR; ME PROTEGERAM TANTO), o que a regra dele veta e o histórico desaconselha (1 gigante, 10 flops).
+
+## 27/12/2026, carrosséis: os dele e os do nicho
+
+Pedido dele: "quais dos meus carrosséis tiveram o melhor desempenho e o que os carrosséis mais virais do meu nicho têm em comum?" e "Vê os do nicho tbm não so os meus". Vamos: chats deea04a1 e 89632198, 135 créditos.
+
+**Dele (Windsor).** 175 carrosséis de 13/04 a 25/12/2026. Os de até 12/10 têm números congelados em 13/10; os de 13/10 em diante foram lidos em 27/12. Mediana de alcance dos 53 mais recentes: 20.802; envios por mil alcançados: 14,4.
+Alcance / envios / envios por mil:
+- Quieta na mesa (DdnAOglFEm2): 285.967 / 592 / 2,1 (o Vamos registra 299,7 mil em leitura posterior)
+- Conselho vira barulho (DgN2t5XlBt-, 26/11): 200.691 / 5.864 / 29,2. Maior em envios de todos.
+- Três gerações (DdCcopoFHzy): 141.366 / 4.117 / 29,1
+- Ela queria que alguém ficasse (DXHR5-9AO6x): 108.345 / 3.342 / 30,8
+- Intimidade (DX2FkaGFN0t): 101.455 / 2.392 / 23,6
+- Cinco armas (Dgalx3RFBu5, 01/12): 92.281 / 1.798 / 19,5; 3.355 salvos
+- Borderline que funciona (DXKCBe5jm4n): 90.210 / 1.881 / 20,9
+- Autismo ou borderline (DfAVCKSlB6z, 27/10): 87.590 / 2.760 / 31,5
+- Alcance alto com pouco envio: Quieta na mesa (2,1) e Almoço de domingo (Derx6hvlHVs, 69.130 e 3,1).
+
+**Nicho.** Só curtidas públicas; não é ranking dos mais virais. Múltiplo sobre a mediana de curtidas do próprio perfil, cerca de 3 meses.
+- @self.made.personality, DfnKIh2GL_2, homenagem a Marsha Linehan: 8.323 curtidas, 378x (mediana 22). Notícia, não formato repetível.
+- @bpdalliance, DfnMIOslwmb, Linehan: 4.031, 14,2x. Também notícia.
+- @bpdalliance, De-C1aEF4B6, The 250+ faces of BPD: 1.219, 4,3x
+- @bpdawarenessorg, DexGSzHkdDz, BPD & ADHD: 1.315, 3,6x
+- @bpdawarenessorg, DfNY343kYdd, Pop Psychology vs. Actual Psychology: 1.224, 3,4x
+- @bpdawarenessorg, DgngKDDEQ6f, Common triggers: 1.163, 3,2x
+- @bpdalliance, DecW0xiF2VI, How is BPD diagnosed?: 867, 3,1x
+- Brasil, sem mediana: @juliamendler Df0kucTkRIi (Pq vc está com tanto medo de terminar?) 8.879 e DesYqPgEQy8 7.700; @nataliadadaltopsi DdUB_98lLBz 5.229; @psi.matheusmattos DbwUAzkn9EE (Você namora alguém com Borderline?) 4.789 e DbrKXRdH_hq 3.693 com 955 comentários, estes com palavra-chave para receber link.
+
+**Observado.** Em inglês, sete capas lidas: 7 de 7 com título grande, 6 de 7 sem foto, 7 de 7 já entregam o assunto no slide 2, 0 pedidos de envio nas legendas lidas. No Brasil, 4 de 4 capas lidas usam palavra do cotidiano e 3 de 4 nomeiam uma situação de relação; os dois maiores de Julia Mendler mudam o sentido de terminar no miolo.
+
+**Limites.** Slides 4 em diante não lidos nos de língua inglesa; miolo lido só em 3, todos da mesma autora. Hipótese editorial, sem prova de causa.
