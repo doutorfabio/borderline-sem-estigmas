@@ -23,7 +23,7 @@ cama('editorpro/Ambiente_Abafado.mp3',ini[6]-6,FIMC,-33,90)
 CAR='gerados/Carimbo_tipografico_papel.mp3'
 for n in (2,3,8,10):poe(ini[n],ar(C7),-20)
 poe(ini[2]+5,ar(C4),-17)                       # E você?
-poe(ini[3]+28,ar(CAR,1.35,.4),-11)             # carimbo encosta
+poe(ini[3]+37,ar(CAR,1.35,.4),-11)             # carimbo encosta
 poe(ini[4]+22,ar(FI),-17)                      # filha levanta
 poe(ini[6],ar(SW),-14)
 poe(ini[7],ar('gerados/Papel_na_mesa_grave.mp3',0,None,200),-15)

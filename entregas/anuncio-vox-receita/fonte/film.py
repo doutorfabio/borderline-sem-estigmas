@@ -5,7 +5,7 @@ font=lambda n,t:ImageFont.truetype(f'fontes/{n}.ttf',t)
 AN='Anton-Regular';PO='Poppins-SemiBold'
 # cena: palavra, altura, topo, linhas [(texto,y,tam,cor,quadro)]; planos: (n, y0, na_frente, topo)
 def cnt(n):return len(glob.glob(f'sh/{n}/*.png'))
-CARIMBO=28
+CARIMBO=37
 PL=[(1,330),(2,560),(3,480),(4,420),(5,480),(6,515),(7,150),(8,400),(9,600),(10,400),(11,380)]
 ini={};t=0
 for n,_ in PL:ini[n]=t;t+=cnt(n)
@@ -98,14 +98,14 @@ def fim(j,box=None):
         x=90+q*130;on=j>=TI+q*TP;sc=back(k/9)*(1+(.16*(1-min((j-TI-q*TP)/7,1))**2 if on else 0))
         rr(im,x,800,x+112,912,14,AM if on else (38,38,42),max(sc,.02))
         cola(im,tinta(str(q+1),60,AN),x+56,856,(9,9,10) if on else BR,1,max(sc,.02))
-    for q in (('Um procedimento por dia,',1040,56,BR,40),('para quem mora com alguém',1114,56,BR,54),('com borderline.',1188,56,BR,68)):
+    for q in (('Um procedimento por dia,',1040,56,BR,36),('para quem mora com alguém',1114,56,BR,48),('com borderline.',1188,56,BR,60)):
         if j>=q[4]:frase(im,q[0],q[1],q[2],q[3],j-q[4],passo=2,cx_=box)
     if j>=BT:
-        k=j-BT;sc=back(k/10)*(1+.018*np.sin(max(k-12,0)/30*2*np.pi*1.1));rr(im,150,1260,930,1400,20,(204,0,0),max(sc,.02));cola(im,tinta('COMENTE COMEÇAR',76,AN),540,1334,BR,1,max(sc,.02),0,box)
+        k=j-BT;sc=back(k/10)*(1+.018*np.sin(max(k-12,0)/30*2*np.pi*1.1))+(.07*(1-min((j-146)/9,1))**2 if j>=146 else 0);rr(im,150,1260,930,1400,20,(204,0,0),max(sc,.02));cola(im,tinta('COMENTE COMEÇAR',76,AN),540,1334,BR,1,max(sc,.02),0,box)
     if j>=BT+14:
         u=eo((j-BT-14)/8);cola(im,letra('Dr. Fabio Schmidt, médico, CRM-SP 183549',34,PO),540,1462,(215,215,215),u,1,0,box);cola(im,letra('Conteúdo educativo. Não substitui tratamento.',30,PO),540,1512,(165,165,165),u,1,0,box)
     return im
-TI,TP,BT=34,5,84
+TI,TP,BT=29,4.7,76
 def quadro(i,box=None):
     # cortina amarela inclinada cobre a troca da última cena para o fecho
     k=i-(FIMC-7)
