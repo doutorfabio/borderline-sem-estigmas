@@ -1,6 +1,6 @@
 # Anúncio Vox: a receita é da filha, e a mãe fica sem saber o que fazer
 
-Status: quadros parados, aguardando o ok do Dr. Fabio para animar. Função: venda (Protocolo 7 Dias). Público: mãe ou pai que mora com filha com borderline.
+Status: animado em 28/12/2026, 20,5 s, 1080x1920, só texto e efeitos, aguardando a reação dele. Função: venda (Protocolo 7 Dias). Público: mãe ou pai que mora com filha com borderline.
 Material: vídeo dele (720x960, sem áudio, 12,9 s de cena e 2,6 s de preto). Cerca de 20 s no final.
 
 | Tempo | Cena | Palavra gigante | Texto |
