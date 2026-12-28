@@ -843,3 +843,4 @@ Pediu "Manda aqui os melhores cortes" com cinco vídeos. O Claude entregou os co
 
 ## 28/12/2026, clipe novo do Protocolo 7 Dias (Sete motivos)
 Pedido dele, depois do clipe do Borderbook: "Ajude criar uma versão nova do 7 dias"; perguntado o formato, escolheu "Clipe de 20 s". O Claude propôs, com quatro quadros parados e sem crédito: dois tambores que giram (dia e motivo) e uma placa fixa ACABOU EM BRIGA; no fim da semana, Sete motivos. A mesma briga.; o tambor passa a mostrar os sete procedimentos e a placa vira VOCÊ SABE O QUE FAZER. Quadros em `entregas/clipe-7-dias-sete-motivos/` no branch claude/confident-fermat-hydvrq. Aguardando o ok dele para animar.
+Mesmo clipe Sete motivos, 28/12/2026: ele aprovou ideia, texto e quadros ("Sim"). Entregue com 20,0 s, 1080p, sem narração e sem crédito, com capa (DOMINGO / NINGUÉM LEMBRA), legenda e prompt do Suno, na mesma pasta. Trilha provisória por código. Veredito: anúncio e Stories de venda. Aguardando a reação dele.
