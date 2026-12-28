@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(anton.woff2)}@font-face{font-family:M;font-weight:700;src:url(m700.woff2)}@font-face{font-family:M;font-weight:800;src:url(m800.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0d0d0d;font-family:M;font-weight:800}
+.a{position:absolute;white-space:nowrap}.an{font-family:Anton;text-transform:uppercase;line-height:1.15;white-space:nowrap}
+.slot{position:absolute;left:76px;width:868px;border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 4px #0006,0 30px 60px #0007;perspective:1500px;background:#0b0908}
+.drum{position:absolute;inset:0;transform-style:preserve-3d}
+.f{position:absolute;left:0;width:100%;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;background:#f3eadc;color:#17110f;border-top:3px solid #cdbfab;border-bottom:3px solid #cdbfab}
+.sh{position:absolute;inset:0;background:linear-gradient(#000d,#0004 24%,#0000 42%,#fff0 50%,#0000 58%,#0004 76%,#000d)}
+.plate{position:absolute;left:76px;width:868px;height:210px;border-radius:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px #0008,inset 0 4px 0 #fff4,inset 0 -8px 0 #0004}
+.scr{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,#0006)}
+</style><body><script>
+const D=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],Mo=['A louça','Um atraso','O tom de voz','A roupa','Uma piada','A visita','Ninguém lembra'],
+P=['Frase de presença','Limite sem briga','Pausa de 20 minutos','Conversa pós-crise','Detalhe fica pra depois','Rotina previsível','Cuidar de quem cuida'];
+function drum(top,h,items,pos,size,warm){const n=10,fh=h*.62,R=fh/2/Math.tan(Math.PI/n);let s=`<div class="slot" style="top:${top}px;height:${h}px"><div class="drum" style="transform:translateZ(${-R}px)">`;
+ const c=Math.round(pos);for(let k=-4;k<=4;k++){const i=c+k,t=items[((i%items.length)+items.length)%items.length];s+=`<div class="f an" style="height:${fh}px;top:${(h-fh)/2}px;font-size:${t=="Ninguém lembra"?size*.78:t.length>18?size*.7:t.length>14&&size<140?size*.8:t.length>11&&size>=140?size*.78:size}px;transform:rotateX(${-(i-pos)*360/n}deg) translateZ(${R}px)">${t}</div>`}
+ return s+`</div><div class="sh" style="opacity:${warm?.6:1}"></div></div>`}
+function plate(t,bg,co,size,rx=0){return `<div style="position:absolute;inset:0;perspective:1500px;perspective-origin:50% 72%"><div class="plate an" style="top:1290px;background:${bg};color:${co};font-size:${size}px;transform:rotateX(${rx}deg)">${t}${[[20,20],[822,20],[20,164],[822,164]].map(([x,y])=>`<i class="scr" style="left:${x}px;top:${y}px"></i>`).join('')}</div></div>`}
+const dark='background:radial-gradient(circle at 47% 45%,#3a1a1c,#0d0d0d 72%)',lite='background:radial-gradient(circle at 47% 40%,#fff8ec,#ecdcc4)';
+const head=(c,l2)=>`<div class="a an" style="left:76px;top:196px;font-size:196px;color:${c};width:868px">Borderline</div><div class="a" style="left:82px;top:424px;font-size:54px;color:${c}">${l2}</div>`;
+
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,p)=>a+(b-a)*p,seg=(t,a,b)=>cl((t-a)/(b-a)),out=p=>1-(1-p)**4,io=p=>p<.5?8*p**4:1-8*(1-p)**4;
+const back=p=>1+2.2*(p-1)**3+1.2*(p-1)**2;
+// chegadas de cada face: dias da semana 0..6, giro solto 7..11, dias do protocolo 12..18
+const DN=[0,2,3.5,4.75,5.75,6.6,7.75],DP=[11.3,12.02,12.68,13.34,14.02,14.7,15.38];
+const DU=[0,.42,.4,.38,.34,.32,.75];
+window.EV={DN,DP};
+function pos(t,lag){t-=lag;let p=0;for(let i=1;i<7;i++)p+=back(seg(t,DN[i]-DU[i],DN[i]));const g=seg(t,10.55,11.3);p+=6*(g<1?1-(1-g)**2.4:1);for(let i=1;i<7;i++)p+=back(seg(t,DP[i]-.34,DP[i]));return p}
+const DD=[...D,...D.slice(0,5),...P.map((_,i)=>'Dia '+(i+1)),'Dia 1','Dia 2','Dia 3','Dia 4','Dia 5'],MM=[...Mo,...Mo.slice(0,5),...P,...P.slice(0,5)];
+const size=(x,m)=>P.includes(x)?116*(m?1:1):x.startsWith('Dia')?190:m&&x=='Ninguém lembra'?117:170;
+function dr(id,top,h,items,p,sc,op){const n=10,fh=h*.62,R=fh/2/Math.tan(Math.PI/n),c=Math.round(p);let s=`<div class="slot" style="top:${top}px;height:${h}px;transform:${sc};opacity:${op}"><div class="drum" style="transform:translateZ(${-R}px)">`;
+ for(let k=-3;k<=3;k++){const i=c+k,x=items[(i+items.length)%items.length>=0&&i<0?6+i+1:i];let z=size(x,id=='m');if(P.includes(x)){if(x.length>18)z*=.7;else if(x.length>14)z*=.8;z*=1.08}else if(id=='m'&&x!='Ninguém lembra'&&x.length>11)z*=.78;
+ s+=`<div class="f an" style="height:${fh}px;top:${(h-fh)/2}px;font-size:${z}px;transform:rotateX(${-(i-p)*36}deg) translateZ(${R}px)">${x}</div>`}
+ return s+`</div><div class="sh" style="opacity:${W}"></div></div>`}
+let W=1;const root=document.createElement('div');root.style.cssText='position:absolute;inset:0';document.body.append(root);
+window.__seek=t=>{
+ W=lerp(1,.6,seg(t,10.6,11.2));
+ const pd=pos(t,0),pm=pos(t,.13);let hit=0;for(const a of [...DN.slice(1),...DP]){const u=t-a-.13;if(u>0&&u<.4)hit+=Math.exp(-u*14)*Math.sin(u*55)}
+ const ir=out(seg(t,10.72,11.45)),end=io(seg(t,16.05,16.6)),L=t>=16.05;
+ const zoom=1+.02*seg(t,0,7.7)+.02*io(seg(t,7.7,8.7))-.04*io(seg(t,10.4,11));
+ let h=`<div style="position:absolute;inset:0;background:radial-gradient(circle at 47% 45%,rgb(${58+30*Math.max(0,hit)},26,28),#0d0d0d 72%)"></div><div style="position:absolute;inset:0;clip-path:circle(${ir*1900}px at 510px 1395px);background:radial-gradient(circle at 47% 40%,#fff8ec,#ecdcc4)"></div>`;
+ h+=`<div style="position:absolute;inset:0;transform-origin:510px 960px;transform:scale(${zoom})">`;
+ // titulos
+ const hc=ir>.5?'#17110f':'#fff',hx=-1050*end;
+ if(end<1){h+=`<div class="a an" style="left:76px;top:196px;font-size:196px;color:${hc};transform:translateX(${hx}px)">Borderline</div>`;
+ [['Em casa, a semana foi assim:',-1,8.55],['Sete motivos. A mesma briga.',8.7,10.6],['Um procedimento por dia.',11.05,16.05]].forEach(([x,a,b])=>{if(t<a||t>b+.2)return;const i=a<0?1:out(seg(t,a,a+.35)),e=seg(t,b,b+.18)**2;h+=`<div class="a" style="left:82px;top:424px;font-size:54px;color:${hc};transform:translateX(${lerp(-1000,0,i)-1000*e}px)">${x}</div>`})}
+ // tambores
+ const co=io(seg(t,15.98,16.32));if(co<1)h+=dr('d',560,300,DD,pd,`translateY(${150*co}px) scaleY(${1-co})`,1-seg(co,.6,1));
+ h+=dr('m',lerp(900,870,end),340,MM,pm,`translateY(${hit*7}px)`,1);
+ // placa que vira
+ const fl=io(seg(t,10.5,11.05)),jam=hit*10*(t<10?1:.4);if(end<1){const g=fl<.5;const rx=g?fl*180:fl*180-180;const dy=1300*io(seg(t,15.95,16.5));
+  h+=`<div style="position:absolute;inset:0;transform:translateY(${jam+dy}px) scale(${1+.02*Math.max(0,hit)});transform-origin:510px 1395px">`+(g?plate('Acabou em briga','#CC0000','#fff',110,rx):plate('Você sabe o que fazer','#1f5a43','#fff',86,rx))+'</div>'}
+ // assinatura
+ if(L){const q=(a)=>`transform:translateX(${lerp(-1050,0,out(seg(t,a,a+.4)))}px)`;
+ h+=`<div class="a an" style="left:76px;top:250px;font-size:172px;color:#17110f;line-height:1.08;${q(16.3)}">Protocolo</div><div class="a an" style="left:76px;top:436px;font-size:172px;line-height:1.08;background:#CC0000;color:#fff;padding:0 26px 6px;${q(16.42)}">7 dias</div><div class="a" style="left:80px;top:690px;font-size:54px;line-height:1.25;color:#17110f;${q(16.62)}">Para quem mora com alguém<br>com borderline.</div><div class="a" style="left:80px;top:1260px;font-size:44px;line-height:1.3;color:#17110f;font-weight:700;${q(16.85)}">A pessoa com borderline não<br>precisa assistir nem concordar.</div><div class="a an" style="left:80px;top:1402px;font-size:92px;color:#CC0000;${q(17.05)}">R$ 219</div><div class="a" style="left:370px;top:1432px;font-size:40px;color:#17110f;${q(17.12)}">Garantia de 7 dias</div>`}
+ root.innerHTML=h+'</div>'};
+window.__ready=Promise.all(['10px Anton','700 10px M','800 10px M'].map(f=>document.fonts.load(f))).then(()=>__seek(0));
+</script></body>
