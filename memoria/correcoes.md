@@ -860,3 +860,6 @@ Mesmo anúncio, 29/12/2026: ele pediu "Manda oq quer de narração" (texto manda
 ## 29/12/2026, Reel Bloqueia com medo de perder, descrição e thumb
 Ele: "Descrição curta e Thumb"; no meio da espera, "Meu Deus cara" (leitura do Claude: demora).
 Feito sem crédito: quadro real de 4,8 s, sem legenda, BORDERLINE / BLOQUEIA em faixa vermelha / COM MEDO DE PERDER, em Anton, abaixo do rosto e dentro do 3:4. Legenda curta. Sem reação dele ainda.
+
+## 29/12/2026, Reel 5 coisas que o borderline faz quando ama, descrição e thumb
+Ele: "Um curto pra esse" (leitura do Claude: descrição curta e thumb, como no vídeo anterior). Quadro real de 12,7 s, boca fechada, sem legenda; 5 COISAS QUE O / BORDERLINE em faixa vermelha / FAZ QUANDO AMA. Sem crédito. Sem reação dele ainda.
