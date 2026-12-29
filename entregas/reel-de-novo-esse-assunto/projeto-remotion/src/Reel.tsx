@@ -26,6 +26,8 @@ const quadro: Record<string, (d: number) => React.CSSProperties> = {
 const Broll: React.FC<{id: "festa" | "janela" | "homens"; angulo: number; faixa: string}> = ({id, angulo, faixa}) => {
   const f = useCurrentFrame();
   const entra = q(C[id][0]) - RASGO + 1;
+  // antes dos homens a TV falha (tv.py), então ali não há rasgo
+  if (id === "homens" && f < q(C.homens[0])) return null;
   return (
     <PaginaRasgada id={id} entra={entra} sai={q(C[id][1])} angulo={angulo} faixa={faixa} seco>
       <AbsoluteFill style={{backgroundColor: "#000", overflow: "hidden"}}>

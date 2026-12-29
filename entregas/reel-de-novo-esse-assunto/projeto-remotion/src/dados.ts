@@ -90,7 +90,6 @@ export const SOM: [string, number, number, number?][] = [
   ["swipe", 16.22, 0.13], ["carimbo1", 16.84, 0.2],
   ["foto", 18.2, 0.17], ["papel", 18.99, 0.22], ["papel", 19.3, 0.16, 1.1], ["carimbo2", 20.0, 0.2], ["fino", 20.7, 0.14, 1.25],
   ["foto2", 21.36, 0.16], ["papel", 22.61, 0.2], ["rasgo1", 23.6, 0.2], ["carimbo1", 24.27, 0.2],
-  ["rasgo2", 24.84, 0.19],
   ...Array.from({length: 10}, (_, i) => ["toque", 25.83 + (i * 2) / 30, i % 5 === 4 ? 0.15 : 0.09, 0.96 + (i % 4) * 0.03] as [string, number, number, number]),
   ["carimbo2", 26.84, 0.17],
   ["swipe", 27.92, 0.13], ["clique", 28.12, 0.1], ["swipe", 29.13, 0.12, 1.08], ["pop", 30.0, 0.12], ["carimbo1", 30.78, 0.19],
