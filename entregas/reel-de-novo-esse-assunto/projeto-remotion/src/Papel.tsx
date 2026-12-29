@@ -152,14 +152,14 @@ const frente = (p: number, angulo: number, sem: string, desloc: number, amp: num
 };
 
 // Conteúdo que entra e sai com a página sendo rasgada.
-export const PaginaRasgada: React.FC<{entra: number; sai: number; angulo: number; faixa: string; id: string; children: React.ReactNode}> = ({
-  entra, sai, angulo, faixa, id, children,
+export const PaginaRasgada: React.FC<{entra: number; sai: number; angulo: number; faixa: string; id: string; seco?: boolean; children: React.ReactNode}> = ({
+  entra, sai, angulo, faixa, id, seco, children,
 }) => {
   const f = useCurrentFrame();
   const st = usePasso();
   if (f < entra || f >= sai) return null;
   const entrando = f < entra + RASGO;
-  const saindo = f >= sai - RASGO;
+  const saindo = !seco && f >= sai - RASGO; // seco: sai em corte, em cima do corte da gravação
   if (!entrando && !saindo) return <AbsoluteFill>{children}</AbsoluteFill>;
   const t = entrando ? (f - entra + 1) / (RASGO + 1) : (f - (sai - RASGO) + 1) / (RASGO + 1);
   const p = interpolate(t, [0, 1], [0, 1], {easing: Easing.bezier(0.45, 0.05, 0.4, 1)});

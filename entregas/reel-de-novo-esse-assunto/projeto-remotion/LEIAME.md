@@ -3,8 +3,10 @@
 1. `npm install`
 2. `npm run studio` abre o vídeo para ajuste; `npm run render` exporta em `out/reel.mp4`.
 
-- `src/dados.ts`: legenda palavra por palavra, tempos dos B-rolls, zooms e cores.
-- `src/Reel.tsx`: os quatro momentos de texto grande, enquadramento dos B-rolls e sons.
+- `src/dados.ts`: respiros tirados, cenas, legenda palavra por palavra com o estilo de cada ênfase, zooms e efeitos sonoros. Tudo escrito no tempo da gravação.
+- `src/Cenas.tsx`: telas só de tipografia e colagens.
+- `src/Legenda.tsx`: legenda cinética (normal, tarja vermelha, tarja mostarda, palavra grande).
+- `src/Reel.tsx`: ordem das cenas, B-rolls e sons.
 - `src/Papel.tsx`: tira rasgada, marca-texto, retícula e rasgo de transição.
 - `public/`: cópias já tratadas (cor, voz limpa, recorte em papel). Os originais não foram alterados.
 - `quadros.mjs`: exporta quadros soltos para conferência, por exemplo `node quadros.mjs 0 170 740`.
