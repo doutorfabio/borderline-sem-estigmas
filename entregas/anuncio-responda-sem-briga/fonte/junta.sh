@@ -1,0 +1,2 @@
+J=$(ffmpeg -nostdin -i ${2:-som.wav} -af loudnorm=print_format=json -f null - 2>&1 | grep '"input_i"' | grep -oE '\-[0-9.]+'); G=$(python3 -c "print(-14.3-($J))"); echo ganho $G
+ffmpeg -v error -y -framerate 30 -i fr/%04d.jpg -i ${2:-som.wav} -af "volume=${G}dB,alimiter=limit=0.8:level=false:attack=2:release=50" -ar 48000 -vf "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset fast -crf 17 -c:a aac -b:a 256k -movflags +faststart -shortest $1

@@ -1,0 +1,91 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:An;src:url(Anton-Regular.ttf)}
+@font-face{font-family:In;font-weight:500;src:url(Inter-Medium.otf)}@font-face{font-family:In;font-weight:600;src:url(Inter-SemiBold.otf)}@font-face{font-family:In;font-weight:700;src:url(Inter-Bold.otf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#12284B;font-family:In;font-weight:500}
+#cam{position:absolute;inset:0;transform-origin:50% 60%}
+#chat{position:absolute;inset:0;background:#E8E3DA}
+#head{position:absolute;left:0;right:0;height:120px;background:#F7F5F1;border-bottom:2px solid #D6D0C5;display:flex;align-items:center;padding:0 90px;gap:26px}
+#av{width:80px;height:80px;border-radius:50%;background:#8C6FB0;color:#fff;font-weight:700;font-size:42px;display:grid;place-items:center}
+#nm{font-weight:700;font-size:44px;color:#1B1B1B;line-height:1.1}#st{font-size:30px;color:#5F6B66}
+#clip{position:absolute;left:0;right:0;bottom:540px;overflow:hidden}
+#msgs{position:absolute;left:80px;right:110px;bottom:24px;display:flex;flex-direction:column;gap:22px}
+.b{max-width:800px;font-size:61px;line-height:1.24;padding:24px 34px;border-radius:34px;color:#161616;box-shadow:0 3px 5px rgba(0,0,0,.13);width:fit-content;text-wrap:balance}
+.l{background:#fff;border-bottom-left-radius:8px;transform-origin:0 100%}.r{background:#BFEBAE;border-bottom-right-radius:8px;align-self:flex-end;transform-origin:100% 100%}
+.dots{display:flex;gap:14px;padding:34px 36px}.dots i{width:20px;height:20px;border-radius:50%;background:#8b8b8b}
+#bar{position:absolute;left:60px;right:60px;bottom:404px;min-height:112px;background:#fff;border-radius:56px;padding:22px 130px 22px 44px;font-size:50px;line-height:1.3;color:#161616;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#bar .c{display:inline-block;width:5px;height:54px;background:#1C8C4A;vertical-align:-10px;margin-left:3px}
+#ph{color:#9a9a9a}
+#snd{position:absolute;right:14px;bottom:13px;width:86px;height:86px;border-radius:50%;background:#1C8C4A;display:grid;place-items:center}
+#kb{position:absolute;left:0;right:0;bottom:0;height:380px;background:#CFD2D8;padding:22px 10px}
+.kr{display:flex;justify-content:center;gap:11px;margin-bottom:16px}.k{width:94px;height:98px;border-radius:14px;background:#fff;font-size:44px;display:grid;place-items:center;color:#222;box-shadow:0 3px 0 #9b9fa7}.k.on{background:#9FB4D8;transform:scale(1.14)}
+#pan{position:absolute;left:0;right:0;top:0;overflow:hidden;color:#fff;text-align:center}
+#pan>div{position:absolute;left:0;right:0}
+.an{font-family:An;line-height:1}
+#red{position:absolute;inset:0;background:#CC0000;pointer-events:none}
+#rw{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(18,40,75,.0) 0 14px,rgba(18,40,75,.30) 14px 20px)}
+#rwi{position:absolute;left:0;right:0;top:880px;text-align:center}
+#end{position:absolute;inset:0;background:#12284B;color:#fff}
+.row{position:absolute;left:110px;right:110px;height:76px;display:flex;align-items:center;gap:30px;font-size:46px;font-weight:600}
+.row b{width:68px;height:68px;border-radius:16px;background:#fff;color:#12284B;font-family:An;font-weight:400;font-size:42px;display:grid;place-items:center}
+.row.ok b{background:#2FB765;color:#fff}
+</style><body><div id=cam><div id=chat><div id=clip><div id=msgs></div></div><div id=head><div id=av>F</div><div><div id=nm>Filha</div><div id=st></div></div></div><div id=bar></div><div id=kb></div></div><div id=red></div><div id=pan></div></div><div id=rw><div id=rwi><svg width=300 height=200 viewBox="0 0 300 200"><path d="M150 10v180L20 100zM285 10v180L155 100z" fill="#fff" stroke="#12284B" stroke-width=8 stroke-linejoin=round /></svg></div></div><div id=end></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-(1-cl(x))**3,bk=x=>{x=cl(x)-1;return x*x*(2.4*x+1.4)+1},mix=(a,b,t)=>a+(b-a)*t;
+const M0='esquece. ninguém se importa comigo mesmo';
+// quadros: ini, digita de/até, envia, pontos de/até, resposta, briga, fim, rebobina até
+const T=[
+{t:'Claro que eu me importo. Faço tudo por você!',r:'pronto. agora a culpa é minha',i:90,a:96,b:130,s:136,d:[144,168],p:168,x:182,f:225,w:240},
+{t:'Calma, filha. Também não é assim.',r:'NÃO ME MANDA TER CALMA',i:240,a:246,b:270,s:276,d:[282,298],p:298,x:310,f:345,w:360},
+{t:'Olha, ontem eu só falei aquilo porque você chegou tarde e eu já estava preocupada, e outra coisa, quem lavou a sua roupa fui eu, quem te buscou fui eu, então não é justo você falar',r:'nem li',i:360,a:364,b:408,s:414,d:[422,438],p:438,x:450,f:483,w:498},
+{t:'Tô aqui, filha. Às oito passo no seu quarto.',r:'tá',i:498,a:528,b:580,s:591,d:[606,630],d2:[645,668],p:672,x:690,f:762,ok:1}];
+const FIM=762,N=915;
+$('kb').innerHTML=['qwertyuiop','asdfghjklç','zxcvbnm'].map(r=>`<div class=kr>${[...r].map(c=>`<div class=k data-k="${c}">${c}</div>`).join('')}</div>`).join('');
+const D=['Frase de presença','Limite sem briga','Pausa de 20 minutos','Conversa curta depois da crise','Parar de discutir detalhe','Previsibilidade em casa','Cuidado com quem cuida'];
+$('end').innerHTML=`<div id=e1 class=an style="position:absolute;top:205px;width:100%;text-align:center;font-size:74px">PROTOCOLO</div><div id=e2 class=an style="position:absolute;top:290px;width:100%;text-align:center;font-size:270px">7 DIAS</div>`+D.map((x,i)=>`<div class=row style="top:${612+i*86}px"><b>${i+1}</b><span>${x}</span></div>`).join('')+`<div id=e3 style="position:absolute;top:1226px;width:100%;text-align:center;font-size:42px;font-weight:600">Para quem mora com alguém com borderline.</div><div id=e4 class=an style="position:absolute;left:150px;right:150px;top:1300px;height:130px;border-radius:22px;background:#CC0000;font-size:78px;display:grid;place-items:center">COMENTE COMEÇAR</div><div id=e5 style="position:absolute;top:1452px;width:100%;text-align:center;font-size:32px;line-height:1.3;color:#C9D3E4">Dr. Fabio Schmidt, médico, CRM-SP 183549<br>Conversa encenada. Não substitui tratamento.</div>`;
+const dots=t=>`<div class="b l dots">${[0,1,2].map(i=>`<i style="opacity:${.35+.65*Math.max(0,Math.sin((t/5-i*.9)))}"></i>`).join('')}</div>`;
+const bub=(c,x,k)=>`<div class="b ${c}" style="transform:scale(${mix(.6,1,bk(k/8))});opacity:${cl(k/3)}">${x}</div>`;
+function setT(n){
+ let q=T.findIndex(c=>n<(c.w||c.f));if(q<0)q=3;let c=T[q],v=n,rw=0;
+ if(n<90){q=-1}
+ else if(c.w&&n>=c.f){rw=1;v=Math.round(mix(c.f,c.i,eo((n-c.f)/(c.w-c.f))**.8))}
+ const hook=q<0;c=hook?T[0]:c;
+ // painel
+ const fail=!hook&&!c.ok&&v>=c.x&&!rw,win=!hook&&c.ok&&v>=c.x;
+ const hp=hook?1:1-eo((n-90)/9),H=mix(420,640,hp);
+ $('pan').style.height=H+'px';$('pan').style.background=fail?'#CC0000':win?'#1C8C4A':'#12284B';
+ let P='';
+ if(hp>.02)P+=`<div style="top:${196-60*(1-hp)}px;opacity:${hp**2}"><div class=an style="font-size:212px">BORDERLINE</div><div style="font-size:50px;font-weight:700;line-height:1.24;margin-top:18px">Sua filha mandou essa mensagem.<br>Responda sem virar briga.</div></div>`;
+ if(!hook){const k=fail||win?v-c.x:(rw?9:n-c.i),s=fail||win?mix(1.35,1,eo(k/6)):mix(.7,1,bk(k/9));
+  const tx=fail?'VIROU BRIGA':win?'SEM BRIGA':'TENTATIVA '+(q+1);
+  P+=`<div class=an style="top:${win?196:212}px;font-size:${win?130:158}px;transform:scale(${s});opacity:${cl(k/3+.2)*(1-hp)}">${tx}</div>`;
+  if(win)P+=`<div style="top:342px;font-size:48px;font-weight:700;opacity:${cl((k-10)/6)}">Essa é a tarefa do Dia 1.</div>`}
+ $('pan').innerHTML=P;
+ $('head').style.top=H+'px';$('clip').style.top=H+120+'px';
+ // mensagens
+ let m=`<div class="b l">${M0}</div>`,typ=0;
+ if(!hook){if(v>=c.s)m+=bub('r',c.t,v-c.s);
+  for(const d of [c.d,c.d2])if(d&&v>=d[0]&&v<d[1]){m+=dots(v);typ=1}
+  if(v>=c.p)m+=bub('l',c.r,v-c.p)}
+ $('msgs').innerHTML=m;$('st').textContent=typ?'digitando...':'online';
+ $('msgs').style.bottom='auto';$('msgs').style.top='28px';
+ const over=$('msgs').offsetHeight+56-(1920-540-(H+120));
+ if(over>0){$('msgs').style.top=28-over+'px'}
+ // campo
+ let tx='',on='';if(!hook&&v<c.s){const u=cl((v-c.a)/(c.b-c.a)),L=Math.floor(u*c.t.length);tx=c.t.slice(0,L);if(u>0&&u<1)on=(c.t[L]||'').toLowerCase().normalize('NFD')[0]}
+ const show=tx.length>95?'…'+tx.slice(-92):tx,bl=(Math.floor(n/14)%2==0||on)?1:0;
+ $('bar').innerHTML=(tx?show:'')+`<span class=c style="opacity:${bl}"></span>`+(tx?'':'<span id=ph> Mensagem</span>')+`<div id=snd style="transform:scale(${!hook&&v>=c.s-3&&v<c.s+4?.84:1})"><svg width=48 height=48 viewBox="0 0 24 24"><path d="M3 20.5 22 12 3 3.5V10l12 2-12 2z" fill="#fff"/></svg></div>`;
+ document.querySelectorAll('.k').forEach(e=>e.classList.toggle('on',e.dataset.k==on));
+ // câmera: aproxima ao digitar, treme na briga
+ let z=1,x=0;if(!hook){z=1+.03*eo((v-c.a)/14)*(1-eo((v-c.s-4)/12));if(c.ok)z=1+.035*eo((v-c.i)/60)*(1-eo((v-c.x)/12))}
+ const k=v-c.x;if(fail&&k<12)z=1+.036*(1-k/12);if(fail&&k<12)x=16*Math.sin(k*2.1)*(1-k/12);
+ $('cam').style.transform=`translateX(${x}px) scale(${z})`;
+ $('red').style.opacity=fail?.26*(1-cl(k/16))+.07:0;
+ $('rw').style.display=rw?'block':'none';if(rw)$('rw').style.backgroundPositionY=(n*37%20)+'px';
+ // fecho
+ const j=n-FIM;$('end').style.display=j>=0?'block':'none';
+ if(j>=0){$('end').style.transform=`translateY(${1920*(1-eo((j+1)/10))}px)`;
+  $('e2').style.transform=`scale(${mix(.8,1,bk((j-2)/10))})`;
+  document.querySelectorAll('.row').forEach((e,i)=>{const k=j-12-i*7.5;e.style.opacity=cl(k/4);e.style.transform=`translateX(${-70*(1-eo(k/8))}px)`;e.classList.toggle('ok',i==0&&j>=16)});
+  $('e3').style.opacity=cl((j-70)/6);const b=j-78;$('e4').style.transform=`scale(${b<0?0:bk(b/10)*(1+.02*Math.sin(Math.max(b-12,0)/30*6.28))})`;$('e5').style.opacity=cl((j-90)/8)}
+}
+</script>
