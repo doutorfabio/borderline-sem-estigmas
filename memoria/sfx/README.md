@@ -91,3 +91,9 @@ Identificados por medição (o Claude não ouve o áudio). Níveis finais citado
 - Cobertor_no_sofa.mp3 (3,0 s; contínuo; 73% abaixo de 120 Hz): só com passa-alta duplo em 200 Hz. Usado na entrada da cena da mãe no sofá, pico -27 dBFS.
 - TV_CRT_desligando.mp3 (2,0 s; estalo em 0,05 s, chiado de 15,6 kHz e zumbido de 600 Hz caindo até 2 s): passa-baixa em 13 kHz. Usado na troca de TUDO para NADA, pico -21 dBFS.
 - Papel_na_mesa_grave.mp3 (1,0 s; 99% abaixo de 120 Hz, quase só baque grave): fraco sozinho; usado com passa-alta em 130 Hz e somado a uma batida do Carimbo_tipografico_papel no encaixe do cartão NÃO É CULPA SUA, pico somado -19 dBFS.
+
+## gerados/ em 29/12/2026 (Reel De novo esse assunto, por código na skill earshot)
+
+O Claude não ouviu o áudio; dados por medição.
+- Papel_rasgando_curto.wav (0,55 s; pico em 0,15 s; 0% abaixo de 120 Hz) e Papel_rasgando.wav (0,86 s; pico em 0,18 s; 0% abaixo de 120 Hz): pedido "a sheet of paper being torn in two". Transição de papel rasgado, pico em -25 dBFS no vídeo.
+- Papel_batendo_na_mesa.wav (0,36 s; pico em 0,11 s; 7% abaixo de 120 Hz): pedido "a playing card dealt onto a table". Tira de papel que entra, pico em -27 dBFS.
