@@ -865,3 +865,8 @@ Feito sem crédito: quadro real de 4,8 s, sem legenda, BORDERLINE / BLOQUEIA em 
 
 ## 29/12/2026, Reel 5 coisas que o borderline faz quando ama, descrição e thumb
 Ele: "Um curto pra esse" (leitura do Claude: descrição curta e thumb, como no vídeo anterior). Quadro real de 12,7 s, boca fechada, sem legenda; 5 COISAS QUE O / BORDERLINE em faixa vermelha / FAZ QUANDO AMA. Sem crédito. Sem reação dele ainda.
+
+## 29/12/2026, três Stories: gatilhos, implode, voz da crise
+Ele: "Ajude criar rapidão 3 blocos story". O Claude propôs a virada de ano com borderline; ele não respondeu ao tema e mandou o print de outro assistente (Cruella) com três blocos tirados do que a audiência vem falando, com uma palavra: "Muse". Depois: "Melhor né". Leitura do Claude: para Stories, partir do que o público dele está dizendo rende mais para ele do que tema de calendário.
+Feito no Muse, 2k, 9:16, 0,75 crédito (jobs 1d28fad9, 03dc6bdb, 0cd2ed20), texto na geração: PIOR É QUEM SABE SEUS GATILHOS E USA CONTRA VOCÊ NA BRIGA.; TEM BORDERLINE QUE IMPLODE. SOME POR DENTRO E VOLTA SORRINDO.; A VOZ QUE CAUSOU A CRISE DIFICILMENTE ACALMA A CRISE, MESMO FALANDO CERTO. Duas mudanças do Claude no texto do print, avisadas a ele: saiu não explode (fórmula de contraste) e não acalma virou dificilmente acalma.
+Com os ajustes em andamento, ele: "Ta bom já só deixa mais margem". Margem do texto passou de cerca de 10% para cerca de 15%, por código, sem crédito. Lição: em Story, começar com 15% de margem lateral no texto (segunda vez que ele pede margem; antes em 03/11). Arquivos em `entregas/stories-gatilhos-implode-voz/`, branch claude/dazzling-cray-asi5ex.
