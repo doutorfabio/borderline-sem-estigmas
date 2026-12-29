@@ -2,7 +2,7 @@ import React from "react";
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame} from "remotion";
 import {C, RASGO, SFX, SOM, ZOOM, dentro, q, s} from "./dados";
 import {PaginaRasgada} from "./Papel";
-import {Aviso, Calada, Casa, DezRiscos, DoisLados, Fim, Frase, Funciona, Pergunta, Sozinha, Trocar, Volta} from "./Cenas";
+import {Aviso, Calada, Casa, DezRiscos, DoisLados, Fim, Frase, FraseFixa, Funciona, Pergunta, Sozinha, Trocar, Volta} from "./Cenas";
 import {Legenda} from "./Legenda";
 import {useFontes} from "./fontes";
 
@@ -10,7 +10,7 @@ const Rosto: React.FC = () => {
   const f = useCurrentFrame();
   const z = ZOOM.find(([a, b]) => f >= q(a) && f < q(b))?.[2] ?? 1;
   return (
-    <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: "50% 38%"}}>
+    <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: f < q(140) ? "50% 0%" : "50% 38%"}}>
       <OffthreadVideo src={staticFile("rosto2.mp4")} muted style={{width: 1080, height: 1920}} />
     </AbsoluteFill>
   );
@@ -80,7 +80,7 @@ export const Reel: React.FC = () => {
       {em === "trocar" ? <Trocar /> : null}
       {em === "frase" ? <Frase /> : null}
       {em === "fim" ? <Fim /> : null}
-      {f < q(41) ? <Pergunta t={[-9, 1, 11, 16]} /> : null}
+      {f < q(C.funciona[0]) ? <FraseFixa /> : null}
       <Broll id="festa" angulo={168} faixa="vermelho" />
       <Broll id="janela" angulo={78} faixa="vermelho" />
       <Broll id="homens" angulo={12} faixa="mostarda" />

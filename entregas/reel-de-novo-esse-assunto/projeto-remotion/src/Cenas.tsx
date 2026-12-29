@@ -374,3 +374,22 @@ export const DezRiscos: React.FC = () => {
 };
 export type {Tex};
 void C;
+
+// Frase fixa: inteira desde o quadro 0, no alto, escrita normal, até a primeira troca de cena.
+export const FraseFixa: React.FC = () => {
+  const f = useCurrentFrame();
+  // cada palavra dá um pulso curto quando é dita
+  const P = ({x, n, cor = "#FBF7EC"}: {x: string; n: number; cor?: string}) => (
+    <span style={{display: "inline-block", color: cor, transform: `scale(${[1.09, 1.05, 0.985][f - n] ?? 1})`, WebkitTextStroke: "11px #131d17", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(12,18,15,.7), 0 10px 26px rgba(0,0,0,.55)"}}>{x}</span>
+  );
+  const linha = {display: "flex", justifyContent: "center", gap: 28, whiteSpace: "nowrap", fontFamily: FORTE, fontWeight: 800, fontSize: 116, lineHeight: "116px", letterSpacing: "-0.02em"} as const;
+  return (
+    <div style={{position: "absolute", left: 90, width: 900, top: 220}}>
+      <div style={{display: "flex", justifyContent: "center", marginBottom: 6}}>
+        <span style={{fontFamily: FORTE, fontWeight: 800, fontSize: 46, lineHeight: "62px", padding: "0 24px", color: "#FBF7EC", backgroundColor: COR.vermelho, borderRadius: 8}}>Borderline</span>
+      </div>
+      <div style={linha}><P x="De" n={1} /><P x="novo" n={3} /></div>
+      <div style={linha}><P x="esse" n={11} /><P x="assunto?" n={16} cor="#EDB43A" /></div>
+    </div>
+  );
+};
