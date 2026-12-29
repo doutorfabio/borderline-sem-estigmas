@@ -12,3 +12,5 @@
 - `quadros.mjs`: exporta quadros soltos para conferência, por exemplo `node quadros.mjs 0 170 740`.
 
 O arquivo final passou por mais uma compressão no ffmpeg, para caber em 30 MB.
+
+A versão com música é montada à parte: `trilha.py` mostra em que segundo do vídeo entra cada trecho da faixa.
