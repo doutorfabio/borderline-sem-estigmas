@@ -2,7 +2,7 @@
 
 Métricas dos posts do @drfabioschmidt, registradas a cada leitura. Ativada em 26/10/2026, a pedido dele ("Ativa memória de insights").
 
-## Anúncios Meta, 01 a 29/12/2026 (Windsor, puxado em 30/12, dado de cache; dia 30 ainda não aparece)
+## Anúncios Meta, 01 a 29/12/2026 (Windsor, puxado em 29/12 perto das 22h de Brasília, dado de cache; dia 29 incompleto)
 
 Conta 1454243259689590. Compras pelo pixel. Pedido dele: "Abre aí a porra do Ads que não tá vendendo de novo". Só leitura, nada mudado na conta.
 
