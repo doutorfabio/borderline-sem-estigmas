@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../fontes/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(../fontes/montserrat-latin-800-normal.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Mont;font-weight:800}svg{position:absolute;inset:0}</style><body><script>
+const NAVY='#12213A',CLARO='#EFEBE3',RED='#CC0000',q=+new URLSearchParams(location.search).get('q')||1;let n=0;
+// janela: moldura, rebaixo, vidro. ceu: dia | noite | sol | apagada
+function janela(cx,cy,w,ceu,o={}){const h=w*1.42,id='j'+(n++),R=w*.46,e=w*.085,esc=o.esc,iw=w-2*e,ih=h-2*e,x=-w/2,y=-h/2,inc=o.inc||0;
+ const C={dia:['#8FC1DC','#DCECF2'],noite:['#0B1426','#2B4468'],sol:['#F3B562','#FBE3B4'],apagada:['#0C1728','#0C1728']}[ceu];
+ const nuv=(yy,cor,am)=>`<path d="M${-w} ${yy} C${-w*.3} ${yy-am} ${-w*.12} ${yy+am} ${w*.1} ${yy-am*.4} S${w*.5} ${yy+am*.6} ${w} ${yy-am*.5} V${h} H${-w}Z" fill="${cor}"/>`;
+ const cena=ceu==='dia'?nuv(h*.2,'#fff',h*.02)+nuv(h*.3,'#E6F0F4',h*.025):ceu==='noite'?nuv(h*.12,'#6E8DB8',h*.06)+nuv(h*.24,'#3C5A86',h*.07):ceu==='sol'?`<circle cx="0" cy="${h*.16}" r="${w*.2}" fill="#E8743B"/>`+nuv(h*.2,'#FFF3DC',h*.02)+nuv(h*.3,'#FFFAF0',h*.02):'';
+ return `<g transform="translate(${cx} ${cy}) rotate(${o.rot||0})"><defs><clipPath id="${id}"><rect x="${x+e}" y="${y+e}" width="${iw}" height="${ih}" rx="${R-e}"/></clipPath>
+ <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient>
+ <linearGradient id="${id}b" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${esc?'#5A7196':'#FFFFFF'}"/><stop offset="1" stop-color="${esc?'#2A3F62':'#DAD4C8'}"/></linearGradient>
+ <filter id="${id}s" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="${w*.045}" stdDeviation="${w*.05}" flood-color="${esc?'#050B16':'#6B6250'}" flood-opacity="${esc?.55:.32}"/></filter>
+ <filter id="${id}i" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${w*.022}"/></filter></defs>
+ ${ceu==='sol'&&esc?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${R}" fill="#F3B562" opacity=".55" filter="url(#${id}g)"/><filter id="${id}g" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${w*.22}"/></filter>`:''}
+ <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${R}" fill="url(#${id}b)" filter="url(#${id}s)"/>
+ <g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}a)"/><g transform="rotate(${inc}) scale(1.25)">${cena}</g>
+ <rect x="${x+e}" y="${y+e}" width="${iw}" height="${ih}" rx="${R-e}" fill="none" stroke="#0A1424" stroke-opacity="${esc?.7:.38}" stroke-width="${w*.05}" filter="url(#${id}i)"/></g></g>`}
+const t=(s,x,y,px,cor,fam='Mont',an='start',ex='')=>`<text x="${x}" y="${y}" font-family="${fam}" font-size="${px}" font-weight="${fam==='Mont'?800:400}" fill="${cor}" text-anchor="${an}" ${ex}>${s}</text>`;
+const larg=(s,px,fam)=>{const c=document.createElement('canvas').getContext('2d');c.font=(fam==='Mont'?'800 ':'')+px+'px '+fam;return c.measureText(s).width};
+const tarja=(s,x,y,px)=>{const w=larg(s,px,'Anton');return `<rect x="${x}" y="${y}" width="${w+56}" height="${px*.865+56+(/Ç/.test(s)?px*.14:0)}" fill="${RED}"/>`+t(s,x+28,y+28+px*.865,px,'#fff','Anton')};
+const L=162,fila=(y,ac,esc)=>[...Array(7)].map((_,i)=>janela(L+42+i*112,y,84,i<ac?'sol':esc?'apagada':'dia',{esc})).join('');
+(async()=>{await Promise.all([document.fonts.load('40px Anton'),document.fonts.load('800 40px Mont')]);
+let f=CLARO,s='';
+if(q===1)s=t('Antes de decolar,',L,352,80,NAVY)+t('alguém explica',L,450,80,NAVY)+t('a turbulência.',L,548,80,NAVY)+janela(540,1080,480,'dia');
+if(q===2){f=NAVY;s=t('Na crise do',L,352,80,'#fff')+tarja('BORDERLINE,',L,392,152)+t('ninguém te explicou.',L,676,66,'#fff')+janela(540,1130,480,'noite',{esc:1,rot:7,inc:-20})}
+if(q===3){f=NAVY;s=t('Protocolo 7 Dias',L,352,80,'#fff')+t('Um procedimento por dia.',L,420,40,'#A9B8CF')+fila(800,3,1)+t('3',L-8,1290,300,'#F3B562','Anton')+t('Pausa de',L+190,1165,72,'#fff')+t('20 minutos',L+190,1255,72,'#fff')}
+if(q===4)s=fila(560,7,0)+t('Protocolo 7 Dias',L,850,84,NAVY)+t('Para quem convive',L,926,46,NAVY)+t('com borderline.',L,984,46,NAVY)+t('Comente',L,1180,46,NAVY)+tarja('COMEÇAR',L,1212,170)+t('Dr. Fabio Schmidt, médico, CRM-SP 183549',L,1520,30,'#5B6579');
+document.body.style.background=f;document.body.insertAdjacentHTML('beforeend',`<svg width="1080" height="1920">${s}</svg>`);
+window.caixas=[...document.querySelectorAll('text')].map(e=>{const b=e.getBBox();return [e.textContent,Math.round(b.x),Math.round(b.x+b.width)]});document.body.dataset.ok=1})()
+</script>
