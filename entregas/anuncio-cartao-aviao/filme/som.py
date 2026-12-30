@@ -86,11 +86,11 @@ mu*=10**(-7/20)/np.abs(mu).max()
 def grava(x,nome,alvo=-14):
     raw=OUT+'/'+nome+'.f32'; (x*fim[:,None]).astype(np.float32).tofile(raw); src=['-f','f32le','-ar',str(SR),'-ac','2','-i',raw]
     def mede(g): 
-        e=subprocess.run(['ffmpeg','-hide_banner',*src,'-af',f'volume={g}dB,alimiter=limit=0.8:attack=2:release=60:level=false,ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
+        e=subprocess.run(['ffmpeg','-hide_banner',*src,'-af',f'volume={g}dB,alimiter=limit=0.66:attack=2:release=60:level=false,ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
         r=e[e.rindex('Summary'):]; return float(r.split('I:')[1].split()[0]),float(r.split('Peak:')[1].split()[0])
     g=0
     for _ in range(6): g+=alvo-mede(g)[0]
     print(nome,'ganho %.1f'%g,'LUFS/pico',mede(g))
-    subprocess.run(['ffmpeg','-y','-v','error',*src,'-af',f'volume={g}dB,alimiter=limit=0.8:attack=2:release=60:level=false',OUT+'/'+nome+'.wav'],check=True); os.remove(raw)
+    subprocess.run(['ffmpeg','-y','-v','error',*src,'-af',f'volume={g}dB,alimiter=limit=0.66:attack=2:release=60:level=false',OUT+'/'+nome+'.wav'],check=True); os.remove(raw)
 grava(fx*1.0+mu*.42,'mix'); grava(fx,'so-sfx',-19)  # sem música: base para pôr a trilha dele por cima
 print('fx RMS %.1f  base RMS %.1f'%tuple(20*np.log10(np.sqrt((y**2).mean())) for y in (fx,mu*.42)))
