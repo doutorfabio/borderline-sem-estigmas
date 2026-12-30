@@ -46,7 +46,7 @@ for t,p in ((19.78,0),(19.86,-.4),(19.92,.4),(20.0,-.2)): ev(PAP,t,-21,pan=p,vel
 cai(19.95,db=-21);cai(20.7,db=-19);cai(21.2,db=-17)
 ev(COPO,20.4,-26,5.46,.9,pan=.4,hp=700)
 # fecha
-ev(WF,24.25,-15,hp=250); ev(PAP,24.7,-9,vel=.7); ev(PAPG,24.7,-12,hp=150); ev(DING,25.2,-22,0,2.6,hp=300)
+ev(WF,24.25,-15,hp=250); ev(PAP,24.7,-9,vel=.7); ev(PAPG,24.7,-12,hp=150); fx_sem_ding=fx.copy(); ev(DING,25.2,-22,0,2.6,hp=300)
 # ---------- base provisória ----------
 mu=np.zeros((N,2)); rng=np.random.default_rng(3); BT=60/96
 f0=lambda m:440*2**((m-69)/12)
@@ -92,5 +92,26 @@ def grava(x,nome,alvo=-14):
     for _ in range(6): g+=alvo-mede(g)[0]
     print(nome,'ganho %.1f'%g,'LUFS/pico',mede(g))
     subprocess.run(['ffmpeg','-y','-v','error',*src,'-af',f'volume={g}dB,alimiter=limit=0.66:attack=2:release=60:level=false',OUT+'/'+nome+'.wav'],check=True); os.remove(raw)
+# ---------- trilha dele (Suno, Curious Plucks) ----------
+# 127 BPM tocada 6% mais devagar = 120 BPM: tempo de 0,5 s, igual ao ritmo dos verbos. Emendas só debaixo das viradas de página.
+K=1.0602
+T=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',os.path.dirname(os.path.abspath(__file__))+'/../trilha/Curious_Plucks.m4a','-ac','2','-ar','48000','-af',f'asetrate={round(48000/K)},aresample=48000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)
+tr=np.zeros((N,2))
+def trecho(m0,f0_,f1,fi,fo):
+    """toca a trilha de modo que o instante m0 da faixa caia em f0_[0] do filme; trecho vai de f0_[1] a f1"""
+    anc,ini=f0_; j=int(((m0*K)-(anc-ini))*SR); i=int(ini*SR); n=min(int((f1-ini)*SR),len(T)-j,N-i); x=T[j:j+n].copy()
+    a,b=int(fi*SR),int(fo*SR); x[:a]*=np.sin(np.linspace(0,np.pi/2,a))[:,None]; x[-b:]*=np.cos(np.linspace(0,np.pi/2,b))[:,None]; tr[i:i+n]+=x
+trecho(.075,(0,0),12.35,.002,.3)            # tema: cabine, cozinha, verbos
+trecho(14.235,(13.0,12.45),19.25,.3,.3)     # volta com tudo quando o PROTOCOLO 7 DIAS desce
+trecho(51.10,(24.7,19.62),28,.12,.12)       # calma na mesa depois; acorde final na batida da capa
+# cauda de sala só no acorde final
+ini=int(24.6*SR); imp=np.random.default_rng(5).normal(size=(int(2.6*SR),2))*np.exp(-np.arange(int(2.6*SR))/SR*2.3)[:,None]
+imp=np.apply_along_axis(lambda v:np.convolve(v,np.ones(9)/9,'same'),0,imp)
+q=1<<19
+for c in (0,1):
+    w=np.fft.irfft(np.fft.rfft(tr[ini:,c],q)*np.fft.rfft(imp[:,c],q),q)[:N-ini]; seco=np.abs(tr[ini:,c]).max(); tr[ini:,c]+=w*(seco*.30/np.abs(w).max())
+rms=lambda y:20*np.log10(np.sqrt((y**2).mean()))
+tr*=10**((rms(fx)+3.5-rms(tr))/20)
+grava(fx_sem_ding+tr,'mix-trilha')
 grava(fx*1.0+mu*.42,'mix'); grava(fx,'so-sfx',-19)  # sem música: base para pôr a trilha dele por cima
 print('fx RMS %.1f  base RMS %.1f'%tuple(20*np.log10(np.sqrt((y**2).mean())) for y in (fx,mu*.42)))
