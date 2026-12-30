@@ -267,7 +267,7 @@ def mural(st):   # as 21 cenas presas na parede, ligadas pelo fio
         body = np.stack([310*np.cos(np.linspace(-1.35, 2*math.pi-1.75, 100)), 170*np.sin(np.linspace(-1.35, 2*math.pi-1.75, 100))], 1); tail = np.array([(-18,-262.)]); o = np.vstack([body, tail, body[:1]])*k+np.array((540,1400.))
         m = np.zeros((H,W), np.uint8); cv2.fillPoly(m, [(o*16).astype(np.int32)], 255, cv2.LINE_AA, 4); b = over(b, np.array((250,252,253), np.float32), m.astype(np.float32)/255, (10,16), 18, .6); b = thread(b, o, 11)
         for j in range(3):
-            if t > 2.36+.13*j: m = np.zeros((H,W), np.uint8); cv2.circle(m, (440+100*j, 1400), int(27*ease((t-2.28-.13*j)/.2)), 255, -1, cv2.LINE_AA); b = over(b, np.array(NAVY, np.float32), m.astype(np.float32)/255, op=0)
+            if not os.environ.get('LEGENDA') and t > 2.36+.13*j: m = np.zeros((H,W), np.uint8); cv2.circle(m, (440+100*j, 1400), int(27*ease((t-2.28-.13*j)/.2)), 255, -1, cv2.LINE_AA); b = over(b, np.array(NAVY, np.float32), m.astype(np.float32)/255, op=0)
     return b
 def frame(s):
     i = max(k for k in range(len(T)) if ST[k] <= s); st = s-ST[i]; out = None
