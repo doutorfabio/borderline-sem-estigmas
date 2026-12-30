@@ -31,15 +31,15 @@ L = [
 (34.56,35.92,250,215,"Não tem um",'p',54,-2,'revela'),(35.20,37.20,500,1420,"SERÁ QUE VALE A PENA",'y',98,-1,'carimbo'),(35.98,37.20,500,1520,"gastar essa energia?",'p',54,1,'cima'),
 (37.30,38.36,400,205,"Não, só tem aquele",'p',58,-1.5,'revela'),(38.38,39.50,500,1440,"AGORA",'r',230,-2,'carimbo'),
 (39.00,39.76,330,240,"aquele momento",'n',54,-1.5,'esq'),(39.86,41.00,290,195,"Ele não consegue",'p',52,-1.5,'revela'),(40.38,41.00,290,315,"FALAR",'r',136,2,'carimbo'),
-(41.06,42.20,275,255,"mas quando\nalguém",'p',54,-1.5,'revela'),(41.54,42.20,650,1130,"VAI EMBORA",'r',124,2,'some_dir'),(42.20,42.92,650,1040,"ele se",'p',56,-2,'esq'),(42.46,43.10,650,1170,"DESFAZ",'w',170,1,'desfaz'),
+(41.06,42.20,275,255,"mas quando\nalguém",'p',54,-1.5,'revela'),(41.54,42.20,650,1130,"VAI EMBORA",'r',124,2,'some_dir'),(42.20,42.92,610,1040,"ele se",'p',56,-2,'esq'),(42.46,43.02,610,1170,"DESFAZ",'w',170,1,'desfaz'),
 (43.24,44.56,390,600,"Sua identidade",'p',58,-2,'revela'),(43.86,44.56,520,765,"NÃO É FIRME",'r',126,2,'balanca'),
 (44.66,45.52,235,640,"ele se",'p',58,-2,'esq'),(44.90,45.52,570,650,"MOLDA",'y',140,2,'carimbo'),(45.20,46.24,600,800,"no outro",'p',60,-1,'cima'),(45.56,46.24,470,650,"sem perceber",'n',58,1,'revela'),
 (46.30,47.24,330,640,"como um",'p',56,-1.5,'esq'),(46.66,48.26,480,765,"REFLEXO",'w',150,0,'espelho'),(47.26,48.26,490,1090,"que se forma na água",'p',52,-1.5,'revela'),
 (48.44,50.10,690,235,"Por isso que\nquando alguém",'p',54,1.5,'revela'),(49.38,50.10,690,410,"SE AFASTA",'r',124,-2,'some_dir'),(50.22,52.14,690,220,"ou a iminência",'n',54,-1.5,'revela'),(51.10,52.14,655,345,"DISSO ACONTECER",'y',88,1.5,'carimbo'),
 (52.28,53.32,330,1400,"não é só",'p',58,-2,'esq'),(52.70,53.32,560,1505,"UMA PERDA",'r',130,1.5,'carimbo'),
 (53.50,54.90,330,1160,"é como se",'p',56,-2,'esq'),(53.92,54.90,440,1310,"UM PEDAÇO",'y',134,1.5,'carimbo'),(54.58,54.90,650,1430,"de si",'p',60,-1,'cima'),(54.96,56.34,490,1310,"DESAPARECESSE",'w',136,-1.5,'apaga'),(55.88,56.34,640,1430,"junto",'p',60,1,'cima'),
-(56.46,57.26,480,330,"E a última é:",'n',70,-1.5,'revela'),(57.32,58.56,700,440,"eu preciso\nque você",'p',58,1.5,'revela'),(58.12,60.56,735,620,"FIQUE",'r',170,2,'carimbo'),
-(58.66,60.56,290,440,"mas às vezes\neu quero",'p',58,-1.5,'revela'),(60.02,60.56,280,620,"SUMIR",'w',160,-2,'apaga'),
+(56.46,57.26,480,330,"E a última é:",'n',70,-1.5,'revela'),(57.32,58.56,700,440,"eu preciso\nque você",'p',58,1.5,'revela'),(58.12,60.68,735,620,"FIQUE",'r',170,2,'carimbo'),
+(58.66,60.68,290,440,"mas às vezes\neu quero",'p',58,-1.5,'revela'),(60.02,60.68,280,620,"SUMIR",'w',160,-2,'carimbo'),
 (60.82,62.40,260,690,"MEDO",'r',150,-2,'carimbo'),(61.04,62.40,330,850,"DE ABANDONO",'y',100,1.5,'cima'),(61.80,63.20,300,980,"e a necessidade",'p',50,-1.5,'revela'),(62.62,63.20,345,1105,"DE SE PROTEGER",'r',88,1,'carimbo'),
 (63.26,64.18,300,760,"estão sempre",'p',56,-1.5,'esq'),(63.90,64.42,330,900,"BRIGANDO",'r',140,3,'balanca'),
 (64.70,66.00,400,300,"Uma parte",'p',60,-1.5,'esq'),(65.12,66.00,500,440,"IMPLORANDO",'r',156,1.5,'carimbo'),(65.58,66.00,640,580,"por amor",'y',90,-1.5,'cima'),
@@ -107,7 +107,7 @@ def draw(F, t):
             for j, ch in enumerate(txt):
                 key = ('L',i,j)
                 if key not in _s: L.append((9e9,9e9,0,0,ch,st,size,0,'')); _s[key] = sprite(len(L)-1)
-                g = np.random.default_rng(j+3); lx = cx-tot/2+f.getlength(txt[:j])+f.getlength(ch)/2+(j-(n-1)/2)*(34+170*k); blit(F, _s[key], lx+g.uniform(-60,60)*k*2.2, cy+(g.uniform(-40,150)*k+420*k*k), 1, rot+g.uniform(-60,60)*k*2, 1)
+                g = np.random.default_rng(j+3); lx = cx-tot/2+f.getlength(txt[:j])+f.getlength(ch)/2+(j-(n-1)/2)*(34+90*k); blit(F, _s[key], lx+g.uniform(-60,60)*k*2.2, cy+(g.uniform(-40,150)*k+420*k*k), 1, rot+g.uniform(-60,60)*k*2, 1)
             continue
         S = sprite(i, let)
         if an == 'espelho': h = S.shape[0]; blit(F, S, x+5*math.sin(t*7), y+h*.80, s, 0, al*.36, flip=True, sh=0)
