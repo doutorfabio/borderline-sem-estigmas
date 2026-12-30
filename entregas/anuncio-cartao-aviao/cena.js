@@ -165,11 +165,13 @@ function q4(){
 /* cartão com sete quadros */
 function mini(sk,m,look,shirt,rot=0){const sh={'#D96C4F':'#BC5439','#4E9C93':'#3C807A'}[shirt];return HAIR[sk][0]()+torso(sk,shirt,sh)+head(sk,m,look,rot)}
 const ESC=.82;
+const PAINEIS=[];
 function painel(n,x,y,w,h,cor,rot,art){const id='p'+n;const lab=rot;
-  return g(`translate(${x} ${y})`,`<clipPath id="${id}"><rect width="${w}" height="${h}" rx="22"/></clipPath><g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="${cor}"/><g transform="translate(${w*(1-ESC)/2} 0) scale(${ESC})">${art}</g><rect y="${h-lab.length*36-20}" width="${w}" height="${lab.length*36+20}" fill="#fff"/></g>`
+  const svg=g(`translate(${x} ${y})`,`<clipPath id="${id}"><rect width="${w}" height="${h}" rx="22"/></clipPath><g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="${cor}"/><g transform="translate(${w*(1-ESC)/2} 0) scale(${ESC})">${art}</g><rect y="${h-lab.length*36-20}" width="${w}" height="${lab.length*36+20}" fill="#fff"/></g>`
    +l(`M0,${h-lab.length*36-20} H${w}`,5)+`<rect width="${w}" height="${h}" rx="22" fill="none" stroke="${INK}" stroke-width="${LW}"/>`
    +lab.map((t,i)=>`<text x="${w/2}" y="${h-lab.length*36+16+i*36}" text-anchor="middle" font-family="Mont" font-size="31" fill="${INK}" class="lab" data-w="${w}">${t}</text>`).join('')
    +c(36,36,28,RED,0)+`<text x="36" y="50" text-anchor="middle" font-family="Anton" font-size="38" fill="#fff">${n}</text>`);
+  PAINEIS.push({n,x,y,w,h,svg});return svg;
 }
 function balao(x,y,w,h,px,py,col=W){return o(`M${x+20},${y} H${x+w-20} Q${x+w},${y} ${x+w},${y+20} V${y+h-20} Q${x+w},${y+h} ${x+w-20},${y+h} H${px+20} L${px},${py} L${px-14},${y+h} H${x+20} Q${x},${y+h} ${x},${y+h-20} V${y+20} Q${x},${y} ${x+20},${y}Z`,col,6)}
 function relogio(x,y,r,min){const a=min/60*2*Math.PI;const ex=Math.sin(a)*r*.8,ey=-Math.cos(a)*r*.8;
