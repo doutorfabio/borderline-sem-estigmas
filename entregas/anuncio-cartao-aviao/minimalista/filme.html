@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../fontes/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(../fontes/montserrat-latin-800-normal.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Mont;font-weight:800}svg{position:absolute;inset:0}</style><body><script>
+const NAVY='#12213A',CLARO='#EFEBE3',RED='#CC0000',CTA=new URLSearchParams(location.search).get('cta')||'Comente';let n=0;
+// janela: moldura, rebaixo, vidro. ceu: dia | noite | sol | apagada
+function janela(cx,cy,w,ceu,o={}){const h=w*1.42,id='j'+(n++),R=w*.46,e=w*.085,esc=o.esc,iw=w-2*e,ih=h-2*e,x=-w/2,y=-h/2,inc=o.inc||0;
+ const C={dia:['#8FC1DC','#DCECF2'],noite:['#0B1426','#2B4468'],sol:['#F3B562','#FBE3B4'],apagada:['#0C1728','#0C1728']}[ceu];
+ const nuv=(yy,cor,am)=>`<path d="M${-w} ${yy} C${-w*.3} ${yy-am} ${-w*.12} ${yy+am} ${w*.1} ${yy-am*.4} S${w*.5} ${yy+am*.6} ${w} ${yy-am*.5} V${h} H${-w}Z" fill="${cor}"/>`;
+ const cena=ceu==='dia'?nuv(h*.2,'#fff',h*.02)+nuv(h*.3,'#E6F0F4',h*.025):ceu==='noite'?nuv(h*.12,'#6E8DB8',h*.06)+nuv(h*.24,'#3C5A86',h*.07):ceu==='sol'?`<circle cx="0" cy="${h*.16}" r="${w*.2}" fill="#E8743B"/>`+nuv(h*.2,'#FFF3DC',h*.02)+nuv(h*.3,'#FFFAF0',h*.02):'';
+ return `<g opacity="${o.op??1}" transform="translate(${cx} ${cy}) rotate(${o.rot||0})"><defs><clipPath id="${id}"><rect x="${x+e}" y="${y+e}" width="${iw}" height="${ih}" rx="${R-e}"/></clipPath>
+ <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient>
+ <linearGradient id="${id}b" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${esc?mc('#A9BEE0','#5A7196',cl((w-95)/300)):'#FFFFFF'}"/><stop offset="1" stop-color="${esc?mc('#7189B3','#2A3F62',cl((w-95)/300)):'#DAD4C8'}"/></linearGradient>
+ <filter id="${id}s" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="${w*.045}" stdDeviation="${w*.05}" flood-color="${esc?'#050B16':'#6B6250'}" flood-opacity="${esc?.55:.32}"/></filter>
+ <filter id="${id}i" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${w*.022}"/></filter></defs>
+ ${ceu==='sol'&&esc?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${R}" fill="#F3B562" opacity=".55" filter="url(#${id}g)"/><filter id="${id}g" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${w*.22}"/></filter>`:''}
+ <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${R}" fill="url(#${id}b)" filter="url(#${id}s)"/>
+ <g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}a)"/><g transform="rotate(${inc}) translate(${(o.dx||0)*w} ${(o.dy||0)*w}) scale(1.45)">${cena}</g>
+ <rect x="${x+e}" y="${y+e}" width="${iw}" height="${ih}" rx="${R-e}" fill="none" stroke="#0A1424" stroke-opacity="${esc?.7:.38}" stroke-width="${w*.05}" filter="url(#${id}i)"/></g></g>`}
+
+const L=162,DUR=22,cl=(x)=>Math.min(1,Math.max(0,x)),seg=(t,a,d)=>cl((t-a)/d),ss=x=>x*x*(3-2*x),eo=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-((-2*x+2)**4)/2,mix=(a,b,k)=>a+(b-a)*k;
+const hx=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),mc=(a,b,k)=>{a=hx(a);b=hx(b);return `rgb(${a.map((v,i)=>Math.round(mix(v,b[i],k)))})`};
+const medC=document.createElement('canvas').getContext('2d'),larg=(s,px,fam)=>{medC.font=(fam==='Mont'?'800 ':'')+px+'px '+fam;return medC.measureText(s).width};
+// linha de texto que sobe de trás de uma máscara e sai para cima
+let caixas=[];
+function linha(s,x,y,px,cor,t,a,b,o={}){const fam=o.fam||'Mont',e=a<0?1:eo(seg(t,a,.55)),k=b?ss(seg(t,b,.25)):0;if(t<a||k>=1)return '';const h=px*1.35,id='l'+(n++);caixas.push([s,x,x+larg(s,px,fam)]);
+ return `<clipPath id="${id}"><rect x="${x-20}" y="${y-px*1.02}" width="1080" height="${h}"/></clipPath><g clip-path="url(#${id})" opacity="${1-k}"><text x="${x}" y="${y+(1-e)*h-k*px*.25}" font-family="${fam}" font-weight="${fam==='Mont'?800:400}" font-size="${px}" fill="${cor}">${s}</text></g>`}
+// tarja que abre da esquerda para a direita, texto sobe dentro
+function tarja(s,x,y,px,t,a,b){const w=larg(s,px,'Anton')+56,h=px*.865+56+(/Ç/.test(s)?px*.14:0),e=io(seg(t,a,.42)),k=b?ss(seg(t,b,.25)):0;if(t<a||k>=1)return '';const id='t'+(n++),u=eo(seg(t,a+.2,.5));caixas.push([s,x,x+w]);
+ return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w*e}" height="${h}"/></clipPath><g clip-path="url(#${id})" opacity="${1-k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${RED}"/><text x="${x+28}" y="${y+28+px*.865+(1-u)*px}" font-family="Anton" font-weight="400" font-size="${px}" fill="#fff">${s}</text></g>`}
+const DIAS=[['Frase de','presença'],['Limite','sem briga'],['Pausa de','20 minutos'],['Pós-crise de','10 minutos'],['Detalhe fica','para depois'],['Ser','previsível'],['Autocuidado','de quem cuida']];
+const D0=10,X=i=>L+42+i*112;
+function desenha(t){n=0;caixas=[];let s='';
+ // a luz da cabine: apaga em 4,0 (com um pisca), acende em 17,0
+ const esc=t<17?(t<3.98?0:t<4.06?.75:t<4.12?.25:mix(.25,1,ss(seg(t,4.12,.22)))):1-ss(seg(t,17,.5));
+ // tremor: começa com a luz apagada, cresce, para em 8,0
+ const tr=ss(seg(t,4.1,.5))*mix(.7,1,seg(t,5,2.5))*(1-ss(seg(t,7.75,.4)));
+ const v=(a,b,c)=>Math.sin(t*a+c)*.6+Math.sin(t*b+c*2.3)*.4;
+ if(t<9){const k=io(seg(t,8,.62)),w=mix(480,84,k),cy=mix(mix(1080,1130,io(seg(t,3.95,.6))),800,k),o={rot:tr*(6*v(6.1,9.7,.4)),dx:mix(-.16+t*.035,.05*v(3,5,1),ss(seg(t,4,.6))),inc:tr*18*v(4.3,7.1,2),dy:tr*.05*v(8,13,0)};
+  const jx=540+tr*9*v(17,29,1),jy=cy+tr*8*v(19,31,2);
+  if(esc<1)s+=janela(jx,jy,w,'dia',o);if(esc>0)s+=janela(jx,jy,w,'noite',{...o,esc:1,op:esc});
+  if(k>.5)s+=janela(540,cy,w,'apagada',{esc:1,op:seg(k,.5,.5)})}
+ if(t>=8.5){const y=mix(800,560,io(seg(t,17,.7)));for(const i of [2,4,1,5,0,6,3]){if(i===3&&t<9)continue;const d=Math.abs(i-3),k=eo(seg(t,8.5+.05*(3-d),.6)),x=mix(540,X(i),k);const ac=ss(seg(t,D0+i,.22)),pul=1+.16*Math.sin(Math.PI*seg(t,D0+i,.4)),w=84*pul,op=i===3?1:seg(t,8.5,.12);
+   const cr=1-esc;if(cr>0&&t>17)s+=janela(x,y,84,'sol',{dy:0});
+   if(esc>0){if(ac<1)s+=janela(x,y,w,'apagada',{esc:1,op:op*(t>17?esc:1)});if(ac>0)s+=janela(x,y,w,'sol',{esc:1,op:ac*(t>17?esc:1),dy:(1-eo(seg(t,D0+i,.7)))*.3})}}}
+ s+=linha('Antes de decolar,',L,352,80,NAVY,t,-1,3.8)+linha('alguém explica',L,450,80,NAVY,t,.5,3.8)+linha('a turbulência.',L,548,80,NAVY,t,1,3.8);
+ s+=linha('Na crise do',L,352,80,'#fff',t,4.25,7.8)+tarja('BORDERLINE,',L,392,152,t,4.75,7.8)+linha('ninguém te explicou.',L,676,66,'#fff',t,5.75,7.8);
+ s+=linha('Protocolo 7 Dias',L,352,80,'#fff',t,8.9,16.85)+linha('Um procedimento por dia.',L,420,40,'#A9B8CF',t,9.3,16.85);
+ DIAS.forEach((d,i)=>{const a=D0+i,b=i<6?a+.86:16.85,sai=i<6?.14:.25;if(t<a||t>b+.3)return;const f=1-seg(t,b,sai);s+=`<g opacity="${f}">`+linha(''+(i+1),L-4,1290,300,'#F3B562',t,a,0,{fam:'Anton'})+linha(d[0],L+190,1165,72,'#fff',t,a+.04,0)+linha(d[1],L+190,1255,72,'#fff',t,a+.1,0)+'</g>'});
+ s+=linha('Protocolo 7 Dias',L,850,84,NAVY,t,17.35)+linha('Para quem convive',L,926,46,NAVY,t,17.55)+linha('com borderline.',L,984,46,NAVY,t,17.65)+linha(CTA,L,1180,46,NAVY,t,18.2)+tarja('COMEÇAR',L,1212,170,t,18.4)+linha('Dr. Fabio Schmidt, médico, CRM-SP 183549',L,1520,30,'#5B6579',t,19);
+ document.body.style.background=mc(CLARO,NAVY,esc);svg.innerHTML=s}
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width',1080);svg.setAttribute('height',1920);document.body.append(svg);
+{const c=document.createElement('canvas');c.width=1080;c.height=1920;c.style.cssText='position:absolute;inset:0;opacity:.035';const x=c.getContext('2d'),d=x.createImageData(1080,1920);let z=9;for(let i=0;i<d.data.length;i+=4){z=(z*16807)%2147483647;d.data[i]=d.data[i+1]=d.data[i+2]=z&255;d.data[i+3]=255}x.putImageData(d,0,0);document.body.append(c)}
+window.desenha=desenha;window.caixas=()=>caixas;
+Promise.all([document.fonts.load('40px Anton'),document.fonts.load('800 40px Mont')]).then(()=>{desenha(0);document.body.dataset.ok=1});
+</script>
