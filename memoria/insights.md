@@ -2,6 +2,28 @@
 
 Métricas dos posts do @drfabioschmidt, registradas a cada leitura. Ativada em 26/10/2026, a pedido dele ("Ativa memória de insights").
 
+## Anúncios Meta, 01 a 29/12/2026 (Windsor, puxado em 30/12, dado de cache; dia 30 ainda não aparece)
+
+Conta 1454243259689590. Compras pelo pixel. Pedido dele: "Abre aí a porra do Ads que não tá vendendo de novo". Só leitura, nada mudado na conta.
+
+Campanha ativa: P7D | Vendas | Video Voce pediu calma | Dez26.
+
+| Dia | Gasto | Visualizações da página | Checkouts iniciados | Compras |
+|---|---|---|---|---|
+| 24/12 | R$39,87 | 23 | 1 | 1 |
+| 25/12 | R$66,54 | 25 | 5 | 1 |
+| 26/12 | R$92,97 | 34 | 8 | 4 |
+| 27/12 | R$86,52 | 43 | 0 | 0 |
+| 28/12 | R$98,78 | 47 | 5 | 1 |
+| 29/12 | R$78,07 | 31 | 1 | 0 |
+| Total | R$462,75 | 203 | 20 | 7 |
+
+- Vídeo Você pediu calma. Piorou (60 s, R$72 por dia): R$426,35, 7 compras, R$60,91 por compra; valor registrado R$1.119,73 (média de R$160 por compra, abaixo dos R$219, causa não apurada).
+- Vídeo Semana acabou em briga (20 s, conjunto copiado do outro, R$20 por dia, no ar desde 28/12): R$36,40, 1 checkout, nenhuma compra.
+- 24 a 26/12: R$199,38 e 6 compras (R$33,23 por compra). 27 a 29/12: R$263,37 e 1 compra. Checkouts por visualização da página: 14 de 82 (17%) contra 6 de 121 (5%).
+- Protocolo 7 Dias de 01 a 21/12, quatro campanhas hoje pausadas: R$1.284,38 e 2 compras. Protocolo da Crise v2: R$144,66 e nenhuma compra.
+- Leitura do Claude, não fato: o anúncio continua levando gente à página; a queda está entre a página e o checkout. Base pequena, pode ser oscilação. Página e Hotmart não conferidas (rede bloqueada).
+
 ## Anúncios Meta em vídeo do Protocolo 7 Dias, 90 dias até 01/12/2026 (Windsor, puxado em 01/12)
 
 Conta 1454243259689590. Compras pelo pixel, atribuição padrão do Meta. Pedido dele: listar os anúncios em vídeo do Protocolo e dizer os melhores. Custo por compra é conta do Claude (gasto dividido por compras).
