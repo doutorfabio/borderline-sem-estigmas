@@ -16,11 +16,11 @@ for n,a,b,t,db,p in FX:
     db+=EX.get(n,0); x,_=sf.read(f'{B}/{n}.w.wav'); x=ss.sosfilt(hp,x)[int(a*SR):int(b*SR)].copy(); f=min(len(x)//4,int(.06*SR)); x[-f:]*=np.linspace(1,0,f); x[:96]*=np.linspace(0,1,96)
     x*=10**(db/20)/np.abs(x).max(); i=int(t*SR)-int(np.abs(x).argmax()); j=max(0,-i); i=max(0,i); x=x[j:][:D-i]
     s[i:i+len(x)]+=np.stack([x*np.cos((p+1)*np.pi/4),x*np.sin((p+1)*np.pi/4)],1)*1.41
-r=np.random.default_rng(7); n=int(1.3*SR); t=np.arange(n)/SR; ir=r.normal(0,1,(n,2))*(10**(-3*t/1.15))[:,None]*np.clip(t/.012,0,1)[:,None]
+r=np.random.default_rng(7); n=int(1.3*SR); t=np.arange(n)/SR; ir=r.normal(0,1,(n,2))*(10**(-3*t/.7))[:,None]*np.clip(t/.012,0,1)[:,None]
 ir=ss.sosfilt(ss.butter(2,[280,5200],'band',fs=SR,output='sos'),ir,axis=0); ir=np.vstack([np.zeros((int(.022*SR),2)),ir]); rms=lambda x:np.sqrt((x**2).mean())
 def rv(x,db):
     w=np.stack([ss.fftconvolve(x[:,k],ir[:,k])[:D] for k in (0,1)],1); return x+w*rms(x)/rms(w)*10**(db/20)
-V=rv(np.stack([v,v],1),-13.5); M=rv(m,-16); S=rv(s,-12)
+V=rv(np.stack([v,v],1),-20.5); M=rv(m,-26); S=rv(s,-19)
 mix=(V+M+S)*np.clip((72.024-np.arange(D)/SR)/.12,0,1)[:,None]; tmp=sys.argv[4]+'.tmp.wav'; sf.write(tmp,mix,SR,subtype='FLOAT')
 def L(f):
     o=sp.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+)',o)[-1]),float(re.findall(r'Peak:\s+(-?[\d.]+)',o)[-1])
