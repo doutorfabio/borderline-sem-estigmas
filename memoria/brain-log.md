@@ -137,3 +137,9 @@ Formato: `- AAAA-MM-DD · id · o que aconteceu · frase dele (se houver) · com
 - 2026-12-30 · a28 (demora longa sem aviso) · Clipe Mun-Rá: o Claude passou o começo todo em preparo (separar voz, alinhar palavras, recorte) sem dar o tempo nem mostrar um quadro. Frases dele: "Ah mano então deixa porra", "Que ódio mano". Correção: um quadro real enviado e o vídeo terminado em seguida. Regra prática: primeiro um quadro parado com o estilo, depois a sincronia fina.
 - 2026-12-30 · a29 (legenda igual o tempo todo) · Reel Se o borderline pudesse explicar, v1: legenda pequena, na mesma altura e com a mesma entrada, por ler ponderado como discreto. Frase dele: "Não seria melhor alternar mais as legendas kinect ? Umas horas fica mto pra baixo". Correção: v2 com três tamanhos, cinco entradas e posição por cena.
 - 2026-12-30 · a29 (Reel falado sem legenda) · Reel Coisas que o borderline sente: entregue sem nenhuma legenda, por seguir "Nenhum texto na tela" do pedido escrito. Frase dele: "Está sem legendas vox". Correção: versão com legendas recortadas em papel, sincronizadas com a fala. Regra prática: estilo Vox pede legenda; se o pedido escrito proibir texto, entregar as duas versões juntas.
+
+## 2026-12-31, a29
+
+- O que aconteceu: vídeo Intimidade em gravura entregue como final sem a frase fixa no topo do quadro 0.
+- Frase dele: "E a frase fixa no começo?"
+- Correção: frase posta do quadro 0 ao primeiro corte, em letra normal e sem moldura.
