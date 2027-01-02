@@ -7,7 +7,7 @@ def load(p,extra=""):
 N=int(48.5*SR); db=lambda d:10**(d/20)
 v=load('n.mp3',"")[:N]; v=np.vstack([v,np.zeros((N-len(v),2),np.float32)])
 # ambiente do proprio video, no mesmo tempo da imagem
-G={"s01":-6,"s02":-8,"s03a":-13,"s03b":-1,"s04":0,"s05":-5,"s06":-9,"s07":10,"s08":10,"s09":6,"s10":8,"s11a":6,"s11b":6}
+G={"s01":-6,"s02":-8,"s03a":-13,"s03b":-1,"s04":0,"s05":-11,"s06":-9,"s07":10,"s08":10,"s09":6,"s10":8,"s11a":6,"s11b":-2}
 amb=np.zeros((N,2),np.float32)
 for n,a,b,i,o in SEG:
     L=int((b-a)/24*SR); d=(b-a)/24 if o is None else o-i; k=d/((b-a)/24)
